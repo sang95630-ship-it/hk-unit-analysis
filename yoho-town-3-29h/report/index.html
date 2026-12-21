@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOHO Town 3座29H 單位環境分析</title>
+<meta name="claude:search" content="元朗YOHO Town第3座29樓H室的單位環境分析資訊圖，分章節展示成交時程、價格走勢、同屋苑放盤比較、座向平面、四季日照熱圖、季候風及八號風球受風程度、視野、天際線和風險。附可旋轉的3D大廈模型，可選季節、時間和風向。類似建築基地分析或樓盤盡職調查報告。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f161d);--paper:light-dark(#f2f5f7,#16212b);--ink:light-dark(#0f1b26,#e9eef3);--mute:light-dark(#5b6b7a,#9aabbb);--line:light-dark(#dde4ea,#2a3a49);--navy:#0d1b2a;--sun:#f29a1f;--wind:#1b9ec0;--risk:#e5484d;--ok:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.num,.big{font-family:Archivo,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:var(--navy);color:#e9eef3;border-bottom:1px solid #22384c}
+#top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+#top b{white-space:nowrap;font-size:15px}
+#nav{display:flex;gap:4px;flex:1;white-space:nowrap}
+#nav a{color:#b9c7d4;text-decoration:none;font-size:14px;padding:8px 9px;border-radius:6px;flex:none}
+#nav a.on{background:#1f3448;color:#fff}
+#top button{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid #35506a;background:none;color:#e9eef3;cursor:pointer;font-size:14px}
+@media(max-width:700px){#top b{display:none}}
+</style>
+<div id="top"><div class="wrap">
+<b>YOHO Town 3座29H</b>
+<nav id="nav" class="scroll" aria-label="章節"></nav>
+<button id="fs" type="button" aria-label="3D 全屏">全屏</button>
+</div></div>
+
+<style>
+#hero{background:var(--navy);color:#e9eef3}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding-block:28px}
+@media(max-width:900px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:0 0 10px;font-weight:900}
+#hero .loc{color:#9fb3c6;margin:0 0 18px}
+.verdict{border-left:4px solid var(--sun);padding:6px 0 6px 14px;margin:0 0 20px;font-size:17px}
+.verdict b{color:var(--sun)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.stats div{border-top:1px solid #2a4258;padding-top:8px}
+.stats .big{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.05}
+.stats span{font-size:13px;color:#9fb3c6}
+.keys{font-size:13px;color:#7f95aa;margin-top:16px}
+#stage{position:relative;height:min(64vh,600px);min-height:360px;border-radius:10px;overflow:hidden;background:#08121e;touch-action:none}
+#stage canvas{display:block}
+#lbl{position:absolute;inset:0;pointer-events:none}
+.tag{font-size:12px;padding:2px 6px;border-radius:4px;background:rgba(8,18,30,.75);color:#fff;white-space:nowrap}
+.tag.h{background:var(--risk);font-weight:700;font-size:13px}.tag.n{background:none;font-size:20px;font-weight:800;color:var(--sun)}.tag.c{background:rgba(8,18,30,.45);color:#c9d4df}
+#hud{position:absolute;left:10px;top:10px;font-size:13px;background:rgba(8,18,30,.82);padding:8px 10px;border-radius:6px;line-height:1.55;pointer-events:none;max-width:calc(100% - 20px)}
+#hud b{font-size:16px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#56677a}.dot.on{background:var(--sun)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#7f95aa;font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid #2c4660;background:#11243a;color:#dbe5ee;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1a1200;font-weight:700}
+.seg.w button[aria-pressed=true]{background:var(--wind);border-color:var(--wind);color:#04202a}
+.time{display:flex;align-items:center;gap:10px;flex:1 1 240px}
+.time input{flex:1;accent-color:var(--sun);height:40px}
+#play{min-height:40px;min-width:60px;border-radius:20px;border:0;background:#e9eef3;color:#0d1b2a;font-weight:700;cursor:pointer}
+#tm{font-weight:700;min-width:3.2em}
+</style>
+<header id="hero"><div class="wrap">
+<div>
+<h1>3座29H<br>單位環境分析</h1>
+<p class="loc">元朗 元龍街8號 YOHO Town 第1期・兩房・實用434呎・北／西向</p>
+<p class="verdict">在今次睇的7個單位中，29H 是唯一叫價低於合理價的高層單位。最大的缺點是<b>夏季西斜</b>，以及北窗前約<b>12米</b>便是2座（官方3D數據）。</p>
+<div class="stats">
+<div><b class="big">640萬</b><span>叫價（呎價 $14,747）</span></div>
+<div><b class="big">665萬</b><span>網上估值（呎價 $15,323）</span></div>
+<div><b class="big" id="hs1">–</b><span>西窗夏至直射時數</span></div>
+<div><b class="big">26層</b><span>29樓實際樓層（跳過4、14、24樓）</span></div>
+</div>
+<p class="keys">鍵盤：← → 切換章節、空白鍵播放一天、F 全屏。3D 模型可拖動旋轉。</p>
+</div>
+<div>
+<div id="stage" aria-label="YOHO Town 3D 模型"><div id="load">3D 模型載入中…</div><div id="hud"></div><div id="lbl"></div></div>
+<div class="ctl"><div class="seg" id="seasons" role="group" aria-label="季節"></div></div>
+<div class="ctl"><div class="seg w" id="ty" role="group" aria-label="風向"></div></div>
+<div class="ctl"><div class="time"><button id="play" type="button">播放</button><input id="t" type="range" min="330" max="1200" step="5" value="900" aria-label="時間"><span id="tm" class="num">15:00</span></div></div>
+</div>
+</div></header>
+
+<style>
+.ch{padding-block:56px 40px;border-bottom:1px solid var(--line)}
+.ch.alt{background:var(--paper)}
+.no{font-family:Archivo,sans-serif;font-weight:800;color:var(--sun);font-size:15px;margin-bottom:4px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 22px;font-size:17px}
+.lead b{color:var(--ink)}
+.src{font-size:13px;color:var(--mute);margin:16px 0 0}
+.src a{color:var(--wind)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.alt .card{background:var(--bg)}
+.card h3{margin:0 0 8px;font-size:18px}.card h3 small{color:var(--mute);font-weight:400;font-size:13px;margin-left:6px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:15px}.row span:first-child{color:var(--mute);flex:none}.row span:last-child{text-align:right}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:3px 0 10px}.bar i{display:block;height:100%;background:var(--sun)}
+</style>
+
+<section class="ch" id="c1"><div class="wrap">
+<div class="no">01 時程</div>
+<h2>22年樓齡，經歷兩次高低循環</h2>
+<p class="lead">29H 由2003年一手 <b>115.4萬</b>，到現時叫價 <b>640萬</b>。現業主在2024年低位以480萬買入，持有兩年，所以有議價空間。</p>
+<style>
+#tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;border-top:3px solid var(--ink)}
+#tl div{padding:12px 14px 14px 0;border-right:1px solid var(--line);margin-right:14px}
+#tl .y{font-family:Archivo,sans-serif;font-weight:800;font-size:22px}
+#tl .y.r{color:var(--risk)}#tl .y.s{color:var(--sun)}
+#tl p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<div id="tl">
+<div><span class="y">2003.08</span><p>沙士期間一手開售，29H 以115.4萬售出</p></div>
+<div><span class="y">2004.04</span><p>入伙，取得入伙紙</p></div>
+<div><span class="y">2016.10</span><p>前業主以452萬買入</p></div>
+<div><span class="y r">2020.05</span><p>3座墮樓事故紀錄（單位據報為A室，未核實）</p></div>
+<div><span class="y">2021–22</span><p>屋苑高峰，兩房呎價約16,000–18,500</p></div>
+<div><span class="y">2024.10</span><p>現業主以480萬買入，低於同類單位約13%</p></div>
+<div><span class="y r">2026.01</span><p>7座中層火警（與29H 無關）</p></div>
+<div><span class="y s">2026.12</span><p>放售640萬，網上估值665萬</p></div>
+</div>
+<p class="src">來源：土地註冊處查冊（2026-12-20）、squarefoot 成交紀錄、美聯物業資料、property.hk 事故資料庫。</p>
+</div></section>
+
+<section class="ch alt" id="c2"><div class="wrap">
+<div class="no">02 價格</div>
+<h2>叫價低於屋苑今年平均約2.5%</h2>
+<p class="lead">屋苑兩房呎價在2024–25年跌至約 <b>$13,000</b>，2026年回升至約 <b>$15,120</b>。29H 叫價呎價 <b>$14,747</b>，低於今年平均，也低於估值。</p>
+<style>#pc{width:100%;height:320px;display:block}#pc text{font-size:12px;fill:var(--mute)}</style>
+<svg id="pc" role="img" aria-label="29H 及屋苑呎價走勢"></svg>
+<p class="src">屋苑平均：squarefoot 兩房（390–475呎）成交抽樣計算，2022–2026年共134宗，屬抽樣，並非全部成交。29H 歷史：土地註冊處。</p>
+</div></section>
+
+<section class="ch" id="c3"><div class="wrap">
+<div class="no">03 比較</div>
+<h2>7個單位中，只有29H 叫價低於合理價</h2>
+<p class="lead">「合理價」參考2026年同座或同款單位的成交，以及網上估值。負數代表叫價較便宜。</p>
+<style>
+.cmp{display:grid;grid-template-columns:7em minmax(0,1fr) 3.6em;gap:6px 10px;align-items:center}
+.cmp .lab{font-weight:700;font-size:15px}.cmp .lab small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.cmp .trk{position:relative;height:26px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--ink) calc(50% - 1px),var(--ink) calc(50% + 1px),transparent calc(50% + 1px))}
+.cmp .trk i{position:absolute;top:4px;height:18px;border-radius:3px}
+.cmp .v{font-family:Archivo,sans-serif;font-weight:800;text-align:right}
+.cmp .me .lab{color:var(--sun)}
+</style>
+<div class="cmp" id="cmp"></div>
+<p class="src">比較依據：3座13H 638萬（2026-06）、5座37D 680萬（2026-11）、7座5E 620萬（2026-06）等 squarefoot 成交。</p>
+</div></section>
+
+<section class="ch alt" id="c4"><div class="wrap">
+<div class="no">04 座向</div>
+<h2>H室向北及向西，估值比向南的E室低3.8%</h2>
+<p class="lead">按「C室東南、F室西南」推算全層座向。向北的單位一般比向南的低1–4%，越偏西北折讓越大。H室與A室同在北翼，窗戶隔着凹位相對。</p>
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+#plan{width:100%;max-width:460px;display:block;margin:0 auto}
+#plan text{font-family:Archivo,"Noto Sans TC",sans-serif}
+</style>
+<div class="two">
+<svg id="plan" viewBox="0 0 400 420" role="img" aria-label="3座29樓平面座向圖"></svg>
+<div class="cards" id="vals"></div>
+</div>
+<p class="src">估值：戴德梁行網上估價（2026-12-21），8個估值來自同一模型，只算一個來源。座向由你提供的C、F室方向推算。</p>
+</div></section>
+
+<section class="ch" id="c5"><div class="wrap">
+<div class="no">05 日照</div>
+<h2 id="h5">西窗夏季下午西斜，冬季幾乎無直射</h2>
+<p class="lead">按元朗經緯度計算每月21日每小時的直射分鐘數，並計及鄰座和3座自身西翼的遮擋。顏色越深，直射越多。</p>
+<style>
+.hm{display:grid;grid-template-columns:3.2em repeat(14,minmax(0,1fr));gap:2px;font-size:11px;margin-bottom:22px}
+.hm b{font-weight:400;color:var(--mute);text-align:center;align-self:end}
+.hm span{height:20px;border-radius:2px}
+.hm .m{color:var(--mute);text-align:right;padding-right:4px;line-height:20px}
+.hmt{font-weight:700;margin:0 0 6px}
+.lg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:18px}
+.lg i{width:80px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--line),var(--sun))}
+</style>
+<div class="lg">0分鐘<i></i>每小時60分鐘</div>
+<div class="two" style="align-items:start">
+<div><p class="hmt">西窗</p><div class="hm" id="hmW"></div></div>
+<div><p class="hmt">北窗</p><div class="hm" id="hmN"></div></div>
+</div>
+<div class="cards" id="sunc"></div>
+<p class="src">大廈：地政總署 3D-BIT00 官方模型。太陽位置：NOAA 公式；假設全日晴天，陽光與窗面夾角少於約12°不計，沒有計算露台或冷氣機罩遮擋。</p>
+</div></section>
+
+<section class="ch alt" id="c6"><div class="wrap">
+<div class="no">06 氣流</div>
+<h2 id="h6">北窗：8號西北最當風；西窗所有情況平靜</h2>
+<p class="lead" id="t8f">計算中…</p>
+<div class="cards" id="t8c" style="margin-bottom:22px"></div>
+<div class="cards" id="windc"></div>
+<style>
+.sub{font-size:22px;margin:34px 0 6px;font-weight:900}
+#lbmseg button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+#lbmseg button[aria-pressed=true]{background:var(--wind);border-color:var(--wind);color:#04202a}
+#lbm{width:100%;max-width:560px;aspect-ratio:1;display:block;border-radius:8px;background:#0b1626}
+.wl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:10px 0 14px}
+.wl i{flex:1;max-width:240px;height:10px;border-radius:2px;background:linear-gradient(90deg,#1b2a6b,#2f7fd1 25%,#43c59e 50%,#f2d43b 69%,#e5484d)}
+.big2{font-family:Archivo,sans-serif;font-weight:800;font-size:34px;line-height:1}
+</style>
+<h3 class="sub">2D 氣流模擬：29H 高度（約82米）水平切面，並列 3D 結果</h3>
+<p class="lead" id="lbmf">載入模擬結果中…</p>
+<div class="seg" id="lbmseg" role="group" aria-label="風向個案" style="margin-bottom:12px"></div>
+<div class="two" style="align-items:start">
+<div><canvas id="lbm" width="560" height="560" aria-label="風速比色圖及流線"></canvas>
+<div class="wl">0<i></i>1.6 以上（風速比＝局部風速 ÷ 來風風速）</div></div>
+<div><div class="cards" id="lbmp" style="margin-bottom:12px"></div><div class="cards" id="lbmall"></div></div>
+</div>
+<p class="src">2D 模擬：Lattice Boltzmann（D2Q9＋Smagorinsky），格距1.5米，600米×600米，切面取29H高度，只計高於切面的塔樓；詳見「結論」章的假設與限制。八號風球次數及平均時長：<a href="https://www.hko.gov.hk/tc/publica/tc/tc2023/table46.html">香港天文台 1956–2023</a>。季候風方向按規劃署 200 米高空風數據（網格 e_00194）：冬季東北偏北、夏季南風。3D 模擬（D3Q19，格距3米；8號西北加做2米收斂測試）及互動立體氣流見<a href="https://claude.ai/artifact/Nu3eMgaMidFY4KCJKMQB9u">「氣流分析」頁</a>。上方卡片的受風程度 = 迎風角度 × 左右20°內300米沒有大廈遮擋的比例；屬示意，不是 CFD，沒有計算峽谷效應。</p>
+</div></section>
+
+<section class="ch" id="c7"><div class="wrap">
+<div class="no">07 視野</div>
+<h2 id="h7">北望被2座遮擋</h2>
+<p class="lead">拉動樓層，看看從3座H室窗口望出去，每個方向最近的大廈在多遠。紅色代表100米內被擋，橙色代表300米內，藍色代表開揚。</p>
+<style>
+#fan{width:100%;max-width:440px;display:block;margin:0 auto}
+#fan text{font-size:12px;fill:var(--mute);font-family:Archivo,sans-serif}
+.fl{display:flex;align-items:center;gap:12px;margin:0 0 12px}.fl input{flex:1;accent-color:var(--sun);height:44px}.fl b{font-family:Archivo,sans-serif;font-size:22px;min-width:3em}
+</style>
+<div class="two">
+<svg id="fan" viewBox="-220 -220 440 440" role="img" aria-label="視野扇形圖"></svg>
+<div><div class="fl"><span>樓層</span><input id="fl" type="range" min="0" max="34" value="25" aria-label="樓層"><b id="flv">29樓</b></div><div class="cards" id="viewc"></div></div>
+</div>
+<style>
+.dt{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px}
+.dt th,.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.dt th{font-size:13px;color:var(--mute);font-weight:400}
+.dt .up{color:var(--risk);font-weight:700}.dt .dn{color:var(--ok);font-weight:700}
+</style>
+<h3 class="sub">與舊估算（按 Google 地圖）的差異</h3>
+<table class="dt stack"><thead><tr><th>項目</th><th>舊估算</th><th>官方3D數據</th><th>差異</th></tr></thead><tbody>
+<tr><td>北窗至2座</td><td>約26米</td><td><b>約11.4米</b></td><td class="up">近了約56%</td></tr>
+<tr><td>西窗前方最近大廈</td><td>開揚</td><td>7座，約38米</td><td class="up">新增遮擋</td></tr>
+<tr><td>29H 離地高度</td><td>約92米</td><td>約82米</td><td>低約10米</td></tr>
+<tr><td>西窗直射（夏至）</td><td>5.3小時</td><td>5.5小時</td><td>+0.2小時</td></tr>
+<tr><td>西窗直射（春分／秋分）</td><td>3.4／3.5小時</td><td>2.2／2.2小時</td><td class="dn">約−1.2小時（7座遮擋）</td></tr>
+<tr><td>西窗直射（冬至）</td><td>0.3小時</td><td>0.2小時</td><td>−0.1小時</td></tr>
+<tr><td>八號風球受風「高」</td><td>14%時數</td><td>0%</td><td class="dn">8號西北被8座部分遮擋</td></tr>
+<tr><td>八號風球受風「中」</td><td>40%時數</td><td>54%時數</td><td class="up">+14個百分點</td></tr>
+<tr><td>北窗前風速比（最高）</td><td>未計算</td><td>2D 0.81（8號東北）／3D 1.18（8號西北）</td><td class="up">新增氣流模擬</td></tr>
+</tbody></table>
+<p class="src">大廈輪廓及高度：地政總署 3D Spatial Data 3D-BIT00（圖格 6-NW-10C、10D、15A、15B，2026年版），屬 L1 模型（由佔地輪廓拉高），沒有露台細節。29樓高度按每層約2.85米推算。</p>
+</div></section>
+
+<section class="ch alt" id="c8"><div class="wrap">
+<div class="no">08 天際線</div>
+<h2>29H 位於3座約四分之三高度，北面緊貼2座</h2>
+<p class="lead">29H 約離地 <b>82米</b>。東列5座大廈南北排列，每座之間最窄只有約9米；北面的1、2座較高，西面的7、8、9座在約30–80米外。</p>
+<style>#sky{width:100%;height:300px;display:block}#sky text{font-size:12px;fill:var(--mute);font-family:Archivo,"Noto Sans TC",sans-serif}</style>
+<svg id="sky" role="img" aria-label="各座高度比較"></svg>
+<p class="src">高度：地政總署 3D-BIT00 頂部高度減地面約4.9mPD；Midtown 取周邊最高塔樓約數。</p>
+</div></section>
+
+<section class="ch" id="c9"><div class="wrap">
+<div class="no">09 風險</div>
+<h2>樓距和西斜最值得落訂前處理</h2>
+<style>
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.risk div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.risk .lv{font-weight:900;font-size:14px}.risk .hi{color:var(--risk)}.risk .md{color:var(--sun)}.risk .lo{color:var(--ok)}.risk .uk{color:var(--mute)}
+.risk h3{margin:4px 0 6px;font-size:18px}.risk p{margin:0;font-size:15px;color:var(--mute)}
+</style>
+<div class="risk">
+<div><span class="lv hi">高</span><h3>夏季西斜</h3><p>西窗夏至約13:20–19:00直射；春秋分下午有7座（約38米外）遮擋部分陽光。對策：西窗貼隔熱膜、換 Low-E 氣密窗，預留較強冷氣。</p></div>
+<div><span class="lv hi">高</span><h3>北面樓距只有約12米</h3><p>按地政總署3D數據，29H北翼末端與2座南翼末端相距約11.6米，而且正對2座同一列單位。睇樓時確認對面是窗口還是外牆，以及私隱程度。</p></div>
+<div><span class="lv hi">高</span><h3>北窗：八號東北及西北</h3><p>北窗與2座只隔11.6米。2D 模擬8號東北風速比0.81；3D 模擬8號西北時氣流繞過2座從上方灌入，風速比約1.2（2米格距驗證後維持）。窗框要按高風壓規格揀。西窗所有情況平靜。</p></div>
+<div><span class="lv lo">低至中</span><h3>對面A室事故</h3><p>銀行網上估價未見扣減，29H 本身不是凶宅；影響主要在轉售速度。</p></div>
+<div><span class="lv uk">未知</span><h3>Midtown 第3期資助房屋</h3><p>房協約720伙，約2028年落成，位置未確認，未納入模型。</p></div>
+<div><span class="lv lo">低</span><h3>地契及樓齡</h3><p>批約年期至2047年，《政府租契續期條例》已生效；樓齡22年，按揭一般沒有限制。</p></div>
+</div>
+</div></section>
+
+<section class="ch alt" id="c10"><div class="wrap">
+<div class="no">10 結論</div>
+<h2>結論</h2>
+<style>
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;counter-reset:a}
+.act div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.act b{display:block;font-size:17px;margin-bottom:4px}
+.act p{margin:0;font-size:15px;color:var(--mute)}
+.offer{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 24px}
+.offer div{border-top:3px solid var(--sun);padding-top:6px}
+.offer .big{font-size:36px;font-weight:800;display:block;line-height:1.1}
+.offer span{font-size:13px;color:var(--mute)}
+</style>
+<p class="lead">出價資料已隱藏。</p>
+<div class="act">
+<div><b>現場確認對望</b><p>官方數據顯示北窗與2座相距約12米，睇樓時看清楚對面是否窗口相對、需否長期拉窗簾。</p></div>
+<div><b>正式估價</b><p>經按揭轉介公司向2–3間估價行索取29H正式估價，確認沒有「不予估價」。</p></div>
+<div><b>臨約加條款</b><p>要求律師加入賣方聲明：單位內未發生非自然死亡，如不屬實可撤銷並取回訂金。</p></div>
+<div><b>預算裝修</b><p>北窗按高風壓規格換氣密窗（82米高，局部風速可達來風約1.2倍，可把這兩個數字交給窗商核算）；西窗加隔熱膜。</p></div>
+</div>
+<h3 class="sub">假設與限制</h3>
+<ul style="color:var(--mute);font-size:15px;max-width:80ch;padding-left:20px">
+<li>大廈幾何：地政總署 3D-BIT00 L1 模型，由佔地輪廓拉高，沒有露台、窗台、冷氣機位等凸出物；實際玻璃之間的距離可能比11.4米更近。</li>
+<li>29樓高度：按3座總高約111.7米、36層推算，每層約2.85米，29H 窗中心約離地82米，誤差約 ±3米。</li>
+<li>日照：NOAA 太陽位置公式，假設全日晴天；陽光與窗面夾角少於約12°不計。</li>
+<li>2D 風場模擬只是一個水平切面：沒有垂直方向的氣流（例如沿大廈外牆向下沖的風、越過樓頂的風），也沒有地面粗糙度和風速隨高度增加的效應。</li>
+<li>模擬的雷諾數遠低於真實情況（真實約10⁷，模擬約10²–10³），渦流和尾流會比實際更大、更規則；結果只適合比較「哪裡較受風、哪裡較靜」，不能當作實際風速。</li>
+<li>模擬只計高於切面（約82米）的塔樓，忽略平台及低座建築；格距1.5米，2、3座之間的窄縫只有約6–8格，射流強度有一定誤差。</li>
+<li>風向：季候風按規劃署 200 米高空風數據（冬季東北偏北約20°；夏季南風約180°，取代原先假設的西南215°，原個案保留作比較）；八號風球取信號方向，元朗內陸實際風向會有偏差。</li>
+<li>3D 氣流：自寫 D3Q19 LBM，格距3米，域432×432×162米；雷諾數約10²，屬示意。3D 與 2D 窗前數值多數相差超過30%，除8號西北（已做2米收斂測試）外，窗前數值以2D為準並列作未解決風險。</li>
+<li>以上均非專業風洞測試或 CFD 報告，亦非估價或投資建議。</li>
+</ul>
+<p class="src">本頁所有估算只供參考，並非專業估價或投資建議。</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CH=[['c1','時程'],['c2','價格'],['c3','比較'],['c4','座向'],['c5','日照'],['c6','氣流'],['c7','視野'],['c8','天際線'],['c9','風險'],['c10','結論']];
+$('nav').innerHTML=CH.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join('');
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of $('nav').children)a.classList.toggle('on',a.dataset.id===e.target.id);const a=$('nav').querySelector('.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});}},{rootMargin:'-40% 0px -55% 0px'});
+CH.forEach(([id])=>io.observe($(id)));
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const y=scrollY+80;const tops=CH.map(([id])=>$(id).offsetTop);let i=tops.findIndex(t=>t>y);if(i<0)i=tops.length;const k=e.key==='ArrowRight'?i:Math.max(0,i-2);const id=CH[Math.min(k,CH.length-1)][0];$(id).scrollIntoView();e.preventDefault();}});
+
+// 02 price chart
+const P29=[[2003.65,2659,'一手'],[2005.97,4032],[2011.42,7258],[2014.73,9908],[2016.75,10415],[2024.79,11060,'480萬']];
+const EST=[[2022.5,15998],[2023.5,16155],[2024.5,13112],[2025.5,13026],[2026.5,15120]];
+const ASK=[2026.97,14747],VAL=[2026.97,15323];
+function drawPC(){const svg=$('pc'),W=svg.clientWidth,H=320,L=48,R=W<500?14:70,T=16,B=30;
+ const x=v=>L+(v-2003)/(2027.2-2003)*(W-L-R),y=v=>T+(1-v/18000)*(H-T-B);
+ let s='';for(let v=0;v<=18000;v+=3000)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v?v/1000+'k':'0'}</text>`;
+ for(let yr=2004;yr<=2026;yr+=W<500?6:4)s+=`<text x="${x(yr)}" y="${H-8}" text-anchor="middle">${yr}</text>`;
+ s+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${P29.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;
+ s+=P29.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--ink)"/>`).join('');
+ s+=`<polyline fill="none" stroke="var(--wind)" stroke-width="3" points="${EST.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;
+ s+=EST.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--wind)"/>`).join('');
+ s+=`<line x1="${x(2024.79)}" y1="${y(11060)}" x2="${x(ASK[0])}" y2="${y(ASK[1])}" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<circle cx="${x(ASK[0])}" cy="${y(ASK[1])}" r="6" fill="var(--sun)"/><circle cx="${x(VAL[0])}" cy="${y(VAL[1])}" r="5" fill="none" stroke="var(--sun)" stroke-width="2"/>`;
+ s+=`<text x="${x(2022.5)}" y="${y(16155)-12}" fill="var(--wind)" style="fill:var(--wind);font-weight:700">屋苑兩房平均</text>`;
+ s+=`<text x="${x(2010)}" y="${y(7258)-12}" style="fill:var(--ink);font-weight:700">29H 成交</text>`;
+ s+=`<text x="${x(ASK[0])-8}" y="${y(ASK[1])+20}" text-anchor="end" style="fill:var(--sun);font-weight:700">叫價 $14,747</text>`;
+ s+=`<text x="${x(VAL[0])-8}" y="${y(VAL[1])-10}" text-anchor="end" style="fill:var(--sun)">估值 $15,323</text>`;
+ svg.innerHTML=s;}
+const roP=new ResizeObserver(drawPC);roP.observe($('pc'));
+
+// 03 compare
+const CMP=[['3座 29H','640萬',-4.5,'低於估值3.8%'],['7座 2E','610萬',-2,'同款5樓620萬'],['1座 38B','638萬',1,'3座39F 623萬'],['5座 19G','638萬',2,'同座23G 625萬'],['7座 2H','635萬',4,'低層單位'],['7座 16D','660萬',4,'9座27D 638萬'],['6座 12F','660萬',5,'按今年均價約625萬']];
+$('cmp').innerHTML=CMP.map(([n,p,d,why],i)=>{const w=Math.abs(d)/6*50,l=d<0?50-w:50;return `<div class="lab${i?'':' me'}" style="${i?'':'color:var(--sun)'}">${n}<small>${p}・${why}</small></div><div class="trk"><i style="left:${l}%;width:${w}%;background:${d<0?'var(--ok)':'var(--risk)'}"></i></div><div class="v" style="color:${d<0?'var(--ok)':'var(--risk)'}">${d>0?'+':''}${d}%</div>`;}).join('');
+
+// 04 plan
+const V={A:[762,517],B:[632,394],C:[639,394],D:[762,517],E:[691,434],F:[639,394],G:[620,394],H:[665,434]};
+const psf=k=>Math.round(V[k][0]*1e4/V[k][1]);
+const WG={H:[150,40,50,120],A:[200,40,50,120],B:[240,150,120,50],C:[240,200,120,50],E:[150,240,50,120],D:[200,240,50,120],G:[40,150,120,50],F:[40,200,120,50]};
+const dir={A:'北',B:'東北',C:'東南',D:'南',E:'南',F:'西南',G:'西北',H:'北／西'};
+const ps=Object.keys(V).map(psf),mn=Math.min(...ps),mx=Math.max(...ps);
+let s=`<rect x="160" y="160" width="80" height="80" fill="var(--line)"/>`;
+for(const k in WG){const [x,y,w,h]=WG[k],t=(psf(k)-mn)/(mx-mn),me=k==='H';
+ s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${me?'var(--sun)':`color-mix(in srgb,var(--wind) ${25+t*60}%,var(--bg))`}" stroke="${k==='A'?'var(--risk)':'var(--bg)'}" stroke-width="${k==='A'?3:2}" ${k==='A'?'stroke-dasharray="6 4"':''}/>`;
+ s+=`<text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${k}</text><text x="${x+w/2}" y="${y+h/2+14}" text-anchor="middle" font-size="11" fill="var(--ink)">${psf(k).toLocaleString()}</text>`;}
+s+=`<path d="M150 30 L150 12 M140 22 L150 8 L160 22" stroke="var(--sun)" stroke-width="3" fill="none"/><text x="168" y="22" font-size="16" font-weight="800" fill="var(--sun)">N 北</text>`;
+s+=`<text x="200" y="408" text-anchor="middle" font-size="13" fill="var(--mute)">往北約12米：2座・紅虛線：A室（據報事故單位）</text>`;
+s+=`<path d="M140 100 L112 100" stroke="var(--risk)" stroke-width="3" marker-end="url(#ar)"/><path d="M175 30 L175 12" stroke="var(--risk)" stroke-width="3"/>`;
+s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--risk)"/></marker></defs>`;
+$('plan').innerHTML=s;
+$('vals').innerHTML=Object.keys(V).map(k=>`<div class="card" style="${k==='H'?'border-color:var(--sun)':''}"><h3>${k}室<small>${dir[k]}・${V[k][1]}呎</small></h3><div class="row"><span>估值</span><span class="num">${V[k][0]}萬</span></div><div class="row"><span>呎價</span><span class="num">$${psf(k).toLocaleString()}</span></div></div>`).join('');
+
+// 08 skyline
+const SKY=[['9座',107.5],['8座',104.7],['7座',104.6],['1座',115.5],['2座',113],['3座',111.7],['5座',108.3],['6座',106.5],['Midtown',160]];
+function drawSky(){const svg=$('sky'),W=svg.clientWidth,H=300,L=36,B=26,T=12,n=SKY.length,bw=(W-L-8)/n;
+ const y=v=>T+(1-v/160)*(H-T-B);let s='';
+ for(let v=0;v<=150;v+=50)s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}m</text>`;
+ SKY.forEach(([n2,st],i)=>{const h=st,x=L+i*bw+bw*.18,w=bw*.64;s+=`<rect x="${x}" y="${y(h)}" width="${w}" height="${y(0)-y(h)}" fill="${n2==='3座'?'var(--sun)':n2==='Midtown'?'var(--line)':'color-mix(in srgb,var(--ink) 22%,var(--bg))'}"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${n2}</text>`;});
+ s+=`<line x1="${L}" x2="${W}" y1="${y(81.75)}" y2="${y(81.75)}" stroke="var(--risk)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-4}" y="${y(81.75)-6}" text-anchor="end" style="fill:var(--risk);font-weight:700">29H 約82m</text>`;
+ svg.innerHTML=s;}
+const roS=new ResizeObserver(drawSky);roS.observe($('sky'));
+}
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TW=[['1',0,76],['2',1,38],['3',-1,0],['5',0,-38],['6',-1,-75],['7',-63,13],['8',-106,70],['9',-126,101]];
+const PAL=[[0,[27,42,107]],[.4,[47,127,209]],[.8,[67,197,158]],[1.1,[242,212,59]],[1.6,[229,72,77]]];
+const col=v=>{for(let i=1;i<PAL.length;i++){if(v<=PAL[i][0]||i===PAL.length-1){const [a,ca]=PAL[i-1],[b,cb]=PAL[i];const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,k)=>Math.round(c+(cb[k]-c)*t));}}};
+const lv=r=>r<0.3?'平靜':r<0.7?'微風':r<1.0?'接近來風':'加速';
+fetch('wind.json').then(r=>r.json()).then(W=>{
+ const G=W.G,H=W.half,cv=$('lbm'),ctx=cv.getContext('2d');
+ const cases=W.cases.map(c=>({...c,q:Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0)),v:Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;})}));
+ let ci=3;
+ const off=document.createElement('canvas');off.width=G;off.height=G;const octx=off.getContext('2d');
+ const toPx=(E,N)=>[(E-(W.cx-H))/(2*H)*cv.width,((W.cy+H)-N)/(2*H)*cv.height];
+ function draw(){const c=cases[ci],img=octx.createImageData(G,G);
+  for(let i=0;i<G*G;i++){const q=c.q[i];let rgb=q===255?[60,66,74]:col(q/254*2);img.data.set([...rgb,255],i*4);}
+  octx.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,cv.width,cv.height);
+  const S=G/2,vx=(x,y)=>{const i=Math.min(S-1,Math.max(0,Math.round(y)))*S+Math.min(S-1,Math.max(0,Math.round(x)));return [c.v[i*2]/127*2.2,c.v[i*2+1]/127*2.2];};
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1;const sc=cv.width/S;
+  for(let sy=2;sy<S;sy+=6)for(let sx=2;sx<S;sx+=6){for(const dir of [1,-1]){let x=sx,y=sy;ctx.beginPath();ctx.moveTo(x*sc,y*sc);
+   for(let k=0;k<70;k++){const [u,v]=vx(x,y);const m=Math.hypot(u,v);if(m<0.03)break;x+=dir*u/m*.7;y-=dir*v/m*.7;if(x<0||y<0||x>=S||y>=S)break;ctx.lineTo(x*sc,y*sc);}ctx.stroke();}}
+  ctx.font='bold 13px Archivo,sans-serif';ctx.textAlign='center';
+  for(const [n,E,N] of TW){const [x,y]=toPx(E,N);ctx.fillStyle='#fff';ctx.fillText(n,x,y+4);}
+  for(const [k,E,N] of [['N',-4.5,16.7],['W',-10.3,8.65]]){const [x,y]=toPx(E,N);ctx.fillStyle='#e5484d';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();}
+  const a=(c.deg+180)*Math.PI/180,cx0=cv.width-44,cy0=44;ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx0-Math.sin(a)*22,cy0+Math.cos(a)*22);ctx.lineTo(cx0+Math.sin(a)*22,cy0-Math.cos(a)*22);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx0+Math.sin(a)*22,cy0-Math.cos(a)*22,5,0,7);ctx.fill();ctx.font='12px sans-serif';ctx.fillText('風向',cx0,cy0+40);ctx.fillText('N↑',22,20);
+  $('lbmp').innerHTML=[['北窗前','N'],['西窗前','W']].map(([n,k])=>`<div class="card"><h3>${n}<small>${c.n}</small></h3><span class="big2">${c.p[k].toFixed(2)}</span> <span style="color:var(--mute)">${lv(c.p[k])}</span></div>`).join('');
+ }
+ $('lbmseg').innerHTML=cases.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ci}">${c.n}</button>`).join('');
+ $('lbmseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.i;for(const x of $('lbmseg').children)x.setAttribute('aria-pressed',x===b);draw();});
+ const P3={20:[.11,.03],215:[.34,.16],180:[.09,.07],45:[.54,.05],135:[.59,.02],225:[.51,.10],315:[1.18,.23]};
+ $('lbmall').innerHTML=`<div class="card" style="grid-column:1/-1"><h3>七個個案比較<small>風速比・2D／3D</small></h3>${cases.map(c=>{const q=P3[c.deg];const big=q&&Math.abs(q[0]-c.p.N)/c.p.N>.3;return `<div class="row"><span>${c.n}</span><span class="num">北窗 ${c.p.N.toFixed(2)}／<b style="color:${c.deg===315?'var(--risk)':big?'var(--sun)':'inherit'}">${q?q[0].toFixed(2):'–'}</b>・西窗 ${c.p.W.toFixed(2)}／${q?q[1].toFixed(2):'–'}</span></div>`;}).join('')}<p style="margin:8px 0 0;font-size:13px;color:var(--mute)">3D 格距3米；8號西北為2米收斂測試值（3米時1.07）。橙色＝與2D相差超過30%（未解決風險），紅色＝收斂測試後以3D為準。</p></div>`;
+ const mx=cases.reduce((a,c)=>c.p.N>a.p.N?c:a);
+ $('lbmf').innerHTML=`東列5座大廈連成一道「牆」，每座之間只有約9–12米窄縫。29H <b>西窗位於凹位，所有個案風速比都低於0.3（2D 0.02–0.11，3D 最高0.23），屬平靜</b>。<b>北窗正對2、3座之間的窄縫</b>：2D 以8號東北最強（0.81）；3D 以<b>8號西北最強</b>，氣流繞過2座後從上方灌入窄縫，格距由3米加密到2米，風速比由1.07升至<b>1.18</b>，結果維持，屬主要結論（2D 只得0.40，因二維模擬無法反映這股氣流）。`;
+ draw();
+}).catch(()=>{$('lbmf').textContent='模擬結果載入失敗。';});
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+{
+const LAT=22.445,LON=114.03,TZ=8,R=Math.PI/180;
+const SEASONS=[{n:'春分',d:'3月20日',doy:79,wf:110,wn:'東至東南風',wt:'回南天，潮濕'},{n:'夏至',d:'6月21日',doy:172,wf:180,wn:'南風（規劃署200米）',wt:'夏季季候風，間中颱風'},{n:'秋分',d:'9月23日',doy:266,wf:60,wn:'東至東北風',wt:'天氣轉乾爽'},{n:'冬至',d:'12月22日',doy:356,wf:20,wn:'北至東北風',wt:'東北季候風，乾冷'}];
+const SITE=await fetch('site.json').then(r=>r.json());
+const TID={'2190133652':'1','2189933613':'2','2190033575':'3','2190133536':'5','2189933500':'6','2183833588':'7','2179133649':'8','2177533677':'9'};
+const storey=f=>f-[4,14,24,34].filter(x=>x<=f).length;
+const winY=f=>9+(storey(f)-1)*2.85+1.5;
+const mkWin=f=>[{f:'N',n:'北窗',p:new THREE.Vector3(-4.5,winY(f),-13.74),nv:new THREE.Vector3(0,0,-1)},{f:'W',n:'西窗',p:new THREE.Vector3(-7.3,winY(f),-8.65),nv:new THREE.Vector3(-1,0,0)}];
+const WIN=mkWin(29);
+const CEN=new THREE.Vector3(-30,0,10);
+const $=id=>document.getElementById(id);
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);$('load').remove();
+const lr=new CSS2DRenderer({element:$('lbl')});
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,1,6000);cam.position.set(210,230,300);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-20,50,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.48;ctl.minDistance=120;ctl.maxDistance=1600;
+function tag(text,cls,x,y,z){const e=document.createElement('div');e.className='tag '+(cls||'');e.textContent=text;const o=new CSS2DObject(e);o.position.set(x,y,z);scene.add(o);return o;}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),new THREE.MeshStandardMaterial({color:0x34433a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const blockers=[];
+const mT=new THREE.MeshStandardMaterial({color:0xe6e1d6,roughness:.85}),m3=new THREE.MeshStandardMaterial({color:0xf2b766,roughness:.8}),mO=new THREE.MeshStandardMaterial({color:0xaab4bd,roughness:.9});
+for(const b of SITE){const h=b.t-b.b;if(h<2||b.r.length<3)continue;
+ let g;try{g=new THREE.ExtrudeGeometry(new THREE.Shape(b.r.map(([x,z])=>new THREE.Vector2(x,-z))),{depth:h,bevelEnabled:false});}catch(e){continue;}
+ g.rotateX(-Math.PI/2);const tid=TID[b.id];const me=new THREE.Mesh(g,tid==='3'?m3:tid?mT:mO);me.position.y=Math.max(0,b.b);me.castShadow=me.receiveShadow=true;
+ me.userData.name=tid?tid+'座':(h>60?'鄰近大廈':'低座建築');scene.add(me);if(h>4)blockers.push(me);
+ if(tid){let cx=0,cz=0;for(const [x,z] of b.r){cx+=x;cz+=z;}tag(tid+'座','',cx/b.r.length,b.t+6,cz/b.r.length);}}
+const mH=new THREE.MeshBasicMaterial({color:0xe5484d});
+for(const w of WIN){const b=new THREE.Mesh(new THREE.BoxGeometry(w.f==='N'?3.4:.8,3,w.f==='N'?.8:4.5),mH);b.position.copy(w.p);scene.add(b);}
+tag('29H','h',-4.5,winY(29)+8,-16);tag('N','n',CEN.x,4,-330);
+scene.add(new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(CEN.x,2,-230),90,0xf29a1f,24,14));
+const hemi=new THREE.HemisphereLight(0xcfe3ff,0x3a4a3a,.8);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-450,right:450,top:450,bottom:-450,near:10,far:2400});sun.shadow.bias=-0.0006;sun.target.position.copy(CEN);scene.add(sun,sun.target);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(16,24,16),new THREE.MeshBasicMaterial({color:0xffc24a}));scene.add(ball);
+const pathGeo=new THREE.BufferGeometry();const path=new THREE.Line(pathGeo,new THREE.LineDashedMaterial({color:0xf29a1f,dashSize:12,gapSize:8}));scene.add(path);
+
+function sunPos(doy,min){const h=min/60,g=2*Math.PI/365*(doy-1+(h-12)/24);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const ha=((min+eq+4*LON-60*TZ)/4-180)*R,la=LAT*R;const cz=Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(ha);
+ const alt=Math.asin(Math.max(-1,Math.min(1,cz)));const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(de)*Math.cos(la))+Math.PI;
+ return {alt,az,v:new THREE.Vector3(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))};}
+const rc=new THREE.Raycaster();
+function hit(p,dir,far){rc.set(p,dir);rc.far=far||4000;const h=rc.intersectObjects(blockers,false);return h[0]||null;}
+const fromV=deg=>new THREE.Vector3(Math.sin(deg*R),0,-Math.cos(deg*R));
+const lit=(w,sp)=>sp.alt>R&&sp.v.dot(w.nv)>0.2&&!hit(w.p,sp.v);
+
+// sunlight stats
+function stats(s){const o={win:{}};
+ for(const w of WIN){let n=0,first=null,last=null;for(let m=330;m<=1200;m+=5){if(lit(w,sunPos(s.doy,m))){n++;if(first===null)first=m;last=m;}}o.win[w.f]={h:n*5/60,first,last};}
+ let rise=null,set=null;for(let m=300;m<=1230;m++){if(sunPos(s.doy,m).alt>-0.833*R){if(rise===null)rise=m;set=m;}}o.rise=rise;o.set=set;
+ const wv=fromV(s.wf);o.wind=WIN.map(w=>{const c=wv.dot(w.nv);return {n:w.n,c,b:c>0.25?hit(w.p,wv,400):null};});return o;}
+const ST=SEASONS.map(stats);
+$('hs1').textContent=ST[1].win.W.h.toFixed(1)+'小時';
+const span=x=>x.first===null?'沒有直射':hm(x.first)+'–'+hm(x.last+5);
+const windTxt=x=>x.c>0.25?(x.b?'迎風，但約'+Math.round(x.b.distance)+'米外被'+x.b.object.userData.name+'擋':'迎風'):(x.c>-0.25?'側風':'背風');
+$('sunc').innerHTML=SEASONS.map((s,i)=>{const o=ST[i];return `<div class="card"><h3>${s.n}<small>${s.d}</small></h3><div class="row"><span>日出／日落</span><span class="num">${hm(o.rise)}／${hm(o.set)}</span></div><div class="row"><span>西窗直射</span><span class="num">${o.win.W.h.toFixed(1)} 小時</span></div><div class="bar"><i style="width:${o.win.W.h/7*100}%"></i></div><div class="row"><span>北窗直射</span><span class="num">${o.win.N.h.toFixed(1)} 小時</span></div><div class="bar"><i style="width:${o.win.N.h/7*100}%"></i></div><div class="row"><span>西窗時段</span><span>${span(o.win.W)}</span></div></div>`;}).join('');
+const MD=[0,31,59,90,120,151,181,212,243,273,304,334];
+function heat(w,el){let s='<b></b>'+Array.from({length:14},(_,i)=>`<b>${i+6}</b>`).join('');
+ for(let mo=0;mo<12;mo++){s+=`<span class="m">${mo+1}月</span>`;const doy=MD[mo]+21;
+  for(let hr=6;hr<20;hr++){let n=0;for(let m=0;m<60;m+=5)if(lit(w,sunPos(doy,hr*60+m)))n++;const p=n/12;s+=`<span title="${mo+1}月21日 ${hr}時：${n*5}分鐘" style="background:color-mix(in srgb,var(--sun) ${Math.round(p*100)}%,var(--line))"></span>`;}}
+ el.innerHTML=s;}
+heat(WIN[1],$('hmW'));heat(WIN[0],$('hmN'));
+
+// seasonal wind cards
+$('windc').innerHTML=SEASONS.map((s,i)=>`<div class="card"><h3>${s.n}季候風<small>${s.wn}</small></h3><div class="row"><span>北窗</span><span>${windTxt(ST[i].wind[0])}</span></div><div class="row"><span>西窗</span><span>${windTxt(ST[i].wind[1])}</span></div><div class="row"><span>特點</span><span>${s.wt}</span></div></div>`).join('');
+
+// typhoon
+const TY=[{n:'季候風'},{n:'8號東北',deg:45,cnt:73,avg:7+49/60},{n:'8號東南',deg:135,cnt:60,avg:7+57/60},{n:'8號西南',deg:225,cnt:35,avg:4+58/60},{n:'8號西北',deg:315,cnt:31,avg:6+10/60}];
+let ti=0;const wdeg=()=>ti?TY[ti].deg:SEASONS[si].wf;const wname=()=>ti?TY[ti].n:SEASONS[si].wn;
+const totH=TY.slice(1).reduce((a,x)=>a+x.cnt*x.avg,0);
+function expo(w,deg){const c=fromV(deg).dot(w.nv);if(c<=0)return {c,e:0,b:null};let free=0,n=0,b=null;for(let a=-20;a<=20;a+=5){n++;const h=hit(w.p,fromV(deg+a),300);if(!h)free++;else if(!b||h.distance<b.distance)b=h;}return {c,e:c*free/n,b};}
+const lvl=e=>e>0.45?['hi','高','var(--risk)']:e>0.2?['md','中','var(--sun)']:['lo','低','var(--ok)'];
+const T8=TY.slice(1).map(x=>({...x,share:x.cnt*x.avg/totH,w:WIN.map(w=>({n:w.n,...expo(w,x.deg)}))}));
+const ex=x=>Math.max(...x.w.map(y=>y.e));
+const wtx=y=>y.c<=0?'背風':(y.e<0.05?'迎風但被'+y.b.object.userData.name+'擋':(y.b?'迎風，部分被'+y.b.object.userData.name+'擋':'直接迎風'));
+$('t8c').innerHTML=T8.map(x=>{const L=lvl(ex(x));return `<div class="card"><h3>${x.n}<small>${x.cnt}次・平均${Math.floor(x.avg)}時${Math.round(x.avg%1*60)}分</small></h3><div class="row"><span>佔八號總時數</span><span class="num">${Math.round(x.share*100)}%</span></div><div class="bar"><i style="width:${x.share*100}%;background:var(--wind)"></i></div>${x.w.map(y=>`<div class="row"><span>${y.n}</span><span>${wtx(y)}</span></div>`).join('')}<div class="row"><span>29H 受風程度</span><span style="color:${L[2]};font-weight:900">${L[1]}</span></div></div>`;}).join('');
+const sh=k=>Math.round(T8.filter(x=>lvl(ex(x))[0]===k).reduce((a,x)=>a+x.share,0)*100);
+$('t8f').innerHTML=`簡易迎風估算（只計迎風角度和遮擋，按懸掛時數加權）：約 <b>${sh('lo')}%</b> 時間低、<b>${sh('md')}%</b> 中、<b>${sh('hi')}%</b> 高。<b>這個估算未計窄縫射流和下沖氣流，低估了北窗</b>：按下方2D／3D氣流模擬，8號東北（約四成八號時數）北窗接近來風風速，8號西北（約一成半）北窗風速更超過來風。西窗則所有情況平靜。`;
+
+// view fan
+const FLS=Array.from({length:39},(_,i)=>i+1).filter(f=>f>1&&![4,14,24,34].includes(f));
+$('fl').max=FLS.length-1;$('fl').value=FLS.indexOf(29);
+function fan(){const f=FLS[+$('fl').value];$('flv').textContent=f+'樓';const W2=mkWin(f);const seg=[];let s='';
+ for(const r of [50,100,150,200])s+=`<circle r="${r}" fill="none" stroke="var(--line)"/>`;
+ s+=`<text x="0" y="-206" text-anchor="middle" style="fill:var(--sun);font-weight:800">N</text><text x="208" y="4">E</text><text x="0" y="216" text-anchor="middle">S</text><text x="-214" y="4">W</text>`;
+ s+=`<text x="4" y="-52">100m</text><text x="4" y="-102">300m</text><text x="4" y="-152">600m</text>`;
+ const rs=d=>d<=100?d/100*50:d<=300?50+(d-100)/200*50:d<=600?100+(d-300)/300*50:Math.min(200,150+(d-600)/400*50);
+ for(let a=0;a<360;a+=5){const v=fromV(a);const w=W2.find(w=>v.dot(w.nv)>0.17);if(!w)continue;const h=hit(w.p,v,1000);const d=h?h.distance:1000;seg.push({a,d,n:h?h.object.userData.name:null});
+  const r=rs(d),a1=(a-2.5)*R,a2=(a+2.5)*R,col=d<100?'var(--risk)':d<300?'var(--sun)':'var(--wind)';
+  s+=`<path d="M0 0 L${Math.sin(a1)*r} ${-Math.cos(a1)*r} A${r} ${r} 0 0 1 ${Math.sin(a2)*r} ${-Math.cos(a2)*r}Z" fill="${col}" opacity=".85"/>`;}
+ s+=`<circle r="6" fill="var(--ink)"/>`;$('fan').innerHTML=s;
+ const grp=[['正北（345°–15°）',x=>x.a>=345||x.a<=15],['西北（300°–340°）',x=>x.a>=300&&x.a<=340],['正西（250°–295°）',x=>x.a>=250&&x.a<=295]];
+ $('viewc').innerHTML=grp.map(([n,fn])=>{const g=seg.filter(fn);if(!g.length)return '';const md=Math.min(...g.map(x=>x.d));const blk=g.filter(x=>x.d<1000).map(x=>x.n);const who=[...new Set(blk)].join('、');return `<div class="card"><h3>${n}</h3><div class="row"><span>最近遮擋</span><span class="num">${md>=1000?'1公里內開揚':Math.round(md)+'米'}</span></div><div class="row"><span>遮擋物</span><span>${who||'沒有'}</span></div></div>`;}).join('');
+}
+$('fl').addEventListener('input',fan);fan();
+const vN=hit(WIN[0].p,WIN[0].nv,1500);
+if(vN)$('h7').textContent=`北窗正前方約${Math.round(vN.distance)}米便是${vN.object.userData.name}`;
+
+// particles & controls
+const NP=700,pp=new Float32Array(NP*3),pgeo=new THREE.BufferGeometry();const rnd=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<NP;i++){pp[i*3]=CEN.x+rnd(-450,450);pp[i*3+1]=rnd(25,180);pp[i*3+2]=CEN.z+rnd(-450,450);}
+pgeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const parts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x5ad1e6,size:5,transparent:true,opacity:.85}));scene.add(parts);
+const warr=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),140,0x5ad1e6,40,24);scene.add(warr);
+let si=1,t=900,playing=false;
+const sky0=new THREE.Color(0x0b1626),skyL=new THREE.Color(0xf0a868),skyH=new THREE.Color(0x8ec3ee);
+const seg=(id,arr,get,set)=>{$(id).innerHTML=arr.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===get()}">${x.n}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);setSeason();update();});};
+seg('seasons',SEASONS,()=>si,v=>si=v);seg('ty',TY,()=>ti,v=>ti=v);
+$('t').addEventListener('input',e=>{t=+e.target.value;update();});
+const toggle=()=>{playing=!playing;$('play').textContent=playing?'暫停':'播放';if(playing&&t>=1200)t=330;};
+$('play').addEventListener('click',toggle);
+$('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen().catch(()=>{});}catch(e){}});
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle();}if(e.key==='f'||e.key==='F')$('fs').click();});
+function setSeason(){const s=SEASONS[si],pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(s.doy,m);if(sp.alt>0)pts.push(CEN.clone().addScaledVector(sp.v,520));}
+ pathGeo.setFromPoints(pts);path.computeLineDistances();const wv=fromV(wdeg());warr.setDirection(wv.clone().negate());warr.position.copy(CEN).addScaledVector(wv,520).setY(200);}
+function update(){const s=SEASONS[si],sp=sunPos(s.doy,t);$('t').value=t;$('tm').textContent=hm(t);const up=sp.alt>0;
+ ball.visible=up;ball.position.copy(CEN).addScaledVector(sp.v,520);sun.position.copy(CEN).addScaledVector(sp.v,900);
+ sun.intensity=up?2.8*Math.min(1,Math.sin(sp.alt)*3):0;hemi.intensity=up?.55+.4*Math.min(1,Math.sin(sp.alt)*2):.25;
+ const k=Math.min(1,Math.max(0,sp.alt/(30*R)));scene.background=up?skyL.clone().lerp(skyH,k):sky0;
+ const st=WIN.map(w=>`<span class="dot ${lit(w,sp)?'on':''}"></span>${w.n}${lit(w,sp)?'直射':'無直射'}`).join('　');
+ $('hud').innerHTML=`<b>${s.n} ${hm(t)}</b><br>太陽 ${up?`方位 ${Math.round(sp.az/R)}°・仰角 ${Math.round(sp.alt/R)}°`:'已落山'}<br>${st}<br><span style="color:#5ad1e6">風：${wname()}</span>`;}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing){t+=dt*110;if(t>=1200){t=1200;playing=false;$('play').textContent='播放';}update();}
+ const wv=fromV(wdeg()),to=wv.clone().negate(),pe=new THREE.Vector3(-wv.z,0,wv.x),spd=ti?170:60,a=pgeo.attributes.position.array;
+ for(let i=0;i<NP;i++){let x=a[i*3]+to.x*spd*dt,z=a[i*3+2]+to.z*spd*dt;if(Math.abs(x-CEN.x)>460||Math.abs(z-CEN.z)>460){const r=rnd(-450,450);x=CEN.x+wv.x*440+pe.x*r;z=CEN.z+wv.z*440+pe.z*r;}a[i*3]=x;a[i*3+2]=z;}
+ pgeo.attributes.position.needsUpdate=true;ctl.update();renderer.render(scene,cam);lr.render(scene,cam);requestAnimationFrame(frame);}
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();});ro.observe(stage);
+setSeason();update();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
