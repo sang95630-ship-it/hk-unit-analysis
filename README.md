@@ -12,7 +12,7 @@
 |---|---|
 | `index.html` | 頁籤殼：讀 `units.json` 建立頁籤，以 iframe 載入 `viewer.html?u=<id>`；切換時先呼叫 `__dispose()` 釋放上一個單位的 three.js 場景，再移除 iframe |
 | `viewer.html` | 氣流頁程式（唯一一份）：立體／切面／日照三個模式；所有單位資料由 `<資料夾>/unit.json` 讀入，不寫死任何單位 |
-| `units.json` | 頁籤順序、`id`、頁籤名稱 `tab`、資料夾 `dir` |
+| `units.json` | 頁籤順序、`id`、屋苑英文名 `tab`（頁籤名稱）、單位 `unit`、資料夾 `dir` |
 | `pipeline/` | 數據處理及模擬程式（01–07）、`config.example.json`、`SKILL.md`（完整流程、下載連結、已知陷阱） |
 | `yoho-town-3-29h/` | YOHO Town 3座29H：`unit.json`、數據檔及 `report/` 10 章報告（頁籤內有連結） |
 | `greenfields-2-5f/` | 雍翠豪園 2座5F：`unit.json`、`config.json`、數據檔 |
@@ -30,7 +30,7 @@
 1. **建立資料夾**：例如 `<屋苑>-<座>-<樓層室>/`，複製 `pipeline/config.example.json` 為 `config.json`，填入坐標、窗位置、樓層。
 2. **跑 pipeline**：`01_buildings.py` → `02_osm.py` → `03_climate.py` → `04_lbm2d.py` → `05_lbm3d.py <deg>`，把 `site.json`、`wind.json`、`env.json`、`w3d.json`、`w3d_<deg>.json` 放入資料夾。
 3. **寫 unit.json**：複製現有單位的 `unit.json` 修改 `config` 及 `text`。
-4. **在 units.json 加一個頁籤**：`{"id":"…","tab":"…","dir":"<資料夾>"}`。
+4. **在 units.json 加一個頁籤**：`{"id":"…","tab":"<屋苑英文名>","unit":"<座數樓層室號>","dir":"<資料夾>"}`，例如 `{"id":"yoho-3-29h","tab":"Yoho Town","unit":"3座29H","dir":"yoho-town-3-29h"}`。頁籤只顯示 `tab`；同一屋苑有兩個或以上單位時，頁籤自動顯示為「tab unit」（例如「Yoho Town 7座2E」）。瀏覽器標題用「tab unit｜單位環境推演」。`id` 決定 `?u=` 網址，定了不要改。
 5. 執行 `python3 pipeline/07_shot_tabs.py . out` 截圖檢查每個頁籤（桌面及手機），確認沒有頁面錯誤及文字溢出。
 
 ## 數據來源
