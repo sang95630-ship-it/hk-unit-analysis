@@ -1,4 +1,4 @@
-"""Headless screenshots of a page folder (desktop 1600x900 + phone 390x844). Needs: npm i three@0.160.0 ; google-chrome.
+"""Headless screenshots of a page folder (desktop 1600x900 + phone 390x844). Needs: npm i three@0.160.0 ; google-chrome (or set CHROME=<path>; falls back to Playwright's bundled Chromium).
 usage: python3 06_shot.py <page-dir> <out-prefix>   (rewrites jsdelivr three imports to a local copy)"""
 import asyncio,subprocess,time,sys,shutil,os,glob
 from playwright.async_api import async_playwright
@@ -8,7 +8,8 @@ p=site+'/index.html';s=open(p).read().replace('https://cdn.jsdelivr.net/npm/thre
 srv=subprocess.Popen(['python3','-m','http.server','8765','-d',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+        exe=os.environ.get('CHROME','/usr/bin/google-chrome');exe=exe if os.path.exists(exe) else None
+        b=await pw.chromium.launch(executable_path=exe,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
         errs=[]
         for w,h,dsf,tag in [(1600,900,1,'desk'),(390,844,2,'phone')]:
             pg=await b.new_page(viewport={'width':w,'height':h},device_scale_factor=dsf);pg.on('pageerror',lambda e:errs.append(str(e)))

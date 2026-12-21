@@ -21,6 +21,21 @@ for w in glob.glob(os.path.join(work,'**','*.wrl'),recursive=True):
     out.append(dict(id=name,lod=name[15:17],base=round(ty+y0,2),top=round(ty+y1,2),E=tx,N=-tz,ring=ring))
 json.dump(out,open('blds.json','w'))
 E0,N0,G,R=C['origin_E'],C['origin_N'],C['ground_mPD'],C['radius']
+# Optional (config "tex_height_fix"): some L1 models are older than the textured (2E etc.) models and
+# far too low. Where textured top - L1 top > min_gap, use textured top - roof_allow (rooftop structures);
+# "override" gives an exact roof mPD per 10-digit id. Absent key = original behaviour.
+fx=C.get('tex_height_fix')
+if fx:
+    tex={}
+    for b in out:
+        if b['lod']!='01':k=b['id'][1:11];tex[k]=max(tex.get(k,-1e9),b['top'])
+    for b in out:
+        k=b['id'][1:11]
+        if b['lod']!='01':continue
+        if k in fx.get('override',{}):b['top']=fx['override'][k];print('height override',k,b['top']);continue
+        t=tex.get(k)
+        if t and fx['min_gap']<t-b['top']<250 and t-fx['roof_allow']>b['top']:
+            print('height fix',k,b['top'],'->',round(t-fx['roof_allow'],2));b['top']=round(t-fx['roof_allow'],2)
 site=[dict(r=[[round(e-E0,1),round(-(n-N0),1)] for e,n in b['ring']],b=round(b['base']-G,1),t=round(b['top']-G,1),id=b['id'][1:11])
       for b in out if b['lod']=='01' and len(b['ring'])>=3 and (b['E']-E0)**2+(b['N']-N0)**2<R*R]
 json.dump(site,open('site.json','w'),separators=(',',':'))
