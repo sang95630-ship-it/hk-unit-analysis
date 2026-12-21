@@ -22,7 +22,7 @@ description: 為香港住宅單位做環境推演（大廈3D模型、日照、�
 ## 第 2 步：定位，並給用戶下載連結
 - **先檢查舊圖幅能否沿用**：如果新單位接近之前做過的屋苑，用 blds.json 檢查四面能否覆蓋約 440–480 米；夠的話不用再下載 VRML。例如雍翠豪園在 YOHO 以西約 450 米，可沿用 YOHO 的四個圖幅。
 - **HK1980 坐標**：用雲端瀏覽器開 `https://www.als.gov.hk/lookup?q=<地址>`，取得座標作 `origin_E/N`（設為單位所在大廈的中心）。
-- **地政總署 3D-BIT00 圖幅**：要涵蓋單位半徑約 500 米，通常 2–4 個 1:1000 圖幅。圖幅編號可查 CSDI WFS `b1000_Tile`。工作空間連不上 download.map.gov.hk，必須由用戶下載 VRML 壓縮檔後上載。
+- **地政總署 3D-BIT00 圖幅**：要涵蓋單位半徑約 500 米，通常 2–4 個 1:1000 圖幅。圖幅編號及下載連結可查 CSDI FeatureServer：`https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637306559892_42396/FeatureServer/0/query?geometry=<E0,N0,E1,N1>&geometryType=esriGeometryEnvelope&inSR=2326&outFields=*&f=json`，`Format_VRML` 欄就是壓縮檔連結。2026-12-21 起工作空間可直接下載（合益大廈個案）；如再被封鎖，才請用戶下載後上載。
 - **OpenStreetMap 底圖**：Overpass 經常故障，改用官方 API。邊界框為「西,南,東,北」，約 ±0.006° 經緯度：
   `https://api.openstreetmap.org/api/0.6/map?bbox=W,S,E,N`
 - **天文台每日盛行風向**：揀最近的測風站，例如 LFS 流浮山、SHA 沙田、TC 大老山。
@@ -76,6 +76,8 @@ python3 05_lbm3d.py <deg> 2        # 2 米收斂測試約 30 分鐘：要放背�
 ## 已知陷阱（YOHO 案例的教訓）
 - 由地圖截圖估算比例會出錯：當時估算約大了一倍，窗與 2 座的距離實際只有 11.6 米，不是 26 米。一律以官方模型為準。
 - 只用 L1 模型：檔名 `name[15:17]=='01'`。用 `code.startswith` 過濾會誤收紋理模型。
+- L1 模型可能過時：合益大廈的 L1（2016）只到 24.8 mPD，2020 紋理模型（2E）主天台約 45 mPD。先比較單位所在大廈 L1 與紋理模型的頂部；差距大時在 config 用 `tex_height_fix`（`override` 指定單位大廈天台 mPD）。紋理 jpg 可用來數樓層。
+- 規劃署索引 CSV 很大（約 9 萬行），curl 太早逾時會得到不完整檔案而找不到網格；下載後先核對行數。
 - 計算日照時，北窗的掠射角要用 dot>0.2 過濾，否則日照時數會被高估。
 - 3D LBM 出口一定要固定密度。沒有固定時，8號東南 的平均風速虛增到 1.74 倍。
 - 天文台的風向是 10° 一級，直接分入 16 個方位會有偏差，要按重疊比例分配（03 已處理）。

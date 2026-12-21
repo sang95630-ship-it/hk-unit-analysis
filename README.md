@@ -9,6 +9,7 @@
 | `shared/airflow_page.html` | 氣流頁模板；開頭「SITE CONFIG」區塊為每個單位需要修改的設定 |
 | `yoho-town-3-29h/` | YOHO Town 3座29H：氣流頁（立體／切面／日照）及 `report/` 10 章報告 |
 | `greenfields-2-5f/` | 雍翠豪園 2座5F：氣流頁及 `config.json` |
+| `hop-yick-house-7g/` | 合益大廈 7G（元朗合財街33號）：氣流頁及 `config.json`；西向單位，修正了過時的 L1 大廈高度 |
 
 每個單位資料夾內的 `index.html` 與 json 數據放在同一層，用任何靜態伺服器開啟即可（`python3 -m http.server`）。
 
