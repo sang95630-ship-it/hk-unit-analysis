@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F3F1;--ink:#161616;--ink2:#55575A;--rule:rgba(22,22,22,.16);--h:48px}
+:root{--bg:#F3F3F1;--ink:#161616;--ink2:#55575A;--rule:rgba(22,22,22,.16);--h:48px;--s:24px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
 #bar{position:fixed;left:0;right:0;top:0;height:var(--h);display:flex;align-items:stretch;gap:0;padding:0 16px;border-bottom:1px solid var(--rule);background:var(--bg);z-index:10}
@@ -19,29 +19,45 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 #tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
 #tabs button[aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--ink)}
 #tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+#sub{display:none;position:fixed;left:0;right:0;top:var(--h);height:var(--s);padding:0 14px;align-items:center;font-size:12px;color:var(--ink2);background:var(--bg);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:9}
+.m #sub{display:flex}
 #view{position:fixed;left:0;right:0;top:var(--h);bottom:0}
+.m #view{top:calc(var(--h) + var(--s))}
 #view iframe{display:block;width:100%;height:100%;border:0}
-@media (max-width:700px){#brand{display:none}#bar{padding:0 4px}#tabs button{font-size:14px;padding:0 12px}}
+@media (max-width:700px){#brand{display:none}#bar{padding:0 4px}#tabs button{font-size:14px;padding:0 11px}}
 </style>
 </head>
 <body>
 <header id="bar"><div id="brand">單位環境推演</div><nav id="tabs" role="tablist" aria-label="單位"></nav></header>
+<div id="sub" aria-live="polite"></div>
 <main id="view"></main>
 <script>
 (async()=>{
 const tabs=document.getElementById('tabs'),view=document.getElementById('view');
 const {units}=await fetch('units.json').then(r=>r.json());
 let cur=null;
+const sub=document.getElementById('sub');
+// tab label: estate name only; add the unit when the same estate has two or more tabs
+const label=u=>units.filter(x=>x.tab===u.tab).length>1?`${u.tab} ${u.unit}`:u.tab;
+const full=u=>u.unit?`${u.tab} ${u.unit}`:u.tab;
+// same rule as viewer.html's mobile layout (narrow or portrait)
+const fit=()=>document.body.classList.toggle('m',innerWidth<900||innerHeight>innerWidth*1.1);
+addEventListener('resize',fit);fit();
 const pick=()=>{const q=new URLSearchParams(location.search).get('u');return units.find(u=>u.id===q)||units[0];};
-tabs.innerHTML=units.map(u=>`<button role="tab" type="button" data-id="${u.id}" aria-selected="false">${u.tab}</button>`).join('');
+tabs.innerHTML=units.map(u=>`<button role="tab" type="button" data-id="${u.id}" aria-selected="false">${label(u)}</button>`).join('');
 function mount(u){
   if(cur===u.id)return;cur=u.id;
-  for(const b of tabs.children){const on=b.dataset.id===u.id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'});}
+  for(const b of tabs.children){const on=b.dataset.id===u.id;b.setAttribute('aria-selected',on);
+    // bring the selected tab into the horizontal strip without scrolling the page
+    if(on){const l=b.offsetLeft-tabs.offsetLeft,rr=l+b.offsetWidth;if(l<tabs.scrollLeft)tabs.scrollLeft=l-8;else if(rr>tabs.scrollLeft+tabs.clientWidth)tabs.scrollLeft=rr-tabs.clientWidth+8;}}
   // release the previous unit's three.js scene before dropping its frame
   const old=view.querySelector('iframe');
   if(old){try{old.contentWindow.__dispose&&old.contentWindow.__dispose();}catch(e){}old.src='about:blank';old.remove();}
-  const f=document.createElement('iframe');f.title=u.tab;f.src=`viewer.html?u=${encodeURIComponent(u.id)}`;f.allow='fullscreen';view.appendChild(f);
-  document.title=`${u.tab}｜單位環境推演`;
+  const f=document.createElement('iframe');f.title=`${full(u)}｜單位環境推演`;f.src=`viewer.html?u=${encodeURIComponent(u.id)}`;f.allow='fullscreen';view.appendChild(f);
+  document.title=`${full(u)}｜單位環境推演`;
+  sub.textContent=full(u);
+  // mobile unit line: the viewer's own mark text (desktop shows it inside the viewer)
+  fetch(`${u.dir.replace(/\/?$/,'/')}unit.json`).then(r=>r.json()).then(j=>{if(cur===u.id&&j.text&&j.text.mark)sub.textContent=j.text.mark;}).catch(()=>{});
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=units.find(x=>x.id===b.dataset.id);
   const url=new URL(location.href);url.searchParams.set('u',u.id);history.pushState(null,'',url);mount(u);});
