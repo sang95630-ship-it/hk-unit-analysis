@@ -21,7 +21,7 @@
 各單位資料夾內的 `index.html` 只是轉址到 `../?u=<id>`，保留舊連結。本機預覽：在 repo 根目錄執行 `python3 -m http.server`，開 `http://localhost:8000/`。
 
 ### unit.json 格式
-- `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（2 米收斂測試結果 `{deg:{N,W}}`）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
+- `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（收斂測試結果 `{deg:{N,W,g,nN,nW}}`；N／W 為第一、第二個窗，`g` 格距標籤（預設「2米」），`nN`／`nW` 選用附註）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
 - 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`。
 - `text`：`title`、`mark`、`h2`、`lede`、`figs`、`notes`、`src`、`srcbox`（HTML 片段，左欄及「來源」面板）。
 - `links`（選用）：頁籤內的連結，例如 YOHO 的 10 章報告。

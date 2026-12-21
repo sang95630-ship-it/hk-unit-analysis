@@ -51,6 +51,7 @@ gcc -O3 -march=native lbm2d.c -o lbm2d -lm && python3 04_lbm2d.py               
 gcc -O3 -march=native -fopenmp lbm3d.c -o lbm3d -lm
 python3 05_lbm3d.py <deg>          # 每個個案一次，3 米格距約 6.6 分鐘 -> w3d_<deg>.json
 python3 05_lbm3d.py <deg> 2        # 2 米收斂測試約 30 分鐘：要放背景執行，timeout 設 3600000，並在同一回覆內等候
+python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍明顯上升時再加做，三個格距的增幅收窄才算收斂
 ```
 - 先只跑一個 3D 個案，截圖給用戶確認，再跑其餘個案。
 - 05 會檢查切面平均風速比，正常應在 0.7–1.2 之間。超出範圍代表邊界條件出錯，不可使用結果。
