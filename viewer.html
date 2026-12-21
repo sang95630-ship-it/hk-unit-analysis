@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>雍翠豪園 2座5F｜氣流分析</title>
-<meta name="claude:search" content="元朗雍翠豪園第2座5樓F室的氣流及日照分析。以地政總署3D大廈模型及2D/3D Lattice Boltzmann模擬季候風及八號風球下北窗、西窗前風速比，並有四季日照及陰影演示。">
+<link rel="icon" href="data:,">
+<title>單位環境分析</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -73,7 +73,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 #m3note{position:absolute;left:820px;top:96px;z-index:9;font-size:14px;color:var(--ink2);font-family:var(--mono);display:none;background:var(--btn);padding:6px 10px;border:1px solid var(--rule)}
 .mob #m3note{left:12px;top:12px}
 </style>
-<header id="top"><div id="mark"><b>雍翠豪園 2座5F</b><span>單位環境分析</span></div>
+<header id="top"><div id="mark"><b id="mk"></b><span>單位環境分析</span></div>
 <div id="tools"><div class="vm" role="group" aria-label="顯示模式"><button class="tb" data-v="3" aria-pressed="true" type="button">立體</button><button class="tb" data-v="2" aria-pressed="false" type="button">切面</button><button class="tb" data-v="S" aria-pressed="false" type="button">日照</button></div><button class="tb" id="auto" aria-pressed="false" type="button">自動播放</button><button class="tb" id="reset" type="button" aria-label="重設視角">↺<span class="hm"> 重設視角</span></button><button class="tb" id="theme" type="button">明暗</button><button class="tb" id="srcb" type="button" aria-expanded="false">來源</button><button class="tb" id="fs" type="button">全螢幕</button></div></header>
 
 <style>
@@ -90,23 +90,16 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 .nt{position:relative;padding-left:22px;font-size:15.5px;line-height:1.62;color:var(--ink2)}
 .nt::before{content:"";position:absolute;left:0;top:10px;width:9px;height:9px;border:1.5px solid var(--c,var(--wind));border-radius:50%}
 .nt b{color:var(--ink);font-weight:500;margin-right:6px}
+.nt a{color:var(--ink);text-underline-offset:3px}
 .src{position:absolute;left:0;right:0;bottom:0;font-size:12.5px;line-height:1.6;color:var(--ink3);margin:0}
 </style>
 <section id="panel">
 <div class="mk">氣流</div>
-<h2 id="h2">低層受四周遮擋<br>颱風風勢溫和</h2>
-<p class="lede" id="lede">2座5樓F室窗台約離地 15 米（估算），四周低座建築擋去大部分颱風。3D 模擬顯示八號風球時北窗前風速比都不超過 0.25；西窗在冬季及夏季西南風時有較好的自然通風。</p>
-<div class="figs">
-<div class="fig"><div class="n">0.29</div><div class="l">北窗前風速比最高<br>冬季季候風・3D</div></div>
-<div class="fig"><div class="n">0.59</div><div class="l">西窗前風速比最高<br>夏季西南・3D</div></div>
-<div class="fig"><div class="n">15<small>m</small></div><div class="l">窗台離地<br>（估算）</div></div>
-</div>
-<div class="notes">
-<div class="nt" style="--c:var(--wind)"><b>北窗</b>3D 七個個案都不超過 0.29，以冬季東北季候風最高；八號風球 0.05–0.25，屬平靜至微風，遠低於高層單位（YOHO 29H 達 1.18）。</div>
-<div class="nt" style="--c:#D08A1E"><b>西窗</b>3D：夏季西南風 0.59、冬季 0.46，自然通風較好；但規劃署顯示夏季以南風為主，此時只有 0.22。颱風時最高 8號西南 0.28。</div>
-<div class="nt" style="--c:var(--risk)"><b>低層限制</b>15 米的 2D 切面穿過大量低座建築，會誇大街道間的穿流（局部最高 3.3 倍）；七個個案已全部做 3D，以 3D 為準；2D 普遍高估。</div>
-</div>
-<p class="src">大廈：地政總署 3D-BIT00。底圖：OpenStreetMap。風向：天文台流浮山站、規劃署網格 e_00193。流場：二維 Lattice Boltzmann，屬示意，不等同 CFD 或風洞試驗。按右上「來源」看各數據日期及限制。</p>
+<h2 id="h2"></h2>
+<p class="lede" id="lede"></p>
+<div class="figs" id="figs"></div>
+<div class="notes" id="notes"></div>
+<p class="src" id="src"></p>
 </section>
 
 <style>
@@ -158,21 +151,7 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 #chap button[aria-current=step]{color:var(--ink)}#chap button[aria-current=step] i{width:var(--pr,100%)}
 .arr{width:46px;border:0;background:transparent;cursor:pointer;font-size:20px;color:var(--ink2);font-family:var(--mono)}
 </style>
-<div id="srcbox" role="dialog" aria-label="資料來源與限制">
-<h3>資料來源（檢索日期 2026-12-21）</h3><ul>
-<li><b>大廈幾何</b>：地政總署 3D-BIT00 VRML（圖幅 6-NW-10C／10D／15A／15B），取 2 座四周 440 米內 L1 模型。西面邊界只覆蓋約 440 米。</li>
-<li><b>底圖</b>：OpenStreetMap（© OpenStreetMap contributors，ODbL），北緯 22.436–22.447°、東經 114.024–114.041°，2026-12-21 下載。樹木大部分為程序化補種，只屬示意。</li>
-<li><b>單位位置</b>：地政總署地址查詢（2座 E821469／N833574）；F 室位置按中原地產平面圖對照官方模型輪廓定出（西北角，北窗及西窗）。</li>
-<li><b>逐月風向環</b>：香港天文台流浮山每日盛行風向，1991–2020 年完整數據 <span id="sdays"></span> 日。</li>
-<li><b>高空風</b>：規劃署 Site Wind Availability Data（數據集 2019-08-31），網格 e_00193，200 米高度。冬季以東北偏北為主，夏季以南風為主。</li>
-<li><b>八號風球時數</b>：香港天文台 1956–2023。</li>
-<li><b>3D 流場</b>：D3Q19 LBM，域 432×432×162 米，格距 3 米，入口對數風廓線（粗糙度 1 米，窗台高度 15 米處 0.06），tau 0.54，5,200 步取最後 2,000 步平均，7 個個案同一組參數，2026-12-21 運算。因入口以 15 米為基準，域頂入流約 0.11（馬赫數約 0.2），比高層個案高，誤差較大。</li></ul>
-<h3>假設與限制</h3><ul>
-<li><b>窗台高度是估算</b>：假設 2 樓起為住宅、層高 2.8 米、不設 4、14、24、34、44 樓，5 樓窗台約 15 米；如有平台或較高的大堂層，實際會較高。</li>
-<li>2D 切面在 15 米高度穿過大量低座建築，風只能在街道間流動，會誇大局部加速；真實情況下部分風會越過低座。窗前數值有 3D 的個案以 3D 對照為準，差距超過 30% 標示未解決風險。</li>
-<li>流浮山站在西面約 5 公里，量的是地面附近的風；季候風方向以規劃署 200 米數據為準。</li>
-<li>日照：NOAA 太陽位置公式，假設全日晴天；未計樹木及招牌遮擋。</li>
-<li>全部模擬雷諾數遠低於真實，屬示意，不等同 CFD 或風洞試驗；亦非估價或投資建議。</li></ul></div>
+<div id="srcbox" role="dialog" aria-label="資料來源與限制"><div id="srcin"></div></div>
 <nav id="rail" aria-label="風向個案"><div id="chap"></div><button class="arr" id="prev" aria-label="上一個">←</button><button class="arr" id="next" aria-label="下一個">→</button></nav>
 <div id="msg" style="position:absolute;left:900px;top:520px;z-index:30;font-size:15px;color:var(--ink3)">載入官方3D模型及模擬結果中…</div>
 </div>
@@ -215,22 +194,23 @@ const CASES=[
  {k:'se',g:'T',n:'東南',full:'8號東南',c:['#8A63B8','#D9CBEA','#5B3A86'],share:34,deg:135},
  {k:'sw',g:'T',n:'西南',full:'8號西南',c:['#C9543A','#F0C4B8','#8E2E1A'],share:12,deg:225},
  {k:'nw',g:'T',n:'西北',full:'8號西北',c:['#6B7F2E','#D5DEB6','#3E4C12'],share:14,deg:315}];
-// ======== SITE CONFIG (edit per unit) ========
-const TID={'2146933574':'2','2140833575':'1'};   // LandsD id -> tower label
-const ME='2';                                      // unit's tower label
-const HY=15.1,WN=[-7.7,7.7],WW=[-11.5,6.1];       // window height (m), N / W window positions (local E,N)
-const NEAR=[[0,0],[-61,0]];                        // tower centres for 'max/min speed' pins
-const LATLON=[22.4415,114.0331],UNIT='2座5F';
-const CONV={};                                     // grid-convergence results {deg:{N,W}}
-const BASIS='低層以3D對照為準',PREF3D=true;
-const TXT={nHi:'北窗前風勢強，接近來風風速',nMid:'北窗前屬中等風勢',nLo:'北窗前風勢較弱',w:'西窗前'};
+// ======== UNIT CONFIG: loaded from <dir>/unit.json via units.json (?u=<id>) ========
+const UL=await fetch('units.json').then(r=>r.json());const UQ=new URLSearchParams(location.search).get('u');
+const UE=UL.units.find(x=>x.id===UQ)||UL.units[0];const DIR=UE.dir.replace(/\/?$/,'/');
+const UJ=await fetch(DIR+'unit.json').then(r=>r.json());const C=UJ.config,TX=UJ.text;
+const TID=C.TID,ME=C.ME,HY=C.HY,WN=C.WN,WW=C.WW,NEAR=C.NEAR,LATLON=C.LATLON,UNIT=C.UNIT,CONV=C.CONV||{},BASIS=C.BASIS,PREF3D=!!C.PREF3D,TXT=C.TXT;
+const WL=C.WL||['北窗','西窗'],WNV=C.WNV||[[0,1],[-1,0]],KEYS=C.KEYS||['N','W'],WBOX=C.WBOX||[[3.4,.9],[.9,4.5]],GRID=C.GRID||'';
+const remap=p=>p?{N:p[KEYS[0]],W:p[KEYS[1]]}:p;
+// static text
+document.title=TX.title;$('#mk').textContent=TX.mark;$('#h2').innerHTML=TX.h2;$('#lede').innerHTML=TX.lede;$('#figs').innerHTML=TX.figs;$('#src').innerHTML=TX.src;$('#srcin').innerHTML=TX.srcbox;
+$('#notes').innerHTML=TX.notes+(UJ.links||[]).map(l=>`<div class="nt" style="--c:var(--ink)"><b>${l.label}</b><a href="${DIR+l.href}" target="_blank" rel="noopener">${l.text}</a></div>`).join('');
 // ===============================================
 let ci=3;
 
-const [SITE,W,ENV,M3]=await Promise.all(['site.json','wind.json','env.json','w3d.json'].map(f=>fetch(f).then(r=>r.json()).catch(()=>null)));const T3=new Set((M3&&M3.tags)||[]);const CLIM=ENV.clim;
+const [SITE,W,ENV,M3]=await Promise.all(['site.json','wind.json','env.json','w3d.json'].map(f=>fetch(DIR+f).then(r=>r.json()).catch(()=>null)));const T3=new Set((M3&&M3.tags)||[]);const CLIM=ENV.clim;
 $('#msg').remove();
 const G=W.G,HALF=W.half,CX=W.cx,CY=W.cy;
-W.cases.forEach((c,i)=>{CASES[i].deg=c.deg;CASES[i].p=c.p;CASES[i].q=Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0));CASES[i].v=Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;});});
+W.cases.forEach((c,i)=>{CASES[i].deg=c.deg;CASES[i].p=remap(c.p);CASES[i].q=Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0));CASES[i].v=Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;});});
 const VS=G/2;
 // field sampling (E,N metres)
 const vel=(E,N,c=CASES[ci])=>{const gx=(E-(CX-HALF))/(2*HALF)*(VS-1),gy=((CY+HALF)-N)/(2*HALF)*(VS-1);if(gx<0||gy<0||gx>VS-1||gy>VS-1)return null;
@@ -245,7 +225,7 @@ const renderer=new T.WebGLRenderer({antialias:true,alpha:true});view.prepend(ren
 const scene=new T.Scene();
 const cam=new T.OrthographicCamera(-1,1,1,-1,-2000,4000);
 const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.47;ctl.minZoom=.5;ctl.maxZoom=4;ctl.target.set(WN[0]-10,Math.max(22,HY*.5),-WN[1]+8);
-const az0=200*Math.PI/180,el0=56*Math.PI/180;cam.position.set(ctl.target.x+Math.sin(az0)*Math.cos(el0)*900,ctl.target.y+Math.sin(el0)*900,ctl.target.z-Math.cos(az0)*Math.cos(el0)*900);
+const az0=(C.AZ0??200)*Math.PI/180,el0=56*Math.PI/180;cam.position.set(ctl.target.x+Math.sin(az0)*Math.cos(el0)*900,ctl.target.y+Math.sin(el0)*900,ctl.target.z-Math.cos(az0)*Math.cos(el0)*900);
 let SPAN=500;
 function layout(){mob=innerWidth<900||innerHeight>innerWidth*1.1;document.body.classList.toggle('mob',mob);document.body.classList.toggle('desk',!mob);
  const cb=$('#caseBar'),sb=$('#sunbox');if(mob){if(cb.previousElementSibling!==$('#top'))$('#top').after(cb);if(sb.previousElementSibling!==cb)cb.after(sb);}else{if(cb.parentElement!==$('#side'))$('#side').prepend(cb);if(sb.previousElementSibling!==$('#m3note'))$('#m3note').after(sb);}
@@ -351,7 +331,7 @@ function dashStep(dt){const c=CASES[ci],t=(c.deg+180)*Math.PI/180,dE=Math.sin(t)
 const SZ=2*HALF,WCV=1024,wcv=document.createElement('canvas');wcv.width=wcv.height=WCV;const wctx=wcv.getContext('2d');const wtex=new T.CanvasTexture(wcv);wtex.colorSpace=T.SRGBColorSpace;
 const sl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),M.slice);sl.rotation.x=-Math.PI/2;sl.position.set(CX,HY-.05,-CY);scene.add(sl);
 const fl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),new T.MeshBasicMaterial({map:wtex,transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.set(CX,HY+.1,-CY);scene.add(fl);
-for(const [x,z,w,d] of [[WN[0],-WN[1],3.4,.9],[WW[0],-WW[1],.9,4.5]]){const m=new T.Mesh(new T.BoxGeometry(w,3,d),M.win);m.position.set(x,HY,z);scene.add(m);}
+for(const [x,z,w,d] of [[WN[0],-WN[1],...WBOX[0]],[WW[0],-WW[1],...WBOX[1]]]){const m=new T.Mesh(new T.BoxGeometry(w,3,d),M.win);m.position.set(x,HY,z);scene.add(m);}
 // arrow
 const arrow=new T.Mesh(new T.ShapeGeometry(new T.Shape([[-26,-5],[10,-5],[10,-13],[30,0],[10,13],[10,5],[-26,5]].map(p=>new T.Vector2(p[0],p[1])))),new T.MeshBasicMaterial({transparent:true,opacity:.95,depthWrite:false}));arrow.rotation.x=-Math.PI/2;scene.add(arrow);
 
@@ -359,8 +339,8 @@ const arrow=new T.Mesh(new T.ShapeGeometry(new T.Shape([[-26,-5],[10,-5],[10,-13
 const PINS=[];const pinsEl=$('#pins');
 function pin(o){const e=document.createElement('div');e.className='pin '+(o.cls||'');e.style.setProperty('--lift',(o.lift||56)+'px');if(o.c)e.style.setProperty('--c',o.c);
  e.innerHTML=`<i class="dot"></i><i class="stem"></i><div class="cap"><b></b><small></small></div>`;pinsEl.appendChild(e);const p={...o,e,b:e.querySelector('b'),s:e.querySelector('small'),v:new T.Vector3(...o.at)};p.set=(t,s)=>{p.b.textContent=t;p.s.textContent=s||'';};p.set(o.t,o.s);PINS.push(p);return p;}
-for(const [n,x,t,z] of LBL)pin({at:[x,t+6,z],t:n+'座',cls:'tiny'});
-const pN=pin({at:[WN[0],HY,-WN[1]],lift:96,c:'var(--risk)'}),pW=pin({at:[WW[0],HY,-WW[1]],lift:58,c:'var(--risk)',cls:'l'});
+for(const [n,x,t,z] of LBL)pin({at:[x,t+6,z],t:n,cls:'tiny'});
+const PL=C.PINLIFT||[96,58],pN=pin({at:[WN[0],HY,-WN[1]],lift:PL[0],c:'var(--risk)'}),pW=pin({at:[WW[0],HY,-WW[1]],lift:PL[1],c:'var(--risk)',cls:'l'});
 const pA=pin({at:[0,HY,0],lift:34,cls:'plain',c:'var(--windHi)'}),pS=pin({at:[0,HY,0],lift:30,cls:'plain l',c:'var(--windLo)'});
 function placePins(){const w=renderer.domElement.clientWidth||1920,h=renderer.domElement.clientHeight||1080,q=new T.Vector3();
  for(const p of PINS){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>1490||y<96))||(mob&&(p===pA||p===pS));p.e.style.opacity=off?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;}}
@@ -401,7 +381,7 @@ function compare(){const s=$('#wcmp');s.innerHTML='';const R=Math.PI/180,K=62/0.
   E('polygon',{points:poly(CLIM.ground[k]),fill:'none',stroke:'var(--ink)','stroke-width':1.4,'stroke-dasharray':'4 3'},s);
   const tt=E('text',{x:cx,y:22,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'var(--ink)'},s);tt.textContent=t;
   const a=Math.round(vm(CLIM.plan[k])),b=Math.round(vm(CLIM.ground[k]));const v=E('text',{x:cx,y:200,'text-anchor':'middle','font-size':11,fill:'var(--ink2)','font-family':'IBM Plex Mono'},s);v.textContent=`200m ${a}° ／ 地面 ${b}°`;});
- const l=E('text',{x:176,y:216,'text-anchor':'middle','font-size':10.5,fill:'var(--ink3)'},s);l.textContent='實線：規劃署200米（e_00193）　虛線：流浮山地面';}
+ const l=E('text',{x:176,y:216,'text-anchor':'middle','font-size':10.5,fill:'var(--ink3)'},s);l.textContent=`實線：規劃署200米（${GRID}）　虛線：流浮山地面`;}
 // detail canvas// detail canvas: local zoom around 29H
 function detail(){const cv=$('#det'),x=cv.getContext('2d'),Wd=cv.width,Hd=cv.height,c=CASES[ci];const e0=WN[0]-36.5,e1=WN[0]+35.5,n0=WN[1]-21.7,n1=WN[1]+19.3;
  const toP=(E2,N2)=>[(E2-e0)/(e1-e0)*Wd,(n1-N2)/(n1-n0)*Hd];const col=r=>r<0.6?c.c[1]:r>1.15?c.c[2]:c.c[0];
@@ -412,12 +392,12 @@ function detail(){const cv=$('#det'),x=cv.getContext('2d'),Wd=cv.width,Hd=cv.hei
  for(let E2=e0+2;E2<e1;E2+=4)for(let N2=n0+2;N2<n1;N2+=4){if(solid(E2,N2))continue;const v=vel(E2,N2);if(!v)continue;const m=Math.hypot(v[0],v[1]);if(m<.05)continue;const L=Math.min(3.6,m*3.2),[a,b]=toP(E2,N2),[c2,d]=toP(E2+v[0]/m*L,N2+v[1]/m*L);
   x.globalAlpha=.75;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();const an=Math.atan2(d-b,c2-a);x.beginPath();x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an-.5),d-9*Math.sin(an-.5));x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an+.5),d-9*Math.sin(an+.5));x.stroke();x.globalAlpha=1;}
  x.fillStyle=cssv('--risk');for(const [E2,N2] of [[WN[0],WN[1]],[WW[0],WW[1]]]){const [a,b]=toP(E2,N2);x.beginPath();x.arc(a,b,9,0,7);x.fill();}
- x.font='500 26px "Noto Sans TC",sans-serif';x.fillStyle=cssv('--ink');for(const b of SITE){const t=TID[b.id];if(!t)continue;let cx=0,cz=0;for(const q of b.r){cx+=q[0];cz+=q[1];}cx/=b.r.length;cz/=b.r.length;const [px,py]=toP(cx,-cz);if(px>20&&px<Wd-20&&py>20&&py<Hd-20)x.fillText(t+'座',px,py);}
- x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';x.fillText('北窗 '+c.p.N.toFixed(2),toP(-3,19)[0],toP(-3,19)[1]);x.fillText('西窗 '+c.p.W.toFixed(2),toP(-38,6)[0],toP(-38,6)[1]);}
+ x.font='500 26px "Noto Sans TC",sans-serif';x.fillStyle=cssv('--ink');if(C.DETTOWER)for(const [t,E2,N2] of C.DETTOWER)x.fillText(t,toP(E2,N2)[0],toP(E2,N2)[1]);else for(const b of SITE){const t=TID[b.id];if(!t)continue;let cx=0,cz=0;for(const q of b.r){cx+=q[0];cz+=q[1];}cx/=b.r.length;cz/=b.r.length;const [px,py]=toP(cx,-cz);if(px>20&&px<Wd-20&&py>20&&py<Hd-20)x.fillText(t,px,py);}
+ x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];x.fillText(WL[0]+' '+c.p.N.toFixed(2),toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+' '+c.p.W.toFixed(2),toP(...DL[1])[0],toP(...DL[1])[1]);}
 function maxPoint(){const c=CASES[ci];let best=[0,0,0],low=[9,0,0];for(let E2=-60;E2<=40;E2+=2)for(let N2=-60;N2<=80;N2+=2){if(solid(E2,N2))continue;const v=vel(E2,N2);if(!v)continue;const m=Math.hypot(v[0],v[1]);
   const near=NEAR.some(([a,b])=>Math.hypot(E2-a,N2-b)<34);if(near&&m>best[0])best=[m,E2,N2];if(near&&m<low[0])low=[m,E2,N2];}return [best,low];}
 // ---------- N-S section through 2/3座 ----------
-const SECX=WN[0];
+const SECX=WN[0]+(C.SECDX||0);
 const SECB=(()=>{const out=[];for(const b of SITE){const r=b.r,ns=[];for(let i=0;i<r.length;i++){const [x1,z1]=r[i],[x2,z2]=r[(i+1)%r.length];if((x1-SECX)*(x2-SECX)<0){const t=(SECX-x1)/(x2-x1);ns.push(-(z1+(z2-z1)*t));}}
  ns.sort((a,b)=>a-b);for(let i=0;i+1<ns.length;i+=2)if(ns[i+1]>-70&&ns[i]<110)out.push({n0:ns[i],n1:ns[i+1],b:Math.max(0,b.b),t:b.t,id:TID[b.id]});}return out;})();
 function section(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],gy=196,n0=-66,n1=104,kx=340/(n1-n0),ky=1.28,X=n=>6+(n-n0)*kx,Y=h=>gy-h*ky;
@@ -427,12 +407,12 @@ function section(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],gy=196,n0
  const me=SECB.filter(b=>b.id===ME);for(const b of me)E('rect',{x:X(b.n0),y:Y(b.t),width:(b.n1-b.n0)*kx,height:(b.t-b.b)*ky,fill:'var(--proj)',stroke:'var(--ink)','stroke-width':1.6},s);
  E('line',{x1:2,y1:gy,x2:350,y2:gy,stroke:'var(--ink2)','stroke-width':1.2},s);
  const lab=(x,y,t,a='start',col='var(--ink2)',w=400,fs=12)=>{const e=E('text',{x,y,'text-anchor':a,'font-size':fs,fill:col,'font-weight':w},s);e.textContent=t;return e;};
- for(const id of [...new Set(SECB.map(b=>b.id).filter(Boolean))]){const bs=SECB.filter(b=>b.id===id);if(!bs.length)continue;const n=(Math.min(...bs.map(b=>b.n0))+Math.max(...bs.map(b=>b.n1)))/2,h=Math.max(...bs.map(b=>b.t));if(n<n0+4||n>n1-4)continue;lab(X(n),Y(h)-5,id+'座','middle','var(--ink2)',id==='3'?700:400);}
+ for(const id of (C.SECLAB||[...new Set(SECB.map(b=>b.id).filter(Boolean))])){const bs=SECB.filter(b=>b.id===id);if(!bs.length)continue;const n=(Math.min(...bs.map(b=>b.n0))+Math.max(...bs.map(b=>b.n1)))/2,h=Math.max(...bs.map(b=>b.t));if(n<n0+4||n>n1-4)continue;lab(X(n),Y(h)-5,id,'middle','var(--ink2)',id===ME?700:400);}
  lab(6,14,'南','start','var(--ink)',700,13);lab(346,14,'北','end','var(--ink)',700,13);
- const f3=Math.max(...me.map(b=>b.n1)),f2x=Math.min(...SECB.filter(b=>b.n0>f3+1).map(b=>b.n0)),f2=isFinite(f2x)?Math.min(f2x,f3+60):f3+30;
+ const f3=Math.max(...me.map(b=>b.n1)),f2x=C.SECGAP?Math.min(...SECB.filter(b=>b.id===C.SECGAP.to).map(b=>b.n0)):Math.min(...SECB.filter(b=>b.n0>f3+1).map(b=>b.n0)),f2=isFinite(f2x)?Math.min(f2x,f3+60):f3+30;
  E('line',{x1:X(f3-26),y1:Y(HY),x2:X(f2+26),y2:Y(HY),stroke:'var(--risk)','stroke-width':1,'stroke-dasharray':'3 3'},s);
  E('circle',{cx:X(f3),cy:Y(HY),r:4.2,fill:'var(--risk)'},s);lab(X(f3)-7,Y(HY)-6,`${UNIT} ${Math.round(HY)}m`,'end','var(--risk)',700);
- const g0=X(f3),g1=X(f2),gx=(g0+g1)/2;E('line',{x1:gx,y1:Y(104)-8,x2:gx,y2:Y(18)+8,stroke:c.c[2],'stroke-opacity':.35},s);E('line',{x1:g0,y1:Y(HY)+15,x2:g1,y2:Y(HY)+15,stroke:'var(--ink3)'},s);lab(gx,Y(HY)+27,isFinite(f2x)&&f2x<f3+60?(f2-f3).toFixed(1)+'m':'開揚','middle','var(--ink3)',400,10.5);
+ const g0=X(f3),g1=X(f2),gx=(g0+g1)/2;E('line',{x1:gx,y1:Y(104)-8,x2:gx,y2:Y(18)+8,stroke:c.c[2],'stroke-opacity':.35},s);E('line',{x1:g0,y1:Y(HY)+15,x2:g1,y2:Y(HY)+15,stroke:'var(--ink3)'},s);lab(gx,Y(HY)+27,C.SECGAP&&C.SECGAP.label?C.SECGAP.label:isFinite(f2x)&&f2x<f3+60?(f2-f3).toFixed(1)+'m':'開揚','middle','var(--ink3)',400,10.5);
  const P=(d,col,w)=>E('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round',class:'flowdash'},s);
  const t=(c.deg+180)*Math.PI/180,dE=Math.sin(t),dN=Math.cos(t);
  const sym=(y,out)=>{E('circle',{cx:gx,cy:y,r:6,fill:'var(--bg)',stroke:c.c[2],'stroke-width':1.8},s);if(out)E('circle',{cx:gx,cy:y,r:2.2,fill:c.c[2]},s);else{E('line',{x1:gx-3.5,y1:y-3.5,x2:gx+3.5,y2:y+3.5,stroke:c.c[2],'stroke-width':1.8},s);E('line',{x1:gx+3.5,y1:y-3.5,x2:gx-3.5,y2:y+3.5,stroke:c.c[2],'stroke-width':1.8},s);}};
@@ -445,7 +425,7 @@ function section(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],gy=196,n0
   else P(`M${X(ex)},${Y(fh*.62)} L${X(ex-sg*6)},${Y(fh*.62)}`,c.c[2],2.6);
   lab(north?346:6,gy+15,north?'北面迎風・下沖氣流':'南面迎風・下沖氣流',north?'end':'start',c.c[2],700,11);}
  const strong=c.p.N>=.45;lab(6,gy+33,Math.abs(dE)>.3&&strong?(out?'⊙ 向西穿出窄縫':'⊗ 向東穿入窄縫'):Math.abs(dE)>.3?(out?'⊙ 窄縫氣流向西（弱）':'⊗ 窄縫氣流向東（弱）'):'窄縫內氣流較弱','start',c.c[2],700,11);
- lab(346,gy+33,`北窗風速比 ${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
+ lab(346,gy+33,`${WL[0]}風速比 ${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
 function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,q=m.s,K=m.k;
  const sv=(N,H)=>{const fx=(N-m.secN0)/m.secStep,fz=(H-1.5)/3;if(fx<0||fz<0||fx>NN-1||fz>NZ-1)return null;const x0=Math.floor(fx),z0=Math.floor(fz),x1=Math.min(NN-1,x0+1),z1=Math.min(NZ-1,z0+1),ax=fx-x0,az=fz-z0;
   if(q[(Math.round(fz)*NN+Math.round(fx))*2]===-128)return null;let u=0,w=0,ws=0;for(const [x,a] of [[x0,1-ax],[x1,ax]])for(const [z,b] of [[z0,1-az],[z1,az]]){const k=a*b,i=(z*NN+x)*2;if(!k||q[i]===-128)continue;u+=q[i]*k;w+=q[i+1]*k;ws+=k;}return ws<.2?null:[u*K/ws,w*K/ws];};
@@ -457,17 +437,17 @@ function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,
   if(pts.length<4)continue;const av=sum/pts.length,ci2=av<.6?0:av>1.15?2:1;
   E('path',{d:'M'+pts.map(([a,b])=>`${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join('L'),fill:'none',stroke:COL[ci2],'stroke-width':ci2===2?2:1.3,'stroke-opacity':.9,'stroke-linecap':'round'},s);const [a,b]=pts[pts.length-1],[a0,b0]=pts[pts.length-2],an=Math.atan2(Y(b)-Y(b0),X(a)-X(a0));E('path',{d:`M${X(a)},${Y(b)}l${-4*Math.cos(an-.5)},${-4*Math.sin(an-.5)}M${X(a)},${Y(b)}l${-4*Math.cos(an+.5)},${-4*Math.sin(an+.5)}`,stroke:COL[ci2],'stroke-width':1.2,fill:'none'},s);}
  lab(346,gy+15,'3D LBM 剖面內流向（時間平均）','end',c.c[2],700,11);}
-const TABS={P:['#det','窗前局部放大（約 72 × 41 米）'],S:['#wsec','沿北窗所在東距切開的南北剖面（由西向東看）；有3D結果的個案顯示真實流線，其餘為示意'],C:['#wcmp','冬季兩者相近；夏季 200 米以南風為主，原假設 215° 偏西約 40°，已加入南風個案']};
+const TABS={P:['#det',C.TABS.P],S:['#wsec',C.TABS.S],C:['#wcmp',C.TABS.C]};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);for(const k in TABS)$(TABS[k][0]).style.display=k===b.dataset.t?'block':'none';$('#dcap').textContent=TABS[b.dataset.t][1];});
-function setNote(){const c=CASES[ci];const cv=CONV[c.deg];let t=cv&&c.w3?`<b>${c.full}</b>約佔八號風球總時數 ${c.share}%。3D 模擬顯示氣流繞過 2 座、從上方灌入北窗前窄縫，比來風更快；2D 只得 ${c.p.N.toFixed(2)}，未能反映這股氣流。西窗仍屬平靜。`:(c._base||'');
+function setNote(){const c=CASES[ci];const cv=CONV[c.deg];let t=cv&&c.w3?`<b>${c.full}</b>約佔八號風球總時數 ${c.share}%。`+(TXT.conv||'').replace('{N2D}',c.p.N.toFixed(2)):(c._base||'');
  if(c.w3){const p3=c.w3.p,f=(a,b)=>Math.abs(a-b)/Math.max(b,1e-6)>.3;const rN=f(p3.N,c.p.N),rW=f(p3.W,c.p.W);
-  t+=`<br><b>3D對照</b>北窗 ${p3.N.toFixed(2)}${cv?`，2米格距 <b>${cv.N.toFixed(2)}</b>（加密後維持，以3D為準）`:rN?`（差${Math.round(Math.abs(p3.N-c.p.N)/c.p.N*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''},西窗 ${p3.W.toFixed(2)}${cv?`，2米 ${cv.W.toFixed(2)}，仍屬平靜`:rW?`（差${Math.round(Math.abs(p3.W-c.p.W)/c.p.W*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''}${cv?'。':'；'+BASIS+'。'}`;
-  if(PREF3D&&!cv){pN.set('北窗 '+p3.N.toFixed(2),`3D・${lv(p3.N)}・2D ${c.p.N.toFixed(2)}`);pW.set('西窗 '+p3.W.toFixed(2),`3D・${lv(p3.W)}・2D ${c.p.W.toFixed(2)}`);}else{pN.set('北窗 '+(cv?cv.N:c.p.N).toFixed(2),cv?`3D 2米・${lv(cv.N)}・2D ${c.p.N.toFixed(2)}`:`風速比・${lv(c.p.N)}・3D ${p3.N.toFixed(2)}`);pW.set('西窗 '+c.p.W.toFixed(2),`風速比・${lv(c.p.W)}・3D ${p3.W.toFixed(2)}`);};}
+  t+=`<br><b>3D對照</b>${WL[0]} ${p3.N.toFixed(2)}${cv?`，2米格距 <b>${cv.N.toFixed(2)}</b>（加密後維持，以3D為準）`:rN?`（差${Math.round(Math.abs(p3.N-c.p.N)/c.p.N*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''},${WL[1]} ${p3.W.toFixed(2)}${cv?`，2米 ${cv.W.toFixed(2)}，${cv.W<0.3?'仍屬平靜':lv(cv.W)}`:rW?`（差${Math.round(Math.abs(p3.W-c.p.W)/c.p.W*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''}${cv?'。':'；'+BASIS+'。'}`;
+  if(PREF3D&&!cv){pN.set(WL[0]+' '+p3.N.toFixed(2),`3D・${lv(p3.N)}・2D ${c.p.N.toFixed(2)}`);pW.set(WL[1]+' '+p3.W.toFixed(2),`3D・${lv(p3.W)}・2D ${c.p.W.toFixed(2)}`);}else{pN.set(WL[0]+' '+(cv?cv.N:c.p.N).toFixed(2),cv?`3D 2米・${lv(cv.N)}・2D ${c.p.N.toFixed(2)}`:`風速比・${lv(c.p.N)}・3D ${p3.N.toFixed(2)}`);pW.set(WL[1]+' '+c.p.W.toFixed(2),`風速比・${lv(c.p.W)}・3D ${p3.W.toFixed(2)}`);};}
  $('#wnote').innerHTML=t;}
 function setCase(i){ci=(i+CASES.length)%CASES.length;const c=CASES[ci];root.style.setProperty('--wind',c.c[0]);root.style.setProperty('--windLo',c.c[1]);root.style.setProperty('--windHi',c.c[2]);
  segs();ring();detail();section();compare();dashReset();arrow.material.color.set(c.c[0]);
  const t=(c.deg+180)*Math.PI/180,dE=Math.sin(t),dN=Math.cos(t),R0=SZ/2-30;arrow.position.set(CX-dE*R0,HY+.3,-(CY-dN*R0));arrow.rotation.z=Math.atan2(dN,dE);
- pN.set('北窗 '+c.p.N.toFixed(2),'風速比・'+lv(c.p.N));pW.set('西窗 '+c.p.W.toFixed(2),'風速比・'+lv(c.p.W));
+ pN.set(WL[0]+' '+c.p.N.toFixed(2),'風速比・'+lv(c.p.N));pW.set(WL[1]+' '+c.p.W.toFixed(2),'風速比・'+lv(c.p.W));
  const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?'窄縫／角隅加速':'最強風位置',b[0].toFixed(2));pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區',l[0].toFixed(2));
  const dir=c.g==='T'?`${c.full}約佔八號風球總時數 ${c.share}%。`:`${c.full}：${c.sub}。`;
  const nTxt=c.p.N>=0.7?TXT.nHi:c.p.N>=0.45?TXT.nMid:TXT.nLo;
@@ -507,7 +487,7 @@ function drawStatic(){const c=CASES[ci];wctx.clearRect(0,0,WCV,WCV);wctx.lineWid
 // ---------- 3D wind (D3Q19 LBM, time-averaged) ----------
 let mode3=true;const W3={};
 async function load3(c){if(c.w3!==undefined)return c.w3;if(!T3.has(c.deg)){c.w3=null;return null;}
- try{const m=await fetch(`w3d_${c.deg}.json`).then(r=>r.json());const b=Uint8Array.from(atob(m.b64),ch=>ch.charCodeAt(0)).buffer;delete m.b64;const n=m.G*m.G*m.L*3;
+ try{const m=await fetch(`${DIR}w3d_${c.deg}.json`).then(r=>r.json());const b=Uint8Array.from(atob(m.b64),ch=>ch.charCodeAt(0)).buffer;delete m.b64;m.p=remap(m.p);const n=m.G*m.G*m.L*3;
   m.q=new Int8Array(b,0,n);m.s=new Int8Array(b,n,m.secNN*m.secNZ*2);c.w3=m;}catch(e){c.w3=null;}return c.w3;}
 function vel3(m,E,N,H){const fx=(E-m.x0)/m.step,fy=(N-m.y0)/m.step,fz=(H-m.h0)/m.step,G=m.G;if(fx<0||fy<0||fz<0||fx>G-1||fy>G-1||fz>m.L-1)return null;
  const x0=Math.floor(fx),y0=Math.floor(fy),z0=Math.floor(fz),x1=Math.min(G-1,x0+1),y1=Math.min(G-1,y0+1),z1=Math.min(m.L-1,z0+1),ax=fx-x0,ay=fy-y0,az=fz-z0,q=m.q;
@@ -560,7 +540,7 @@ function sunPos(doy,min){const g=2*Math.PI/365*(doy-1+(min/60-12)/24);
  const alt=Math.asin(Math.max(-1,Math.min(1,cz))),az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(de)*Math.cos(la))+Math.PI;
  return {alt,az,v:new T.Vector3(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))};}
 let sunG=null,sunL,sball,spath,spg,SST=null;const blockers=[];
-const SWIN=[{n:'北窗',p:new T.Vector3(WN[0],HY,-WN[1]-.6),nv:new T.Vector3(0,0,-1)},{n:'西窗',p:new T.Vector3(WW[0]-.6,HY,-WW[1]),nv:new T.Vector3(-1,0,0)}];
+const SWIN=[[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,p,v])=>({n,p:new T.Vector3(p[0]+v[0]*.6,HY,-(p[1]+v[1]*.6)),nv:new T.Vector3(v[0],0,-v[1])}));
 const src=new T.Raycaster();const shit=(p,d)=>{src.set(p,d);src.far=3000;return src.intersectObjects(blockers,false).length>0;};
 const slit=(w,sp)=>sp.alt>SR&&sp.v.dot(w.nv)>.2&&!shit(w.p,sp.v);
 const shm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
@@ -575,7 +555,7 @@ function buildSun(){sunG=new T.Group();const mc=new T.MeshLambertMaterial({color
  $('#sseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;for(const x of $('#sseg').children)x.setAttribute('aria-pressed',x===b);sunPath();sunUpd();};
  $('#st').oninput=e=>{stt=+e.target.value;sunUpd();};$('#splay').onclick=()=>{splay=!splay;$('#splay').textContent=splay?'暫停':'播放';if(splay&&stt>=1200)stt=330;};sunPath();}
 function sunPath(){const pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(SEAS[si].doy,m);if(sp.alt>0)pts.push(SCEN.clone().addScaledVector(sp.v,430));}spg.setFromPoints(pts);spath.computeLineDistances();
- const o=SST[si],sp=x=>x.f===null?'沒有直射':`${x.h.toFixed(1)} 小時（${shm(x.f)}–${shm(x.l+5)}）`;$('#ssum').innerHTML=`<b>${SEAS[si].n}全日直射</b>　西窗 ${sp(o['西窗'])}・北窗 ${sp(o['北窗'])}`;}
+ const o=SST[si],sp=x=>x.f===null?'沒有直射':`${x.h.toFixed(1)} 小時（${shm(x.f)}–${shm(x.l+5)}）`;$('#ssum').innerHTML=`<b>${SEAS[si].n}全日直射</b>　`+SWIN.map(w=>`${w.n} ${sp(o[w.n])}`).join('・');}
 function sunUpd(){const s=SEAS[si],sp=sunPos(s.doy,stt),up=sp.alt>0;$('#st').value=stt;$('#stm').textContent=shm(stt);
  sball.visible=up;sball.position.copy(SCEN).addScaledVector(sp.v,430);sunL.position.copy(SCEN).addScaledVector(sp.v,900);sunL.intensity=up?1.9*Math.min(1,Math.sin(sp.alt)*3):0;
  $('#sread').innerHTML=`${s.n} ${shm(stt)}・太陽 ${up?`方位 ${Math.round(sp.az/SR)}°・仰角 ${Math.round(sp.alt/SR)}°`:'已落山'}<br>`+SWIN.map(w=>slit(w,sp)?`<span class="on">● ${w.n}直射</span>`:`○ ${w.n}無直射`).join('　');}
@@ -592,8 +572,13 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(auto){prog+=dt/9;if(prog>=1){prog=0;setCase(ci+1);}const cur=$('#chap [aria-current=step]');if(cur)cur.style.setProperty('--pr',(prog*100)+'%');}
  if(tween){tween.t=Math.min(1,tween.t+dt/.8);const k=1-Math.pow(1-tween.t,3);const to=tween.to||V0;cam.position.lerpVectors(tween.p,to.p,k);ctl.target.lerpVectors(tween.q,to.t,k);cam.zoom=tween.z+(to.z-tween.z)*k;cam.updateProjectionMatrix();if(tween.t>=1)tween=null;}
  if(sunMode){if(splay){stt+=dt*110;if(stt>=1200){stt=1200;splay=false;$('#splay').textContent='播放';}sunUpd();}}
- else if(!reduce&&!document.hidden){if(mode3&&CASES[ci].w3)step3(dt);else stepWind();dashStep(dt);}ctl.update();renderer.render(scene,cam);placePins();hud();requestAnimationFrame(frame);}
-layout();setCase(ci);requestAnimationFrame(frame);
+ else if(!reduce&&!document.hidden){if(mode3&&CASES[ci].w3)step3(dt);else stepWind();dashStep(dt);}ctl.update();renderer.render(scene,cam);placePins();hud();if(!DEAD)RAF=requestAnimationFrame(frame);}
+let RAF=0,DEAD=false;
+window.__dispose=()=>{DEAD=true;cancelAnimationFrame(RAF);try{ctl.dispose();}catch(e){}
+ const seen=new Set(),free=o=>{if(o&&!seen.has(o)){seen.add(o);for(const k in o){const v=o[k];if(v&&v.isTexture)v.dispose();}o.dispose&&o.dispose();}};
+ scene.traverse(o=>{o.geometry&&o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(free);if(o.isLight&&o.shadow&&o.shadow.map)o.shadow.map.dispose();});
+ Object.values(M).forEach(free);wtex.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();};
+layout();setCase(ci);RAF=requestAnimationFrame(frame);
 }
 </script>
 </body>

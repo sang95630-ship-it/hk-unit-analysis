@@ -6,7 +6,7 @@ description: 為香港住宅單位做環境推演（大廈3D模型、日照、�
 # 香港單位環境推演（氣流／日照／視野）
 
 以官方數據為單位建立 3D 環境模型，計算窗前風速比，並做成互動網頁（參考板橋站「09風場」風格）。
-第一個完成的案例：YOHO Town 3座29H（2026-12-21）。`templates/` 內是該案例的成品頁面，用作模板。
+第一個完成的案例：YOHO Town 3座29H（2026-12-21）。網頁程式是根目錄的 `viewer.html`，每個單位只需要 `unit.json`（見第 5 步）。
 
 ## 回覆原則
 - 全程繁體中文。每個結論要附反方論點；2D 和 3D 結果不一致時兩者並列，不要自行取捨。
@@ -34,7 +34,7 @@ description: 為香港住宅單位做環境推演（大廈3D模型、日照、�
     `.../site_wind/site_wind/table/{annual|winter|summer}/<grid>_lev200.txt`
   - 舊的 `info_serv/site_wind` 頁面已經失效，不要用。
 
-## 第 3 步：設定 config.json（複製 `scripts/config.example.json`）
+## 第 3 步：設定 config.json（複製 `pipeline/config.example.json`）
 - `ground_mPD`：地盤地面主水平基準以上高度。可取該座 L1 模型的 base 值。
 - `unit.tower_id`：site.json 的 10 位 id，即 VRML 檔名第 2–11 位。執行 01 之後會確認能否找到。
 - `storey`：首層高度、標準層高、跳過的樓層（4、14、24、34 等）。腳本據此計算窗的高度 `slice_h`。
@@ -56,22 +56,22 @@ python3 05_lbm3d.py <deg> 2        # 2 米收斂測試約 30 分鐘：要放背�
 - 05 會檢查切面平均風速比，正常應在 0.7–1.2 之間。超出範圍代表邊界條件出錯，不可使用結果。
 - 數值不穩定（NaN）時，依次降低 u0、提高 tau、加粗格距，並把最終用了甚麼參數寫入「來源」面板。
 
-## 第 5 步：網頁
-- 頁面有三種模式：立體（3D 粒子）、切面（82 米 2D）、日照（四季太陽軌跡、陰影及窗的直射時數）。
-- 以 `templates/airflow_page.html` 作 index.html，與 site.json、wind.json、env.json、w3d.json（`{"tags":[deg...]}`）及各個 w3d_<deg>.json 放在同一資料夾，用 Artifact 工具發佈。
-- artifact **不能放 .bin 檔**，數據一律用 base64 JSON。
-- 模板內與 YOHO 有關、要逐一修改的地方：
-  - 約 205–215 行：`CASES`、`TID`（大廈 id 對應座號）、`HY`、`WN`、`WW`（窗位置）、預設個案 `ci`。
-  - `CONV`：記錄做過 2 米收斂測試的個案及數值。
-  - 剖面函數內的座號 '1'／'2'／'3'／'5' 和窄縫寬度 '11.6m'。
-  - `spawn3` 和 `view3` 內的中心點（-8,8）和（-12,40,-6）。
-  - 日照模式：`sunPos` 內的緯度 22.445、經度 114.03（換成新地點的經緯度），`SCEN`（太陽軌跡中心），`SWIN`（窗位置及法線，由 `WN`／`WW` 計出）。日照時數用光線投射計算，窗面夾角少於約 12°（dot<0.2）不計。
-  - 左欄標題、引言、數字、註釋，以及「來源」面板的文字，全部按新結果重寫。
-- `templates/report_page.html` 是 10 章報告的模板（價格、座向、日照熱圖、視野、天際線、風險、結論），可按需要沿用。
+## 第 5 步：網頁（單位頁籤）
+- 網站只有一份頁面程式：根目錄 `viewer.html`（立體 3D 粒子／切面 2D／日照三個模式），由根目錄 `index.html` 的頁籤以 `viewer.html?u=<id>` 載入。**不要再複製整個 html 到單位資料夾。**
+- 新增單位的步驟：
+  1. 建立資料夾，放 `config.json`（第 3 步）。
+  2. 跑 pipeline（第 4 步），把 site.json、wind.json、env.json、w3d.json（`{"tags":[deg...]}`）及各個 w3d_<deg>.json 放入資料夾。
+  3. 寫 `unit.json`：複製現有單位的檔案修改。`config` 是原本模板「SITE CONFIG」的內容（`TID` 的值寫完整標籤如 `"3座"`；`HY`、`WN`、`WW`、`NEAR`、`LATLON`、`UNIT`、`CONV`、`BASIS`、`PREF3D`、`TXT`、`GRID`、`TABS`）；`text` 是左欄標題、引言、數字、註釋和「來源」面板（HTML 片段）。窗不是北窗／西窗時用 `WL`、`WNV`、`KEYS`（例：合益大廈兩個窗都向西，`KEYS:["W","K"]`）。欄位說明見 README。
+  4. 在根目錄 `units.json` 加一個頁籤：`{"id":"…","tab":"…","dir":"<資料夾>"}`。
+  5. 單位資料夾內可放一個轉址 `index.html`（指向 `../?u=<id>`），方便舊連結。
+- 發佈：GitHub Pages（main 分支、根目錄，已有 `.nojekyll`）：https://sang95630-ship-it.github.io/hk-unit-analysis/ 。如用 Artifact 工具發佈，**不能放 .bin 檔**，數據一律用 base64 JSON。
+- 日照時數用光線投射計算，窗面夾角少於約 12°（dot<0.2）不計；窗面法線由 `WNV` 決定。
+- `yoho-town-3-29h/report/index.html` 是 10 章報告（價格、座向、日照熱圖、視野、天際線、風險、結論），可按需要沿用，並在 `unit.json` 的 `links` 加連結。
 
 ## 第 6 步：檢查（必做）
-- 安裝：`npm i three@0.160.0`。然後執行 `python3 06_shot.py <網頁資料夾> out`，用 swiftshader 截取桌面及手機版圖，查看截圖並確認沒有頁面錯誤。
-- 核對左欄文字有否溢出到來源行、手機版個案按鈕是否置頂、粒子顏色在深淺兩種主題下是否清楚。
+- 安裝：`npm i three@0.160.0`。然後在 repo 根目錄執行 `python3 pipeline/07_shot_tabs.py . out`：每個頁籤各截桌面（1600×900）及手機（390×844）圖，並檢查頁面錯誤、左欄註釋有否溢出到來源行、頁籤切換及返回鍵。瀏覽器可用 `CHROME=<路徑>` 指定。
+- 單獨檢查一個資料夾的舊式頁面可用 `06_shot.py`。
+- 再看截圖：手機版個案按鈕是否置頂、粒子顏色在深淺兩種主題下是否清楚。
 
 ## 已知陷阱（YOHO 案例的教訓）
 - 由地圖截圖估算比例會出錯：當時估算約大了一倍，窗與 2 座的距離實際只有 11.6 米，不是 26 米。一律以官方模型為準。

@@ -2,22 +2,36 @@
 
 香港住宅單位環境推演：大廈 3D 模型、日照、季候風及八號風球氣流（2D／3D Lattice Boltzmann）。
 
+## 網址
+**https://sang95630-ship-it.github.io/hk-unit-analysis/**（GitHub Pages：main 分支、根目錄）
+
+頂部每個單位一個頁籤，同一時間只顯示一個單位。網址用 `?u=<id>` 記住頁籤，例如 `?u=hop-yick-7g`，可直接分享某個單位。
+
 ## 結構
-| 資料夾 | 內容 |
+| 檔案／資料夾 | 內容 |
 |---|---|
-| `pipeline/` | 數據處理及模擬程式（01–06）、`config.example.json`、`SKILL.md`（完整流程、下載連結、已知陷阱） |
-| `shared/airflow_page.html` | 氣流頁模板；開頭「SITE CONFIG」區塊為每個單位需要修改的設定 |
-| `yoho-town-3-29h/` | YOHO Town 3座29H：氣流頁（立體／切面／日照）及 `report/` 10 章報告 |
-| `greenfields-2-5f/` | 雍翠豪園 2座5F：氣流頁及 `config.json` |
-| `hop-yick-house-7g/` | 合益大廈 7G（元朗合財街33號）：氣流頁及 `config.json`；西向單位，修正了過時的 L1 大廈高度 |
+| `index.html` | 頁籤殼：讀 `units.json` 建立頁籤，以 iframe 載入 `viewer.html?u=<id>`；切換時先呼叫 `__dispose()` 釋放上一個單位的 three.js 場景，再移除 iframe |
+| `viewer.html` | 氣流頁程式（唯一一份）：立體／切面／日照三個模式；所有單位資料由 `<資料夾>/unit.json` 讀入，不寫死任何單位 |
+| `units.json` | 頁籤順序、`id`、頁籤名稱 `tab`、資料夾 `dir` |
+| `pipeline/` | 數據處理及模擬程式（01–07）、`config.example.json`、`SKILL.md`（完整流程、下載連結、已知陷阱） |
+| `yoho-town-3-29h/` | YOHO Town 3座29H：`unit.json`、數據檔及 `report/` 10 章報告（頁籤內有連結） |
+| `greenfields-2-5f/` | 雍翠豪園 2座5F：`unit.json`、`config.json`、數據檔 |
+| `hop-yick-house-7g/` | 合益大廈 7G（元朗合財街33號）：`unit.json`、`config.json`、數據檔；西向單位，修正了過時的 L1 大廈高度 |
 
-每個單位資料夾內的 `index.html` 與 json 數據放在同一層，用任何靜態伺服器開啟即可（`python3 -m http.server`）。
+各單位資料夾內的 `index.html` 只是轉址到 `../?u=<id>`，保留舊連結。本機預覽：在 repo 根目錄執行 `python3 -m http.server`，開 `http://localhost:8000/`。
 
-## 新增單位流程（摘要，詳見 pipeline/SKILL.md）
-1. 複製 `pipeline/config.example.json` 為新資料夾的 `config.json`，填入坐標、窗位置、樓層。
-2. 依次執行 `01_buildings.py` → `02_osm.py` → `03_climate.py` → `04_lbm2d.py` → `05_lbm3d.py <deg>`。
-3. 複製 `shared/airflow_page.html` 為 `index.html`，修改 SITE CONFIG 及左欄文字。
-4. 用 `06_shot.py` 截圖檢查桌面及手機版。
+### unit.json 格式
+- `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（2 米收斂測試結果 `{deg:{N,W}}`）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
+- 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`。
+- `text`：`title`、`mark`、`h2`、`lede`、`figs`、`notes`、`src`、`srcbox`（HTML 片段，左欄及「來源」面板）。
+- `links`（選用）：頁籤內的連結，例如 YOHO 的 10 章報告。
+
+## 新增單位流程（詳見 pipeline/SKILL.md）
+1. **建立資料夾**：例如 `<屋苑>-<座>-<樓層室>/`，複製 `pipeline/config.example.json` 為 `config.json`，填入坐標、窗位置、樓層。
+2. **跑 pipeline**：`01_buildings.py` → `02_osm.py` → `03_climate.py` → `04_lbm2d.py` → `05_lbm3d.py <deg>`，把 `site.json`、`wind.json`、`env.json`、`w3d.json`、`w3d_<deg>.json` 放入資料夾。
+3. **寫 unit.json**：複製現有單位的 `unit.json` 修改 `config` 及 `text`。
+4. **在 units.json 加一個頁籤**：`{"id":"…","tab":"…","dir":"<資料夾>"}`。
+5. 執行 `python3 pipeline/07_shot_tabs.py . out` 截圖檢查每個頁籤（桌面及手機），確認沒有頁面錯誤及文字溢出。
 
 ## 數據來源
 地政總署 3D-BIT00、OpenStreetMap（ODbL）、香港天文台每日盛行風向、規劃署 Site Wind Availability Data。模擬屬示意，不等同 CFD 或風洞試驗，亦非估價或投資建議。出價資料不放入本 repo。
