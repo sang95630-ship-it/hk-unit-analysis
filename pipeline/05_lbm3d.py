@@ -5,7 +5,7 @@ lbm3d config: N,H,dx,... as before; optional NX,NY,up (cells upstream of center,
 site.json entries with "v":1 are drawn on the page but not used as solids. config "multi" = {"floors":{name:height},"units":{unit:{window:{p,n}}}} adds meta "mp" (probe ratios); optional multi.slices = [floor names],
 multi.slice_half (m) adds 3 m horizontal slices of the 3D field at those floors: meta "sl" + base64 "sb64" (int8 E,N pairs, -128 = solid).
 Budget: ~14-16 MLUPS on 2 cores. 3 m grid (1.1M cells, 5200 steps) ~6.6 min; 2 m grid ~30 min -> run in background with long timeout."""
-import json,numpy as np,subprocess,sys,math,time,base64
+import json,numpy as np,subprocess,sys,math,time,base64,os
 from matplotlib.path import Path
 from scipy.ndimage import map_coordinates
 from common import cfg,ddir
@@ -23,10 +23,12 @@ for b in S:
     if ins.any():
         col=ins.reshape(NY,NX)
         for k in np.where((h>=max(0,b['b']))&(h<=b['t']))[0]:mask[k][col]=1
+ck=f'ckpt_{tag}.bin'   # an interrupted run resumes from here, unless the model has changed since
+if os.path.exists(ck) and not(os.path.exists(f'm3_{tag}.bin') and open(f'm3_{tag}.bin','rb').read()==mask.tobytes()):os.remove(ck)
 mask.tofile(f'm3_{tag}.bin');print(f'{tag}: {NX}x{NY}x{NZ} cells, {steps} steps, solid {mask.mean():.3f}')
 t0=time.time()
 if 'resample' not in opt:
-  r=subprocess.run(['./lbm3d',str(NX),str(NY),str(NZ),str(steps),str(avg),f'm3_{tag}.bin',f'u3_{tag}.bin',str(L['u0']),str(L['tau']),str(L['z0']/dx),str(C['slice_h']/dx)],capture_output=True,text=True)
+  r=subprocess.run(['./lbm3d',str(NX),str(NY),str(NZ),str(steps),str(avg),f'm3_{tag}.bin',f'u3_{tag}.bin',str(L['u0']),str(L['tau']),str(L['z0']/dx),str(C['slice_h']/dx)],capture_output=True,text=True,env={**os.environ,'LBM_CKPT':ck})
   print(r.stderr[-200:],'wall',round(time.time()-t0,1))
   if r.returncode:sys.exit('LBM failed/unstable: lower u0, raise tau, or coarsen dx (record what you used)')
 U=np.fromfile(f'u3_{tag}.bin',np.float32).reshape(NZ,NY,NX,3);M=mask

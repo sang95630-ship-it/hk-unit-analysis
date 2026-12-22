@@ -39,8 +39,11 @@ long off[19];for(int k=0;k<19;k++)off[k]=-((long)cx[k]+(long)cy[k]*NX+(long)cz[k
  #pragma omp parallel for schedule(static)
  for(int z=1;z<NZ-1;z++)for(int y=1;y<NY-1;y++)for(int x=1;x<NX-1;x++){size_t i=ID(x,y,z);if(s[i])continue;int b=1;for(int k=1;k<19;k++)if(s[i+off[k]]){b=0;break;}bulk[i]=b;}
  const V vt=(V){}+tau0,vt2=vt*tau0,vc=(V){}+18*Cs*Cs,one=(V){}+1.f,h15=(V){}+1.5f,h45=(V){}+4.5f,th=(V){}+3.f,hf=(V){}+.5f;
- double t0=omp_get_wtime();
- for(int t=0;t<STEPS;t++){
+ const char*ck=getenv("LBM_CKPT");int t1=0;   // LBM_CKPT=<file>: save the state about every 5 minutes and resume from it after an interruption
+ if(ck){FILE*fc=fopen(ck,"rb");long h[4];if(fc&&fread(h,8,4,fc)==4&&h[0]==(long)N&&h[1]==STEPS&&h[2]==AVG&&fread(f,4,N*19,fc)==N*19&&fread(A,8,N*3,fc)==N*3){t1=h[3];fprintf(stderr,"resume at %d\n",t1);}
+  else if(fc){fprintf(stderr,"checkpoint does not match this run: remove it first\n");return 4;}if(fc)fclose(fc);}
+ double t0=omp_get_wtime(),tc=t0;
+ for(int t=t1;t<STEPS;t++){
   int avg=t>=STEPS-AVG;
   #pragma omp parallel for schedule(static)
   for(int z=0;z<NZ;z++)for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){size_t i=ID(x,y,z);
@@ -76,8 +79,10 @@ long off[19];for(int k=0;k<19;k++)off[k]=-((long)cx[k]+(long)cy[k]*NX+(long)cz[k
    if(x==0||x==NX-1)for(int k=0;k<19;k++)g[k*N+i]=fe[k];else for(int k=0;k<19;k++)g[k*N+i]=F[k]+om*(fe[k]-F[k]);
    if(avg){A[i*3]+=ux;A[i*3+1]+=uy;A[i*3+2]+=uz;}}
   float*tmp=f;f=g;g=tmp;
+  if(ck&&t<STEPS-1&&omp_get_wtime()-tc>300){char p[4096];snprintf(p,4096,"%s.part",ck);FILE*fc=fopen(p,"wb");long h[4]={(long)N,STEPS,AVG,t+1};if(fc){int ok=fwrite(h,8,4,fc)==4&&fwrite(f,4,N*19,fc)==N*19&&fwrite(A,8,N*3,fc)==N*3;ok=(fclose(fc)==0)&&ok;if(ok)rename(p,ck);else remove(p);}tc=omp_get_wtime();}
   if(t%500==0||t==STEPS-1){double m=0;int bad=0;for(size_t i=0;i<NC;i+=97){if(s[i])continue;float r=0;for(int k=0;k<19;k++)r+=f[k*N+i];if(!(r==r)||r<.2f||r>5){bad=1;break;}}
    fprintf(stderr,"t=%d %.1fs\n",t,omp_get_wtime()-t0);if(bad){fprintf(stderr,"NaN/unstable at %d\n",t);return 1;}}
  }
  FILE*fo=fopen(argv[7],"wb");for(size_t i=0;i<NC;i++){float a[3];for(int c=0;c<3;c++)a[c]=A[i*3+c]/AVG/u0;fwrite(a,4,3,fo);}fclose(fo);
+ if(ck)remove(ck);
  fprintf(stderr,"done %.1fs  MLUPS %.1f\n",omp_get_wtime()-t0,(double)NC*STEPS/(omp_get_wtime()-t0)/1e6);return 0;}
