@@ -53,7 +53,7 @@ def write_points(fn,rec):
         np.int32(len(rec)).tofile(f)
         for n,i,w,_ in rec:np.int32(n).tofile(f);np.array(i,np.int64).tofile(f);np.array(w,np.float32).tofile(f)
 def run(D,G,prisms,prof,uref_lat,Uref,nu,P,steps,avg_from,every=2,chunk=10,Lturb=1.,z0=None,Cs=.1,exe='lbm3d_v2',nt=1024,threads=None,seed=1,zadv=None,ust=0.,cw=2.5,delta=1e9):
-    """prof(z)->(U,su,sv,sw) in m/s; uref_lat = lattice speed that corresponds to Uref. z0: ground roughness (same units as the grid) or None for a smooth floor.
+    """prof(z)->(U,su,sv,sw) in m/s; uref_lat = lattice speed that corresponds to Uref. z0: ground roughness (same units as the grid; one value, or one per level) or None for a smooth floor.
     ust: friction velocity of the approach flow (inflow shear stress -ust^2(1-z/delta) and mixing-length viscosity 0.4*ust*z in the first cw cells above the ground)."""
     os.makedirs(D,exist_ok=True);l0=G.L[0];z=(np.arange(l0['nz'])+.5)*l0['dx'];pr=np.array([prof(a) for a in z]);sc=uref_lat/Uref;b=-np.minimum(ust**2*np.clip(1-z/delta,0,1)/np.maximum(pr[:,3],1e-9),.8*pr[:,1]);pr=np.c_[pr[:,0],np.sqrt(np.maximum(pr[:,1]**2-b**2,0)),pr[:,2:4],b];(pr*sc).astype(np.float32).tofile(D+'/prof.f32')
     masks=[voxels(l,prisms) for l in G.L];[m.tofile(D+f'/m{n}.u8') for n,m in enumerate(masks)]
@@ -61,7 +61,7 @@ def run(D,G,prisms,prof,uref_lat,Uref,nu,P,steps,avg_from,every=2,chunk=10,Lturb
     rec=stencil(G,masks,P) if P is not None else [];write_points(D+'/pts.bin',rec);dt0=l0['dx']*sc;nu0=nu*dt0/l0['dx']**2;uadv=float(np.array(prof(zadv if zadv else G.L[-1]['nz']*G.L[-1]['dx']*.5))[0]*sc)
     with open(D+'/case.txt','w') as f:
         f.write(f"{len(G.L)} {steps} {avg_from} {every} {chunk} {nu0:.9g} {Cs} {D}/prof.f32 {D}/tb.f32 {D}/pts.bin {D}/out {D}/ck {nt} {uadv:.6g} {ust*sc:.6g} {cw}\n")
-        for n,l in enumerate(G.L):f.write(f"{l['nx']} {l['ny']} {l['nz']} {l['o'][0]} {l['o'][1]} {l['o'][2]} {(z0/l['dx'] if z0 else 0):.6g} {D}/m{n}.u8\n")
+        for n,l in enumerate(G.L):f.write(f"{l['nx']} {l['ny']} {l['nz']} {l['o'][0]} {l['o'][1]} {l['o'][2]} {((z0[n] if isinstance(z0,(list,tuple)) else z0)/l['dx'] if z0 else 0):.6g} {D}/m{n}.u8\n")
     hf=masks[0].any(axis=2).mean();t0=time.time();env=dict(os.environ)
     if threads:env['OMP_NUM_THREADS']=str(threads)
     r=subprocess.run([exe,D+'/case.txt'],env=env,stderr=open(D+'/log.txt','a'));info=dict(ok=r.returncode==0,wall=time.time()-t0,cells=G.cells(),dx=[l['dx'] for l in G.L],dt0=dt0,uref_lat=uref_lat,Uref=Uref,steps=steps,every=every,chunk=chunk,blockage=float(hf),Cs=Cs,z0=z0,near=[r[3] for r in rec])

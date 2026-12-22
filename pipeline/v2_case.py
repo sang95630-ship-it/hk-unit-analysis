@@ -9,7 +9,7 @@ R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=os.environ.g
 SET={ # finest box half sizes along/across the wind and its top; the next level; u_ref = lattice speed at 100 m
  'yoho-town-3-29h':dict(fine=(72,72,132),mid=(200,180,200)),
  'greenfields-2-5f':dict(fine=(72,72,54),mid=(200,180,150))}
-Z0=1.;KAP=.4;ZTOP=500.
+Z0=1.;ZST=.1;KAP=.4;ZTOP=500.   # approach roughness; street-level roughness where buildings are modelled
 def setup(un,deg,dx):
     C=cfg(f'{R}/{un}/config.json');S=[b for b in json.load(open(f'{R}/{un}/site.json')) if not b.get('v') and b.get('s')!=2 and len(b['r'])>=3];d=np.array(ddir(deg));n=np.array([-d[1],d[0]]);w=C['unit']['windows'];CT=np.mean([x['probe'] for x in w.values()],0)
     tr=lambda p:np.stack([(np.asarray(p,float)-CT)@d,(np.asarray(p,float)-CT)@n],-1)
@@ -44,7 +44,7 @@ def main():
     if a[0]=='geom':
         m=[v.voxels(x,pr) for x in G.L];fr=m[1].any(axis=2);A=fr.sum()*G.L[1]['dx']**2;print(un,deg,dx,'Hmax',Hm,'domain m',round(U),round(l['ny']*l['dx']),round(l['nz']*l['dx']),'cells',G.cells(),[round(x['dx'],2) for x in G.L],'fine-step cost %.2fM'%(G.cost()/16/1e6),'blockage %.2f%%'%(100*A/(l['ny']*l['nz']*l['dx']**2)),'coarse steps',spin,avg,'est s @55MLUPS',round(G.cost()*(spin+avg)/55e6));return
     if a[0]=='run':
-        I=v.run(D,G,[] if 'empty' in a else pr,f,ur,1.,1.5e-5/5,np.array(P,float),spin+avg,spin,Lturb=150.,z0=Z0,zadv=100.,ust=us,delta=900.,cw=2.5,exe=os.environ.get('V2','./lbm3d_v2'),nt=768);I.update(spin=spin,deg=deg,unit=un,H=H);json.dump(I,open(D+'/info.json','w'));print({k:I[k] for k in('ok','cells','wall','steps','spin')});return
+        I=v.run(D,G,[] if 'empty' in a else pr,f,ur,1.,1.5e-5/5,np.array(P,float),spin+avg,spin,Lturb=150.,z0=[Z0,Z0]+[ZST]*(len(G.L)-2),zadv=100.,ust=us,delta=900.,cw=2.5,exe=os.environ.get('V2','./lbm3d_v2'),nt=768);I.update(spin=spin,deg=deg,unit=un,H=H);json.dump(I,open(D+'/info.json','w'));print({k:I[k] for k in('ok','cells','wall','steps','spin')});return
     I,q=v.series(D,len(P));n0=math.ceil(I['spin']/(I['every']*I['chunk']));q=q[n0:];h=len(q)//2;so=solids(G,pr,P);o={}
     for i,k in enumerate(w):
         z=[j for j in range(27*i,27*i+27) if not so[j]];r=lambda b:float(np.linalg.norm(b[:,z,:3].mean(0),axis=1).mean());j=[t for t in range(27*len(w)+3*i,27*len(w)+3*i+3) if not so[t]][0];mm=q.mean(0)
