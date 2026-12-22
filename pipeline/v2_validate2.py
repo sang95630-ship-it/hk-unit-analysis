@@ -89,9 +89,10 @@ def profile(K,cal=None):
 zz=lambda K:[z for z in(.1,.25,.5,.75,1,1.25,1.5,2,2.5,3,4,6,9,13) if z<=min(K['tab'][-1,0],K['boxes'][0]['hi'][2]*.7)]
 def run(c,empty=False,ext=1.,tag=''):
     K=case(c);bx=K['boxes'];D=f'{OUT}/{c}{"e" if empty else ""}{tag}';cal=CAL().get(c)
-    if empty:bx=[{'lo':(b['lo'][0],-w),'hi':(b['hi'][0],w,b['hi'][2])} for b,w in zip(bx,(8,5.5,4))]      # narrower box, nothing in it: approach flow only
-    G=v.Grid(.25,bx);x0=(bx[2]['lo'][0]+bx[2]['hi'][0])/2
-    if empty:P=np.array([(x0+x,y,z) for z in zz(K) for x in(-4,0,4) for y in(-3.6,-2.4,-1.2,0,1.2,2.4,3.6)],float);steps=int(K['spin']+.35*K['avg']);pr=[]
+    x0=(bx[2]['lo'][0]+bx[2]['hi'][0])/2
+    if empty:bx=[{'lo':(b['lo'][0],-w),'hi':(b['hi'][0],w,b['hi'][2])} for b,w in zip(bx,(6,4,2.5))];bx[2].update(lo=(x0-4,-2.5),hi=(x0+4,2.5,bx[2]['hi'][2]))      # narrower and shorter fine box, nothing in it: approach flow only
+    G=v.Grid(.25,bx)
+    if empty:P=np.array([(x0+x,y,z) for z in zz(K) for x in(-3,0,3) for y in(-2.1,-1.4,-.7,0,.7,1.4,2.1)],float);steps=int(K['spin']+.5*K['avg']);pr=[]
     else:P=np.r_[K['A'],K['W']];steps=int(K['spin']+K['avg']*ext);pr=K['prisms']
     I=v.run(D,G,pr,profile(K,cal),K['uref'],1.,1./K['Re'],P,steps,K['spin'],Lturb=K['L'],z0=K['z0'] if empty else [K['z0'],ZST,ZST],zadv=K['H'],ust=K['ust'],delta=K['delta'],exe=os.environ.get('V2','./lbm3d_v2'));print(c,'empty' if empty else '',{k:I[k] for k in('ok','cells','blockage','wall','steps')},flush=True)
     assert I['ok'];return I
@@ -105,8 +106,9 @@ def cal(c,n=2):
     """fixed-point correction of the inflow from the empty domain only: U factor per height and one turbulence factor; ends with a check run"""
     for i in range(n+1):
         run(c,True,tag=str(i));print(c,'pass',i);o=empty_check(c,str(i))
-        if i==n:break
-        C=CAL();old=C.get(c,{'z':[float(x) for x in o[:,0]],'U':[1.]*len(o),'sig':1.});m=(o[:,0]>=.4)&(o[:,0]<=3)
+        m=(o[:,0]>=.4)&(o[:,0]<=3);dU=np.abs(o[m,1]/o[m,2]-1).max();rk=(o[m,3]/o[m,4]).mean();print(c,'pass %d: worst U error %.1f%%, k ratio %.2f'%(i,100*dU,rk),flush=True)
+        if i==n or (dU<=.025 and abs(rk-1)<=.10):break      # good enough: stop early
+        C=CAL();old=C.get(c,{'z':[float(x) for x in o[:,0]],'U':[1.]*len(o),'sig':1.})
         import fcntl
         with open(OUT+'/lock','w') as L:
             fcntl.flock(L,fcntl.LOCK_EX);C=CAL();C[c]=dict(z=old['z'],U=[round(float(x),3) for x in np.array(old['U'])*np.clip(o[:,2]/o[:,1],.8,1.25)],sig=round(float(old['sig']*np.sqrt(np.clip((o[m,4]/o[m,3]).mean(),.6,1.6))),3));json.dump(C,open(INF,'w'),indent=1)
