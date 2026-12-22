@@ -204,6 +204,13 @@ body.mob{overflow:auto}
 #fzV{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
 #fzC{width:min(96vw,calc((100vh - 120px)*1160/1050));aspect-ratio:1160/1050;cursor:grab}#fzC svg{display:block;width:100%;height:100%}
 #fzT{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:8px;z-index:1;pointer-events:none}#fzT>*{pointer-events:auto}#fzT b{font-weight:500;font-size:16px;margin-right:auto;pointer-events:none}#fzT button{min-width:44px;height:44px;border:1px solid var(--rule);background:var(--bg);font-size:15px;cursor:pointer;padding:0 10px}
+/* phone: hold-to-peek floor plan button */
+#fpH,#fpK{display:none}.mob #fpH{display:flex;position:fixed;right:14px;bottom:72px;z-index:61;width:60px;height:60px;border-radius:50%;border:0;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--ink);color:var(--bg);font-size:10.5px;line-height:1.2;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+#fpH,#fpH *,#fpK,#fpK *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#fpH svg{pointer-events:none}.mob #fpH[aria-expanded=true]{background:var(--wind);color:#fff}.mob #fpH.off{visibility:hidden}
+.mob #fpK.on{display:block;position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);padding:20px 16px;overflow:hidden}
+#fkT{font-size:26px;font-weight:300;line-height:1.25}#fkS{font-size:15px;color:var(--ink2);margin:4px 0 0;font-variant-numeric:tabular-nums}#fkP{width:min(100%,calc((100vh - 190px)*1160/1050));aspect-ratio:1160/1050;margin:14px auto 0;color:var(--ink3);font-size:14px}#fkP svg{display:block;width:100%;height:100%}
+#fkP .nm{font-size:29px;transform:translateY(-5px)}#fkP .nm.s{font-size:24px;transform:translateY(-4px)}#fkP .sm{font-size:20px}
+#fkN{position:absolute;left:16px;right:90px;bottom:16px;font-size:11.5px;line-height:1.45;color:var(--ink3)}#fkN b{display:block;font-size:13.5px;font-weight:500;color:var(--ink2);margin-bottom:3px}
 /* comparison table with price columns: scrolls sideways, unit column stays */
 .flats #cmpF{left:0}.flats #cmpT{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}.flats #cmpT td,.flats #cmpT th{padding:0 5px}.flats #cmpT th:first-child{position:sticky;left:-1px;background:var(--bg);border-right:1px solid var(--rule)}.flats #cmpT tr.on th:first-child{background:var(--proj)}
 .mob #unitBar{margin:0 0 6px}.mob #unitBar select{font-size:16px}.mob #cmp{height:330px}.mob #cmpT{font-size:13.5px}.mob #cmpT td,.mob #cmpT th{height:20px}
@@ -253,7 +260,7 @@ if(FA){document.body.classList.add('flats');const tb=$('.tabs'),[a,z]=FA.meta.fl
 <div class="fps"><button type="button" id="fpDn" aria-label="下一層（低）">−</button><input type="range" id="fpS" min="${a}" max="${z}" step="1" aria-label="售價樓層"><button type="button" id="fpUp" aria-label="上一層（高）">＋</button></div>
 <div class="fpr"><span id="fpX"></span><button type="button" id="fpA" aria-expanded="false" aria-controls="fpL">全部樓層</button></div><div id="fpL" role="region" aria-label="全部樓層售價" tabindex="0" hidden></div></div>
 <p class="fpn">風及日照只計算 ${MU.show.join('、')} 樓。${C.TABS.F||''}</p></div>`);
- document.body.insertAdjacentHTML('beforeend','<dialog id="fpZ" aria-labelledby="fzN"><div id="fzV"><div id="fzC"></div></div><div id="fzT"><b id="fzN"></b><button type="button" id="fzO" aria-label="縮小">−</button><button type="button" id="fzI" aria-label="放大">＋</button><button type="button" id="fzX" autofocus>關閉</button></div></dialog>');}
+ document.body.insertAdjacentHTML('beforeend','<dialog id="fpZ" aria-labelledby="fzN"><div id="fzV"><div id="fzC"></div></div><div id="fzT"><b id="fzN"></b><button type="button" id="fzO" aria-label="縮小">−</button><button type="button" id="fzI" aria-label="放大">＋</button><button type="button" id="fzX" autofocus>關閉</button></div></dialog><div id="fpK" role="dialog" aria-label="平面圖速覽"><div id="fkT"></div><div id="fkS"></div><div id="fkP"></div><div id="fkN"><b></b><span></span></div></div><button type="button" id="fpH" aria-label="平面圖速覽：按住顯示，輕按保持開啟" aria-expanded="false" aria-controls="fpK"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h7M14 12h7M12 3v5M12 16v5"/></svg>平面圖</button>');}
 // ===============================================
 let ci=3;
 
@@ -683,13 +690,14 @@ function applyScen(){if(!MU)return;const c=CASES[ci];FUT=SC===2&&(sunMode||hasS2
 // ---------- floor plans and prices (config.FLATS). PF = price floor, independent of the simulated floor FL ----------
 let PF=null;const PLAN={};
 const usd=v=>v==null?'–':'$'+v.toLocaleString('en-US'),fpv=(u,f)=>{const x=FA.units[u],i=+f-FA.meta.floors[0];return x?{p:x.price[i],q:x.psf[i]}:{};};
-// one plan in the page at a time: its <style> is global once inlined. Fetched on first view, then cached as text
+// one plan in the page at a time: its <style> is global once inlined. Fetched on first view (phones: ahead, for the peek button), then cached as text
+const planTxt=async u=>PLAN[u]||(PLAN[u]=await fetch(DIR+FA.units[u].plan).then(r=>{if(!r.ok)throw r.status;return r.text();}));
+const planSvg=t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml').documentElement;if(d.localName!=='svg')throw 0;return document.importNode(d,true);};
 async function planM(){if(!document.body.classList.contains('fpOn'))return;const u=UN,x=FA.units[u],B=$('#fpB');if(B.dataset.u===u)return;B.dataset.u=u;B.setAttribute('aria-label',`${uLab(u,null)}平面圖，按下放大`);
  const m=x&&x.rooms_m||{},dim=a=>a?a.map(v=>v.toFixed(1)).join(' × ')+' 米':'–',yn=(v,a,b)=>v==null?'–':v?a:b,ar=k=>x&&x[k+'_sqft']!=null?`${x[k+'_sqft']} 平方呎<br>${k==='saleable'?x[k+'_sqm']:x[k+'_sqm'].toFixed(1)} 平方米`:'–';
  $('#fpD').innerHTML=x?[['實用面積',ar('saleable').replace('<br>','／'),1],['露台',ar('balcony')],['工作平台',ar('utility')],['朝向',`${x.face} ${x.az}°`],['浴室',yn(x.bath_window,'有窗','無窗')],['睡房1',dim(m.br1)],['睡房2',dim(m.br2)],['睡房2 位置',yn(x.br2_beside_lift,'貼升降機槽','不貼升降機槽'),1]].map(([a,b,w])=>`<div${w?' class="w"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join(''):'';
  B.textContent=x?'':'沒有平面圖';B.disabled=true;if(!x)return;
- try{const t=PLAN[u]||(PLAN[u]=await fetch(DIR+x.plan).then(r=>{if(!r.ok)throw r.status;return r.text();}));if(B.dataset.u!==u)return;
-  const d=new DOMParser().parseFromString(t,'image/svg+xml').documentElement;if(d.localName!=='svg')throw 0;B.replaceChildren(document.importNode(d,true));B.insertAdjacentHTML('beforeend','<span class="hint" aria-hidden="true">放大</span>');B.disabled=false;}
+ try{const t=await planTxt(u);if(B.dataset.u!==u)return;B.replaceChildren(planSvg(t));B.insertAdjacentHTML('beforeend','<span class="hint" aria-hidden="true">放大</span>');B.disabled=false;}
  catch(e){if(B.dataset.u===u){B.textContent='平面圖載入失敗';delete B.dataset.u;}}}
 function priceM(){const [a,z]=FA.meta.floors,v=fpv(UN,PF),d=v.p-fpv(UN,a).p,df=x=>x===0?'–':(x>0?'+':'−')+usd(Math.abs(x));
  $('#fpS').value=PF;$('#fpS').setAttribute('aria-valuetext',`${PF}樓 ${usd(v.p)}`);$('#fpDn').disabled=PF<=a;$('#fpUp').disabled=PF>=z;
@@ -716,14 +724,32 @@ function initF(){const [a,z]=FA.meta.floors,set=f=>{PF=Math.max(a,Math.min(z,f))
   if(P.size===2){const [m,n]=[...P.values()],g=span();x+=dx/2;y+=dy/2;if(gap)zoom(g/gap,(m[0]+n[0])/2,(m[1]+n[1])/2);gap=g;}else if(P.size===1&&moved){x+=dx;y+=dy;put();}});
  const up=e=>{P.delete(e.pointerId);if(P.size===2)gap=span();};V.addEventListener('pointerup',up);V.addEventListener('pointercancel',up);
  V.addEventListener('click',()=>{if(down===V&&!moved)Z.close();});addEventListener('resize',()=>{if(Z.open)put();});}
+// phone peek button: hold = plan while the finger is down, short tap (<250 ms) = stays open until the next tap
+function initPeek(){const H=$('#fpH'),K=$('#fpK'),Q=$('#fkP');let on=false,pin=false,shut=false,t0=0,tu=-1e4,id=null,own=false,seq=0;
+ const hint=()=>{$('#fkN b').textContent=pin?'按一下關閉':'鬆手關閉';};
+ const show=async()=>{const u=UN,x=FA.units[u],n=++seq;if(!x)return;on=true;K.classList.add('on');stage.inert=true;H.setAttribute('aria-expanded',true);
+  $('#fkT').textContent=`${uLab(u,null)} ${PF}樓`;$('#fkS').textContent=`${x.saleable_sqft} 平方呎・${usd(fpv(u,PF).p)}・望${x.face}`;$('#fkN span').textContent=C.TABS.F||'';hint();
+  const v=$('#fpB svg');own=!v;if(v){Q.replaceChildren(v);return;}Q.textContent='';
+  try{const t=await planTxt(u);if(on&&n===seq)Q.replaceChildren(planSvg(t));}catch(e){if(on&&n===seq)Q.textContent='平面圖載入失敗';}};
+ const hide=()=>{if(!on)return;on=pin=false;seq++;const v=Q.querySelector('svg');if(v&&!own)$('#fpB').prepend(v);Q.textContent='';K.classList.remove('on');stage.inert=false;H.setAttribute('aria-expanded',false);};
+ H.addEventListener('pointerdown',e=>{if(id!==null||e.button)return;id=e.pointerId;t0=e.timeStamp;shut=on;try{H.setPointerCapture(id);}catch(_){}if(!on)show();});
+ H.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;tu=e.timeStamp;if(!shut&&e.timeStamp-t0<250){pin=true;hint();}else hide();});
+ const stop=()=>{id=null;hide();};H.addEventListener('pointercancel',e=>{if(e.pointerId===id)stop();});addEventListener('blur',()=>{if(!pin)stop();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ H.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});for(const e of [H,K])e.addEventListener('contextmenu',v=>v.preventDefault());
+ H.addEventListener('click',e=>{if(e.detail||e.timeStamp-tu<700)return;if(on)hide();else{show();pin=true;hint();}});   // keyboard and assistive tech
+ K.addEventListener('click',()=>{if(pin)hide();});addEventListener('keydown',e=>{if(!on||e.key!=='Escape')return;stop();H.focus();});H.addEventListener('keydown',e=>{if(e.key!=='Escape')e.stopPropagation();});
+ // never sit on the selectors: while they are low on the screen the button waits above the compass; hidden where the plan tab itself is underneath
+ const put=()=>{if(!mob){stop();return;}const h=innerHeight,sb=$('#sunbox'),low=Math.max($('#caseBar').getBoundingClientRect().bottom,sb.offsetHeight?sb.getBoundingClientRect().bottom:0),y=view.getBoundingClientRect().bottom-154,f=document.body.classList.contains('fpOn')&&$('#fp').getBoundingClientRect();
+  H.style.bottom=low>h-140&&y>60?`${h-y-60}px`:'';H.classList.toggle('off',!!f&&f.top<h-72&&f.bottom>h-132);};
+ addEventListener('scroll',put,{passive:true});addEventListener('resize',put);document.addEventListener('click',()=>setTimeout(put));const ro=new ResizeObserver(put);for(const e of [view,$('#caseBar'),$('#sunbox'),$('#side')])ro.observe(e);}
 function pickUnit(u,f,move=true){if(FL!==f)PF=+f;UN=u;FL=f;const w=MU.units[u].win;WN=w.L.p;WW=w.B1.p;UH=MU.H[f];
  const T1=[...new Set(Object.values(MU.units).map(x=>x.t))],op=(l,v,t)=>l.map(x=>`<option value="${x}" ${x===v?'selected':''}>${t(x)}</option>`).join('');
  $('#uT').innerHTML=op(T1,MU.units[u].t,x=>x+'座');$('#uR').innerHTML=op(Object.values(MU.units).filter(x=>x.t===MU.units[u].t).map(x=>x.r).sort(),MU.units[u].r,x=>x+'室');$('#uF').innerHTML=op(MU.show,f,x=>x+'樓');
  WK.forEach((k,i)=>{const m=WMB[i],q=w[k];m.position.set(q.p[0]+q.n[0]*.3,UH,-(q.p[1]+q.n[1]*.3));m.rotation.y=Math.atan2(q.n[0],-q.n[1]);});
  pN.v.set(WN[0],UH,-WN[1]);pW.v.set(WW[0],UH,-WW[1]);
  SWIN=WK.map(k=>({n:RN[k],p:new T.Vector3(w[k].p[0]+w[k].n[0]*.6,UH,-(w[k].p[1]+w[k].n[1]*.6)),nv:new T.Vector3(w[k].n[0],0,-w[k].n[1])}));
- panelM();tableM();if(FA){planM();priceM();}if(!move)return;detail();section();noteM();if(sunG){sstM();sunPath();sunUpd();}goView();}
-function initM(){if(FA)initF();const g=new T.BoxGeometry(1,2,.5);for(const w of [2.9,1.9,1.9]){const m=new T.Mesh(g,M.win);m.scale.x=w;scene.add(m);WMB.push(m);}pA.hide=pS.hide=true;
+ panelM();tableM();if(FA){planM();priceM();if(mob&&FA.units[u])planTxt(u).catch(()=>{});}if(!move)return;detail();section();noteM();if(sunG){sstM();sunPath();sunUpd();}goView();}
+function initM(){if(FA){initF();initPeek();}const g=new T.BoxGeometry(1,2,.5);for(const w of [2.9,1.9,1.9]){const m=new T.Mesh(g,M.win);m.scale.x=w;scene.add(m);WMB.push(m);}pA.hide=pS.hide=true;
  const first=t=>Object.keys(MU.units).find(u=>MU.units[u].t===t),id=(t,r)=>Object.keys(MU.units).find(u=>MU.units[u].t===t&&MU.units[u].r===r);
  $('#uT').onchange=e=>pickUnit(first(e.target.value),FL);$('#uR').onchange=e=>pickUnit(id($('#uT').value,e.target.value),FL);$('#uF').onchange=e=>{PF=+e.target.value;pickUnit(UN,e.target.value);};
  $('#scBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;SC=+b.dataset.s;applyScen();if(sunMode){sstM();sunPath();sunUpd();detail();section();noteM();}else{resetParts();P3=[];lgeo.instanceCount=0;detail();ensure3();}};
