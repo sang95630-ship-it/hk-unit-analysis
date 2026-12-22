@@ -9,7 +9,7 @@ from common import cfg,ddir
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');OUT=os.environ.get('OUT','.')
 SET={ # finest box half sizes along/across the wind and its top; the next level; u_ref = lattice speed at 100 m
  'yoho-town-3-29h':dict(fine=(72,72,132),mid=(200,180,200)),
- 'greenfields-2-5f':dict(fine=(72,72,54),mid=(200,180,150))}
+ 'greenfields-2-5f':dict(fine=(72,72,54),mid=(200,180,150),H=18.0)}      # H: middle of the window measured by the input audit (docs/input-audit.md 2.1 on branch claude/input-audit); config.json still has 15.1 m
 Z0=1.;ZST=.1;KAP=.4;ZTOP=500.   # approach roughness; street-level roughness where buildings are modelled
 def setup(un,deg,dx):
     C=cfg(f'{R}/{un}/config.json');S=[b for b in json.load(open(f'{R}/{un}/site.json')) if not b.get('v') and b.get('s')!=2 and len(b['r'])>=3];d=np.array(ddir(deg));n=np.array([-d[1],d[0]]);w=C['unit']['windows'];CT=np.mean([x['probe'] for x in w.values()],0)
@@ -49,13 +49,13 @@ def solids(G,pr,P):
         c=[(math.floor((p[a]-(l['x0'][a] if a<2 else 0))/l['dx'])+.5)*l['dx']+(l['x0'][a] if a<2 else 0) for a in range(3)];o.append(any(b<=c[2]<=t and Path(pg).contains_point(c[:2]) for pg,b,t in pr))
     return o
 def main():
-    a=sys.argv[1:];un,deg,dx=a[1],float(a[2]),float(a[3]);kw=dict(x.split('=') for x in a[4:] if '=' in x);C,G,pr,tr,Hm,w=setup(un,deg,dx);H=C['slice_h'];f,us=prof(H);D=f'{OUT}/{un[:5]}_{int(deg)}_{dx:g}'+('e' if 'empty' in a else '');P=wpoints(C,tr,w)
+    a=sys.argv[1:];un,deg,dx=a[1],float(a[2]),float(a[3]);kw=dict(x.split('=') for x in a[4:] if '=' in x);C,G,pr,tr,Hm,w=setup(un,deg,dx);H=C['slice_h']=SET[un].get('H',C['slice_h']);f,us=prof(H);pr=[] if 'empty' in a else pr;D=f'{OUT}/{un[:5]}_{int(deg)}_{dx:g}'+('e' if 'empty' in a else '');P=wpoints(C,tr,w)
     l=G.L[0];U=l['nx']*l['dx'];uh=f(100)[0];ur=.05/uh   # lattice speed .05 at 100 m
     spin=int(1.3*U/l['dx']/(ur*f(400)[0]));avg=int(float(kw.get('ext',1))*60*100/l['dx']/.05)
     if a[0]=='geom':
         m=[v.voxels(x,pr) for x in G.L];fr=m[1].any(axis=2);A=fr.sum()*G.L[1]['dx']**2;print(un,deg,dx,'Hmax',Hm,'domain m',round(U),round(l['ny']*l['dx']),round(l['nz']*l['dx']),'cells',G.cells(),[round(x['dx'],2) for x in G.L],'fine-step cost %.2fM'%(G.cost()/16/1e6),'blockage %.2f%%'%(100*A/(l['ny']*l['nz']*l['dx']**2)),'coarse steps',spin,avg,'est s @55MLUPS',round(G.cost()*(spin+avg)/55e6));return
     if a[0]=='run':
-        I=v.run(D,G,[] if 'empty' in a else pr,f,ur,1.,1.5e-5/5,np.array(P,float),spin+avg,spin,Lturb=150.,z0=[Z0,Z0]+[ZST]*(len(G.L)-2),zadv=100.,ust=us,delta=900.,cw=2.5,exe=os.environ.get('V2','./lbm3d_v2'),nt=768);I.update(spin=spin,deg=deg,unit=un,H=H);json.dump(I,open(D+'/info.json','w'));print({k:I[k] for k in('ok','cells','wall','steps','spin')});return
+        I=v.run(D,G,pr,f,ur,1.,1.5e-5/5,np.array(P,float),spin+avg,spin,Lturb=150.,z0=[Z0,Z0]+[ZST]*(len(G.L)-2),zadv=100.,ust=us,delta=900.,cw=2.5,exe=os.environ.get('V2','./lbm3d_v2'),nt=768);I.update(spin=spin,deg=deg,unit=un,H=H);json.dump(I,open(D+'/info.json','w'));print({k:I[k] for k in('ok','cells','wall','steps','spin')});return
     if a[0]=='gci':
         F=[json.load(open(f'{OUT}/{un[:5]}_{int(deg)}_{float(x):g}/score.json')) for x in a[3:6]];g=[float(x) for x in a[3:6]]
         for k in F[0]:print(k,gci([f[k]['ratio'] for f in F],g))
