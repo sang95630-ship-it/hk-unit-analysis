@@ -424,7 +424,7 @@ function section(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],gy=196,n0
   if(Math.abs(face-ex)>3){P(`M${X(ex)},${Y(fh*.62)} C${X(face+sg*6)},${Y(fh*.62)} ${X(face+sg*2)},${Y(fh*.5)} ${X(face+sg*2)},${Y(fh*.3)} C${X(face+sg*2)},${Y(6)} ${X(face+sg*4)},${Y(2)} ${X(ex)},${Y(2)}`,c.c[2],2.6);}
   else P(`M${X(ex)},${Y(fh*.62)} L${X(ex-sg*6)},${Y(fh*.62)}`,c.c[2],2.6);
   lab(north?346:6,gy+15,north?'北面迎風・下沖氣流':'南面迎風・下沖氣流',north?'end':'start',c.c[2],700,11);}
- const strong=c.p.N>=.45;lab(6,gy+33,Math.abs(dE)>.3&&strong?(out?'⊙ 向西穿出窄縫':'⊗ 向東穿入窄縫'):Math.abs(dE)>.3?(out?'⊙ 窄縫氣流向西（弱）':'⊗ 窄縫氣流向東（弱）'):'窄縫內氣流較弱','start',c.c[2],700,11);
+ const strong=c.p.N>=.45;lab(6,gy+33,(g=>Math.abs(dE)>.3&&strong?(out?g[0]:g[1]):Math.abs(dE)>.3?(out?g[2]:g[3]):g[4])(C.GAPTXT||['⊙ 向西穿出窄縫','⊗ 向東穿入窄縫','⊙ 窄縫氣流向西（弱）','⊗ 窄縫氣流向東（弱）','窄縫內氣流較弱']),'start',c.c[2],700,11);
  lab(346,gy+33,`${WL[0]}風速比 ${(CONV[c.deg]||{}).g?'2D ':''}${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
 function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,q=m.s,K=m.k;
  const sv=(N,H)=>{const fx=(N-m.secN0)/m.secStep,fz=(H-1.5)/3;if(fx<0||fz<0||fx>NN-1||fz>NZ-1)return null;const x0=Math.floor(fx),z0=Math.floor(fz),x1=Math.min(NN-1,x0+1),z1=Math.min(NZ-1,z0+1),ax=fx-x0,az=fz-z0;
@@ -448,7 +448,7 @@ function setCase(i){ci=(i+CASES.length)%CASES.length;const c=CASES[ci];root.styl
  segs();ring();detail();section();compare();dashReset();arrow.material.color.set(c.c[0]);
  const t=(c.deg+180)*Math.PI/180,dE=Math.sin(t),dN=Math.cos(t),R0=SZ/2-30;arrow.position.set(CX-dE*R0,HY+.3,-(CY-dN*R0));arrow.rotation.z=Math.atan2(dN,dE);
  pN.set(WL[0]+' '+c.p.N.toFixed(2),'風速比・'+lv(c.p.N));pW.set(WL[1]+' '+c.p.W.toFixed(2),'風速比・'+lv(c.p.W));
- const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?'窄縫／角隅加速':'最強風位置',b[0].toFixed(2));pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區',l[0].toFixed(2));
+ const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?(C.ACCLAB||'窄縫／角隅加速'):'最強風位置',b[0].toFixed(2));pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區',l[0].toFixed(2));
  const dir=c.g==='T'?`${c.full}約佔八號風球總時數 ${c.share}%。`:`${c.full}：${c.sub}。`;
  const nTxt=c.p.N>=0.7?TXT.nHi:c.p.N>=0.45?TXT.nMid:TXT.nLo;
  c._base=`<b>${c.full}</b>${dir}${nTxt}（${c.p.N.toFixed(2)}）；${TXT.w} ${c.p.W.toFixed(2)}，${lv(c.p.W)}。`;

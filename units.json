@@ -17,6 +17,12 @@
    "tab": "Hop Yick House",
    "unit": "7G",
    "dir": "hop-yick-house-7g"
+  },
+  {
+   "id": "kingswood-12-24b",
+   "tab": "Kingswood Villas",
+   "unit": "景湖居12座24B",
+   "dir": "kingswood-kenswood-12-24b"
   }
  ]
 }

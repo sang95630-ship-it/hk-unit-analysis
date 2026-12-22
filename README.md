@@ -17,12 +17,13 @@
 | `yoho-town-3-29h/` | YOHO Town 3座29H：`unit.json`、數據檔及 `report/` 10 章報告（頁籤內有連結） |
 | `greenfields-2-5f/` | 雍翠豪園 2座5F：`unit.json`、`config.json`、數據檔 |
 | `hop-yick-house-7g/` | 合益大廈 7G（元朗合財街33號）：`unit.json`、`config.json`、數據檔；西向單位，修正了過時的 L1 大廈高度 |
+| `kingswood-kenswood-12-24b/` | 嘉湖山莊 景湖居12座24B（天水圍天龍路2號）：`unit.json`、`config.json`、數據檔；客廳窗斜向東北，位於兩翼之間的凹角 |
 
 各單位資料夾內的 `index.html` 只是轉址到 `../?u=<id>`，保留舊連結。本機預覽：在 repo 根目錄執行 `python3 -m http.server`，開 `http://localhost:8000/`。
 
 ### unit.json 格式
 - `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（收斂測試結果 `{deg:{N,W,g,nN,nW}}`；N／W 為第一、第二個窗，`g` 格距標籤（預設「2米」），`nN`／`nW` 選用附註）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
-- 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`、`DMIN`（2D／3D 差距達此絕對值才標示未解決風險，預設 0）。
+- 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`、`DMIN`（2D／3D 差距達此絕對值才標示未解決風險，預設 0）、`GAPTXT`（剖面圖下方氣流方向的五句文字，預設為「窄縫」字眼；沒有窄縫的單位要改寫）、`ACCLAB`（加速位置的標籤，預設「窄縫／角隅加速」）。
 - `config.json` 的 `sec_E`（選用）：3D 剖面的東距，要等於 `WN[0]+SECDX`，否則剖面流線與大廈輪廓會錯位；不寫則取第一個窗的東距。
 - `text`：`title`、`mark`、`h2`、`lede`、`figs`、`notes`、`src`、`srcbox`（HTML 片段，左欄及「來源」面板）。
 - `links`（選用）：頁籤內的連結，例如 YOHO 的 10 章報告。
