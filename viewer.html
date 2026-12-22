@@ -393,7 +393,7 @@ function detail(){const cv=$('#det'),x=cv.getContext('2d'),Wd=cv.width,Hd=cv.hei
   x.globalAlpha=.75;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();const an=Math.atan2(d-b,c2-a);x.beginPath();x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an-.5),d-9*Math.sin(an-.5));x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an+.5),d-9*Math.sin(an+.5));x.stroke();x.globalAlpha=1;}
  x.fillStyle=cssv('--risk');for(const [E2,N2] of [[WN[0],WN[1]],[WW[0],WW[1]]]){const [a,b]=toP(E2,N2);x.beginPath();x.arc(a,b,9,0,7);x.fill();}
  x.font='500 26px "Noto Sans TC",sans-serif';x.fillStyle=cssv('--ink');if(C.DETTOWER)for(const [t,E2,N2] of C.DETTOWER)x.fillText(t,toP(E2,N2)[0],toP(E2,N2)[1]);else for(const b of SITE){const t=TID[b.id];if(!t)continue;let cx=0,cz=0;for(const q of b.r){cx+=q[0];cz+=q[1];}cx/=b.r.length;cz/=b.r.length;const [px,py]=toP(cx,-cz);if(px>20&&px<Wd-20&&py>20&&py<Hd-20)x.fillText(t,px,py);}
- x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];x.fillText(WL[0]+' '+c.p.N.toFixed(2),toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+' '+c.p.W.toFixed(2),toP(...DL[1])[0],toP(...DL[1])[1]);}
+ x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];const t2=(CONV[c.deg]||{}).g?' 2D ':' ';x.fillText(WL[0]+t2+c.p.N.toFixed(2),toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+t2+c.p.W.toFixed(2),toP(...DL[1])[0],toP(...DL[1])[1]);}
 function maxPoint(){const c=CASES[ci];let best=[0,0,0],low=[9,0,0];for(let E2=-60;E2<=40;E2+=2)for(let N2=-60;N2<=80;N2+=2){if(solid(E2,N2))continue;const v=vel(E2,N2);if(!v)continue;const m=Math.hypot(v[0],v[1]);
   const near=NEAR.some(([a,b])=>Math.hypot(E2-a,N2-b)<34);if(near&&m>best[0])best=[m,E2,N2];if(near&&m<low[0])low=[m,E2,N2];}return [best,low];}
 // ---------- N-S section through 2/3座 ----------
@@ -425,7 +425,7 @@ function section(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],gy=196,n0
   else P(`M${X(ex)},${Y(fh*.62)} L${X(ex-sg*6)},${Y(fh*.62)}`,c.c[2],2.6);
   lab(north?346:6,gy+15,north?'北面迎風・下沖氣流':'南面迎風・下沖氣流',north?'end':'start',c.c[2],700,11);}
  const strong=c.p.N>=.45;lab(6,gy+33,Math.abs(dE)>.3&&strong?(out?'⊙ 向西穿出窄縫':'⊗ 向東穿入窄縫'):Math.abs(dE)>.3?(out?'⊙ 窄縫氣流向西（弱）':'⊗ 窄縫氣流向東（弱）'):'窄縫內氣流較弱','start',c.c[2],700,11);
- lab(346,gy+33,`${WL[0]}風速比 ${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
+ lab(346,gy+33,`${WL[0]}風速比 ${(CONV[c.deg]||{}).g?'2D ':''}${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
 function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,q=m.s,K=m.k;
  const sv=(N,H)=>{const fx=(N-m.secN0)/m.secStep,fz=(H-1.5)/3;if(fx<0||fz<0||fx>NN-1||fz>NZ-1)return null;const x0=Math.floor(fx),z0=Math.floor(fz),x1=Math.min(NN-1,x0+1),z1=Math.min(NZ-1,z0+1),ax=fx-x0,az=fz-z0;
   if(q[(Math.round(fz)*NN+Math.round(fx))*2]===-128)return null;let u=0,w=0,ws=0;for(const [x,a] of [[x0,1-ax],[x1,ax]])for(const [z,b] of [[z0,1-az],[z1,az]]){const k=a*b,i=(z*NN+x)*2;if(!k||q[i]===-128)continue;u+=q[i]*k;w+=q[i+1]*k;ws+=k;}return ws<.2?null:[u*K/ws,w*K/ws];};
@@ -440,9 +440,9 @@ function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,
 const TABS={P:['#det',C.TABS.P],S:['#wsec',C.TABS.S],C:['#wcmp',C.TABS.C]};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);for(const k in TABS)$(TABS[k][0]).style.display=k===b.dataset.t?'block':'none';$('#dcap').textContent=TABS[b.dataset.t][1];});
 function setNote(){const c=CASES[ci];const cv=CONV[c.deg];let t=cv&&c.w3?`<b>${c.full}</b>約佔八號風球總時數 ${c.share}%。`+(TXT.conv||'').replace('{N2D}',c.p.N.toFixed(2)):(c._base||'');
- if(c.w3){const p3=c.w3.p,f=(a,b)=>Math.abs(a-b)/Math.max(b,1e-6)>.3;const rN=f(p3.N,c.p.N),rW=f(p3.W,c.p.W);
-  t+=`<br><b>3D對照</b>${WL[0]} ${p3.N.toFixed(2)}${cv?`，2米格距 <b>${cv.N.toFixed(2)}</b>（加密後維持，以3D為準）`:rN?`（差${Math.round(Math.abs(p3.N-c.p.N)/c.p.N*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''},${WL[1]} ${p3.W.toFixed(2)}${cv?`，2米 ${cv.W.toFixed(2)}，${cv.W<0.3?'仍屬平靜':lv(cv.W)}`:rW?`（差${Math.round(Math.abs(p3.W-c.p.W)/c.p.W*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''}${cv?'。':'；'+BASIS+'。'}`;
-  if(PREF3D&&!cv){pN.set(WL[0]+' '+p3.N.toFixed(2),`3D・${lv(p3.N)}・2D ${c.p.N.toFixed(2)}`);pW.set(WL[1]+' '+p3.W.toFixed(2),`3D・${lv(p3.W)}・2D ${c.p.W.toFixed(2)}`);}else{pN.set(WL[0]+' '+(cv?cv.N:c.p.N).toFixed(2),cv?`3D 2米・${lv(cv.N)}・2D ${c.p.N.toFixed(2)}`:`風速比・${lv(c.p.N)}・3D ${p3.N.toFixed(2)}`);pW.set(WL[1]+' '+c.p.W.toFixed(2),`風速比・${lv(c.p.W)}・3D ${p3.W.toFixed(2)}`);};}
+ if(c.w3){const p3=c.w3.p,f=(a,b)=>Math.abs(a-b)/Math.max(b,1e-6)>.3&&Math.abs(a-b)>=(C.DMIN||0);const rN=f(p3.N,c.p.N),rW=f(p3.W,c.p.W);
+  t+=`<br><b>3D對照</b>${WL[0]} ${p3.N.toFixed(2)}${cv?`，${cv.g||'2米'}格距 <b>${cv.N.toFixed(2)}</b>（${cv.nN||'加密後維持，以3D為準'}）`:rN?`（差${Math.round(Math.abs(p3.N-c.p.N)/c.p.N*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''},${WL[1]} ${p3.W.toFixed(2)}${cv?`，${cv.g||'2米'} ${cv.W.toFixed(2)}，${cv.W<0.3?'仍屬平靜':lv(cv.W)}${cv.nW?'（'+cv.nW+'）':''}`:rW?`（差${Math.round(Math.abs(p3.W-c.p.W)/c.p.W*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''}${cv?'。':'；'+BASIS+'。'}`;
+  if(PREF3D&&!cv){pN.set(WL[0]+' '+p3.N.toFixed(2),`3D・${lv(p3.N)}・2D ${c.p.N.toFixed(2)}`);pW.set(WL[1]+' '+p3.W.toFixed(2),`3D・${lv(p3.W)}・2D ${c.p.W.toFixed(2)}`);}else{pN.set(WL[0]+' '+(cv?cv.N:c.p.N).toFixed(2),cv?`3D ${cv.g||'2米'}・${lv(cv.N)}・2D ${c.p.N.toFixed(2)}`:`風速比・${lv(c.p.N)}・3D ${p3.N.toFixed(2)}`);pW.set(WL[1]+' '+(cv&&cv.g?cv.W:c.p.W).toFixed(2),cv&&cv.g?`3D ${cv.g}・${lv(cv.W)}・2D ${c.p.W.toFixed(2)}`:`風速比・${lv(c.p.W)}・3D ${p3.W.toFixed(2)}`);};}
  $('#wnote').innerHTML=t;}
 function setCase(i){ci=(i+CASES.length)%CASES.length;const c=CASES[ci];root.style.setProperty('--wind',c.c[0]);root.style.setProperty('--windLo',c.c[1]);root.style.setProperty('--windHi',c.c[2]);
  segs();ring();detail();section();compare();dashReset();arrow.material.color.set(c.c[0]);
