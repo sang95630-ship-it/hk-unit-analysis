@@ -103,10 +103,11 @@ def empty_check(c,tag='',show=True):
         t=p(h);k=.5*(q[:,5:8].sum(1)-(q[:,:3]**2).sum(1)).mean();kt=.5*(t[1]**2+t[2]**2+t[3]**2);o.append((h,q[:,0].mean(),t[0],k,kt))
         if show:print('  %s z %.2f b (%3.0f m)  U %.3f target %.3f (%+.1f%%)   k %.4f target %.4f (ratio %.2f)'%(c,h,30*h,o[-1][1],t[0],100*(o[-1][1]/t[0]-1),k,kt,k/kt))
     return np.array(o)
-def cal(c,n=2):
+def cal(c,n=2,start=0):
     """fixed-point correction of the inflow from the empty domain only: U factor per height and one turbulence factor; ends with a check run"""
-    for i in range(n+1):
-        run(c,True,tag=str(i));print(c,'pass',i);o=empty_check(c,str(i))
+    for i in range(start,n+1):
+        if not(start and i==start):run(c,True,tag=str(i))      # start > 0: continue from the stored pass
+        print(c,'pass',i);o=empty_check(c,str(i))
         m=(o[:,0]>=.4)&(o[:,0]<=3);dU=np.abs(o[m,1]/o[m,2]-1).max();rk=(o[m,3]/o[m,4]).mean();print(c,'pass %d: worst U error %.1f%%, k ratio %.2f'%(i,100*dU,rk),flush=True)
         if i==n or (dU<=.025 and abs(rk-1)<=.10):break      # good enough: stop early
         C=CAL();old=C.get(c,{'z':[float(x) for x in o[:,0]],'U':[1.]*len(o),'sig':1.})
@@ -137,6 +138,6 @@ if __name__=='__main__':
     a=sys.argv[1:];kw=dict(x.split('=') for x in a if '=' in x)
     if a[0]=='run':run(a[1],ext=float(kw.get('ext',1)))
     elif a[0]=='empty':run(a[1],True);empty_check(a[1])
-    elif a[0]=='cal':cal(a[1],int(kw.get('n',2)))
+    elif a[0]=='cal':cal(a[1],int(kw.get('n',2)),int(kw.get('start',0)))
     elif a[0]=='half':half(a[1])
     else:{'prep':prep,'info':info,'score':score}[a[0]]()
