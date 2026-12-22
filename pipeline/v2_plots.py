@@ -17,9 +17,9 @@ def main(D,cs='ATC'):
     n=lambda u:np.linalg.norm(u,axis=1);p={}
     for c in cs:
         K,r=q.predict(c);o,_=q.old(c)
-        if c=='C':p['C']=(K['O'],[(n(o),OLD,'舊求解器'),(r['s'],NEW,'新求解器')],'C 案（22.5°）標量風速',.06,(0,1.4));continue
-        p[c+'U']=(K['O'][:,0],[(o[:,0],OLD,'舊求解器'),(r['U'][:,0],NEW,'新求解器')],f'{c} 案 順風向風速 U',.06,(-.8,1.6));p[c]=(n(K['O']),[(n(o),OLD,'舊求解器'),(n(r['U']),NEW,'新求解器')],f'{c} 案 合成風速',.06,(0,1.7))
-        if 'cp' in K:ob=np.array([x[3] for x in K['cp']]);f=np.array([x[0]!='roof' for x in K['cp']]);p['cp']=(ob[f],[(r['cp'][f],NEW,'新求解器')],'T 案 迎風面及背風面風壓 Cp',.10,(-.8,1.8))
+        if c=='C':p['C']=(K['O'],[(n(o),OLD,'舊求解器'),(r['s'],NEW,'新求解器')],'C 案（22.5°）標量風速',.06,(0,1.6));continue
+        p[c+'U']=(K['O'][:,0],[(o[:,0],OLD,'舊求解器'),(r['U'][:,0],NEW,'新求解器')],f'{c} 案 順風向風速 U',.06,(-.9,1.9));p[c]=(n(K['O']),[(n(o),OLD,'舊求解器'),(n(r['U']),NEW,'新求解器')],f'{c} 案 合成風速',.06,(0,2.))
+        if 'cp' in K:ob=np.array([x[3] for x in K['cp']]);f=np.array([x[0]!='roof' for x in K['cp']]);p['cp']=(ob[f],[(r['cp'][f],NEW,'新求解器')],'T 案 迎風面及背風面風壓 Cp',.10,(-.9,1.9))
     fig,ax=plt.subplots(2,3,figsize=(13,8.8),facecolor='white')
     for a,k in zip(ax.flat,[k for k in('AU','A','TU','T','C','cp') if k in p]):panel(a,*p[k])
     for a in list(ax.flat)[len(p):]:a.axis('off')

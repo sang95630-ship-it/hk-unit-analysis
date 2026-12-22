@@ -1,7 +1,7 @@
 """Independent check of one real case with OpenFOAM (steady RANS, realizable k-epsilon, simpleFoam) - same geometry, inflow profile and probe points as v2_case.py.
 usage: v2_openfoam.py make <unit folder> <deg> <case dir>   then   bash <case dir>/run.sh   then   v2_openfoam.py read <unit folder> <deg> <case dir>
 Mesh: blockMesh background + snappyHexMesh (castellated + snapped), refined towards the unit; log-law inlet of Richards & Hoxey (z0 = 1 m)."""
-import sys,os,json,math,numpy as np
+import sys,os,re,json,math,numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import v2_case as K
 from matplotlib.path import Path
 def area(p):x,y=np.array(p).T;return .5*np.sum(x*np.roll(y,-1)-np.roll(x,-1)*y)
@@ -32,10 +32,11 @@ def stl(fn,pr,H0=-2.):
             for i in range(len(q)):A,B=q[i],q[(i+1)%len(q)];tri((*A,z0),(*B,z0),(*B,t));tri((*A,z0),(*B,t),(*A,t))
         f.write('endsolid buildings\n')
     return n
+SP=re.compile(r'\b(libs|fields|probeLocations|vertices|blocks|edges|boundary|faces|features|level|levels|inGroups|hex|simpleGrading|table)\(')   # keywords need a space before the bracket
 HD='FoamFile{version 2.0;format ascii;class %s;object %s;}\n'
 def make(un,deg,D):
     C,G,pr,tr,Hm,w=K.setup(un,deg,1.5);H=C['slice_h'];f,us=K.prof(H);[os.makedirs(D+'/'+s,exist_ok=True) for s in('0','constant/triSurface','system')];nb=stl(D+'/constant/triSurface/buildings.stl',pr)
-    W=lambda n,c,t:open(D+'/'+n,'w').write(HD%(c,n.split('/')[-1])+t)
+    W=lambda n,c,t:open(D+'/'+n,'w').write(HD%(c,n.split('/')[-1])+SP.sub(r'\1 (',t))
     allp=np.concatenate([p[0] for p in pr]);lo,hi=allp.min(0),allp.max(0);d0=48.;x0,x1=lo[0]-5*Hm,hi[0]+10*Hm;y=max(-lo[1],hi[1])+5*Hm;nx,ny,nz=int((x1-x0)/d0),int(2*y/d0),int(6.6*Hm/d0);x1=x0+nx*d0;y=ny*d0/2;zt=nz*d0
     f1,m1=K.SET[un]['fine'],K.SET[un]['mid']
     W('system/blockMeshDict','dictionary',f"""scale 1;vertices(({x0} {-y} 0)({x1} {-y} 0)({x1} {y} 0)({x0} {y} 0)({x0} {-y} {zt})({x1} {-y} {zt})({x1} {y} {zt})({x0} {y} {zt}));
