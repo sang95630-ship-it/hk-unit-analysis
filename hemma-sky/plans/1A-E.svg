@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1050" role="img" aria-label="翱然第1A座E室平面示意圖，上方為露台一面">
+<style>.fl{fill:var(--fp-floor,#F4F1EA)}.br{fill:var(--fp-bed,#E3EAF3)}.wt{fill:var(--fp-wet,#DCE9E4)}.ba{fill:var(--fp-bal,#EEF3E6);stroke:var(--fp-line,#6B7280);stroke-width:2}.ac{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.2;stroke-dasharray:5 4}.wl{fill:var(--fp-wall,#23272E)}.gl{fill:var(--fp-glass,#8FB8DE);stroke:var(--fp-wall,#23272E);stroke-width:1}.dr{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.8}.fx{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.6}.nm{font:700 25px "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;fill:var(--fp-ink,#1B1F26);text-anchor:middle}.nm.s{font-size:20px}.sm{font:400 18px "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;fill:var(--fp-ink2,#4B5563);text-anchor:middle}</style>
+<polygon class="fl" points="176.5,224.0 896.5,224.0 896.5,491.0 847.5,491.0 847.5,673.0 987.5,673.0 987.5,897.0 668.5,905.0 561.5,905.0 561.5,829.0 413.5,829.0 413.5,569.0 176.5,569.0"/>
+<rect class="br" x="680.5" y="232.0" width="201.0" height="254.0"/>
+<rect class="br" x="196.5" y="232.0" width="221.0" height="318.0"/>
+<rect class="wt" x="683.5" y="719.0" width="287.0" height="163.0"/>
+<rect class="wt" x="680.5" y="497.0" width="154.0" height="203.0"/>
+<rect class="wt" x="860.5" y="674.0" width="110.0" height="208.0"/>
+<rect class="ba" x="366.5" y="80.0" width="360.0" height="137.0"/>
+<rect class="ac" x="378.5" y="92.0" width="64.0" height="125.0"/>
+<rect class="ac" x="654.5" y="92.0" width="60.0" height="125.0"/>
+<polyline class="fx" points="757.5,882.0 757.5,824.0 910.5,824.0 910.5,682.0"/>
+<polyline class="fx" points="680.5,577.0 834.5,577.0"/>
+<rect class="fx" x="920.5" y="756.0" width="46.0" height="43.0" rx="5"/>
+<rect class="fx" x="785.5" y="653.0" width="45.0" height="46.0" rx="5"/>
+<rect class="fx" x="743.5" y="594.0" width="67.0" height="37.0" rx="5"/>
+<rect class="fx" x="789.5" y="839.0" width="70.0" height="37.0"/>
+<circle class="fx" cx="808.5" cy="857.5" r="11"/>
+<circle class="fx" cx="840.5" cy="857.5" r="11"/>
+<path class="dr" d="M422.5,539.0L350.5,539.0A72.0,72.0 0 0 1 422.5,467.0"/>
+<path class="dr" d="M674.5,475.0L752.5,475.0A78.0,78.0 0 0 0 674.5,397.0"/>
+<path class="dr" d="M674.5,703.0L752.5,703.0A78.0,78.0 0 0 0 674.5,625.0"/>
+<path class="dr" d="M676.5,731.0L753.5,731.0A77.0,77.0 0 0 1 676.5,808.0"/>
+<path class="dr" d="M576.5,905.0L576.5,812.0A93.0,93.0 0 0 1 669.5,905.0"/>
+<rect class="wl" x="155.5" y="211.0" width="41.0" height="377.0"/>
+<rect class="wl" x="314.5" y="186.0" width="14.0" height="46.0"/>
+<rect class="wl" x="314.5" y="216.0" width="136.0" height="16.0"/>
+<rect class="wl" x="648.5" y="216.0" width="128.0" height="16.0"/>
+<rect class="wl" x="761.5" y="186.0" width="15.0" height="46.0"/>
+<rect class="wl" x="881.5" y="186.0" width="29.0" height="330.0"/>
+<rect class="wl" x="417.5" y="232.0" width="11.0" height="245.0"/>
+<rect class="wl" x="417.5" y="537.0" width="11.0" height="17.0"/>
+<rect class="wl" x="155.5" y="550.0" width="273.0" height="38.0"/>
+<rect class="wl" x="398.5" y="588.0" width="30.0" height="246.0"/>
+<rect class="wl" x="348.5" y="822.0" width="220.0" height="14.0"/>
+<rect class="wl" x="554.5" y="822.0" width="14.0" height="89.0"/>
+<rect class="wl" x="554.5" y="899.0" width="22.0" height="12.0"/>
+<rect class="wl" x="658.5" y="899.0" width="30.0" height="12.0"/>
+<rect class="wl" x="678.5" y="882.0" width="326.0" height="29.0"/>
+<rect class="wl" x="669.5" y="232.0" width="11.0" height="185.0"/>
+<rect class="wl" x="669.5" y="477.0" width="11.0" height="22.0"/>
+<rect class="wl" x="669.5" y="486.0" width="219.0" height="11.0"/>
+<rect class="wl" x="834.5" y="486.0" width="26.0" height="118.0"/>
+<rect class="wl" x="834.5" y="659.0" width="26.0" height="60.0"/>
+<rect class="wl" x="669.5" y="497.0" width="11.0" height="138.0"/>
+<rect class="wl" x="669.5" y="700.0" width="191.0" height="19.0"/>
+<rect class="wl" x="669.5" y="700.0" width="14.0" height="34.0"/>
+<rect class="wl" x="860.5" y="664.0" width="144.0" height="18.0"/>
+<rect class="wl" x="970.5" y="664.0" width="34.0" height="247.0"/>
+<rect class="wl" x="670.5" y="795.0" width="13.0" height="89.0"/>
+<rect class="gl" x="196.5" y="220.0" width="118.0" height="9.0"/>
+<rect class="gl" x="450.5" y="220.0" width="198.0" height="9.0"/>
+<rect class="gl" x="776.5" y="220.0" width="105.0" height="9.0"/>
+<rect class="gl" x="842.5" y="604.0" width="10.0" height="55.0"/>
+<rect class="gl" x="870.5" y="668.0" width="90.0" height="10.0"/>
+<text class="nm" x="306.5" y="391.0">睡房2</text>
+<text class="sm" x="306.5" y="417.0">2.3 × 3.2</text>
+<text class="nm" x="548.5" y="349.0">客飯廳</text>
+<text class="sm" x="548.5" y="375.0">闊 2.5 米</text>
+<text class="nm" x="780.5" y="339.0">睡房1</text>
+<text class="sm" x="780.5" y="365.0">2.1 × 2.6</text>
+<text class="nm s" x="828.5" y="771.0">廚房</text>
+<text class="sm" x="828.5" y="792.0">2.9 × 1.7</text>
+<text class="nm s" x="756.5" y="537.0">浴室</text>
+<text class="sm" x="756.5" y="558.0">1.6 × 2.1</text>
+<text class="sm" x="618.5" y="774.0">玄關</text>
+<text class="nm s" x="548.5" y="149.0">露台＋工作平台</text>
+<text class="sm" x="548.5" y="170.0">2.2 × 1.3</text>
+<g transform="translate(70,90)"><circle class="fx" r="34"/><g transform="rotate(-339.7)"><path class="wl" d="M0,-30L9,12L0,5L-9,12Z"/><text class="sm" y="-40" style="font-weight:700">N</text></g></g>
+<g transform="translate(40,1010)"><path class="dr" d="M0,-8V0H197.6V-8M98.8,-6V0"/><text class="sm" x="98.8" y="24">2 米</text></g>
+<text class="sm" x="1140" y="1034" style="text-anchor:end">示意圖，按售樓說明書量度重繪；尺寸約數（米）</text>
+</svg>
