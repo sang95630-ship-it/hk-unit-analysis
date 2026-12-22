@@ -23,6 +23,12 @@
    "tab": "Kingswood Villas",
    "unit": "景湖居12座24B",
    "dir": "kingswood-kenswood-12-24b"
+  },
+  {
+   "id": "hemma-sky",
+   "tab": "Hemma Sky",
+   "unit": "",
+   "dir": "hemma-sky"
   }
  ]
 }
