@@ -63,12 +63,12 @@ def case(c):
     low=(B[:,0]>=40)&(B[:,0]<=150);ust=float(np.sqrt(t[(B[:,0]>=30)&(B[:,0]<=120),5].mean()));z0=float(np.exp(np.mean(np.log(t[low,0])-.4*t[low,1]/ust)));A=np.array([p for p,_ in J['P'][c]])/s;W=np.array([q for _,q in J['P'][c]])/s
     if c=='D45':     # wind from (-x,+y): turn the model by +45 deg so that it blows along +x; blocks outside the 3.5 m wide tunnel or in the outlet zone are left out
         a=math.pi/4;turn=lambda p:np.c_[rot(p[:,:2],a),p[:,2]];pr=[(rot(p,a),b,h) for p,b,h in blocks(False)];pr=[p for p in pr if np.abs(p[0][:,1]).max()<=25 and p[0][:,0].max()<=18];A,W=turn(A),turn(W)
-        bx=[dict(lo=(-36,-25),hi=(24,25,21.4)),dict(lo=(-30.5,-12),hi=(13,12,2.5)),dict(lo=(-1.5,-7),hi=(12.5,7,1.75))];K=dict(L=.4/.07,uref=.055,Re=5400,spin=5800,avg=14600)
+        bx=[dict(lo=(-36,-25),hi=(24,25,21.4)),dict(lo=(-30.5,-12),hi=(13,12,2.5)),dict(lo=(-1.5,-7),hi=(12.5,7,1.75))];K=dict(L=.4/.07,uref=.055,Re=5400,spin=5800,avg=14600,edge=-28.5)
     elif c=='D3H':
-        pr=blocks(True);bx=[dict(lo=(-28,-25),hi=(28,25,21.4)),dict(lo=(-21.5,-9),hi=(19,9,4.5)),dict(lo=(-2,-4.5),hi=(17,2,3.5))];K=dict(L=.4/.07,uref=.055,Re=5100,spin=5800,avg=14600)
+        pr=blocks(True);bx=[dict(lo=(-28,-25),hi=(28,25,21.4)),dict(lo=(-21.5,-9),hi=(19,9,4.5)),dict(lo=(-2,-4.5),hi=(17,2,3.5))];K=dict(L=.4/.07,uref=.055,Re=5100,spin=5800,avg=14600,edge=-20.)
     else:
         pr=[(np.array(g['p'])/30,0,g['H']/30) for g in json.load(open(DATA+'/london_geo.json'))];pr=[p for p in pr if np.abs(p[0][:,1]).max()<=11.7]
-        bx=[dict(lo=(-22,-11.75),hi=(22,11.75,10)),dict(lo=(-14,-11),hi=(10.5,11,5.5)),dict(lo=(-12.75,-2.5),hi=(8.75,4.5,1.75))];K=dict(L=.44/.15,uref=.05,Re=12200,spin=4800,avg=16000)
+        bx=[dict(lo=(-22,-11.75),hi=(22,11.75,10)),dict(lo=(-14,-11),hi=(10.5,11,5.5)),dict(lo=(-12.75,-2.5),hi=(8.75,4.5,1.75))];K=dict(L=.44/.15,uref=.05,Re=12200,spin=4800,avg=16000,edge=-11.5)
     return dict(K,tab=t[:,:5],UH=UH,ust=ust,z0=z0,delta=1000./s,prisms=pr,A=A,W=W,boxes=bx,H=HREF[c]/s)
 def walls(K,P):      # horizontal distance to the nearest wall whose roof is at or above the point, and "inside" flag
     d=np.full(len(P),99.);ins=np.zeros(len(P),bool)
@@ -87,17 +87,18 @@ def profile(K,cal=None):
         s=c.get('sig',1.);return (U*(np.interp(z,c['z'],c['U']) if 'U' in c else 1.),)+tuple(s*np.interp(z,t[:,0],t[:,j]) for j in(2,3,4))
     return f
 zz=lambda K:[z for z in(.1,.25,.5,.75,1,1.25,1.5,2,2.5,3,4,6,9,13) if z<=min(K['tab'][-1,0],K['boxes'][0]['hi'][2]*.7)]
+ESPIN=2500
 def run(c,empty=False,ext=1.,tag=''):
     K=case(c);bx=K['boxes'];D=f'{OUT}/{c}{"e" if empty else ""}{tag}';cal=CAL().get(c)
-    x0=(bx[2]['lo'][0]+bx[2]['hi'][0])/2
-    if empty:bx=[{'lo':(b['lo'][0],-w),'hi':(b['hi'][0],w,b['hi'][2])} for b,w in zip(bx,(6,4,2.5))];bx[2].update(lo=(x0-4,-2.5),hi=(x0+4,2.5,bx[2]['hi'][2]))      # narrower and shorter fine box, nothing in it: approach flow only
-    G=v.Grid(.25,bx)
-    if empty:P=np.array([(x0+x,y,z) for z in zz(K) for x in(-3,0,3) for y in(-2.1,-1.4,-.7,0,.7,1.4,2.1)],float);steps=int(K['spin']+.5*K['avg']);pr=[]
+    if empty:      # approach flow only: same inlet, grids and heights, no buildings; ends 9 b behind the windward edge of the model, where the tunnel's approach flow was measured
+        e=K['edge'];bx=[dict(lo=(bx[0]['lo'][0],-6),hi=(e+9,6,bx[0]['hi'][2])),dict(lo=(bx[1]['lo'][0],-4),hi=(e+2.5,4,bx[1]['hi'][2]))]
+    G=v.Grid(.25,bx);spin=ESPIN if empty else K['spin']
+    if empty:P=np.array([(e+x,y,z) for z in zz(K) for x in(-1,0,1) for y in(-3,-2,-1,0,1,2,3)],float);steps=int(ESPIN+K['avg']);pr=[]
     else:P=np.r_[K['A'],K['W']];steps=int(K['spin']+K['avg']*ext);pr=K['prisms']
-    I=v.run(D,G,pr,profile(K,cal),K['uref'],1.,1./K['Re'],P,steps,K['spin'],Lturb=K['L'],z0=K['z0'] if empty else [K['z0'],ZST,ZST],zadv=K['H'],ust=K['ust'],delta=K['delta'],exe=os.environ.get('V2','./lbm3d_v2'));print(c,'empty' if empty else '',{k:I[k] for k in('ok','cells','blockage','wall','steps')},flush=True)
+    I=v.run(D,G,pr,profile(K,cal),K['uref'],1.,1./K['Re'],P,steps,spin,Lturb=K['L'],z0=K['z0'] if empty else [K['z0'],ZST,ZST],zadv=K['H'],ust=K['ust'],delta=K['delta'],exe=os.environ.get('V2','./lbm3d_v2'));print(c,'empty' if empty else '',{k:I[k] for k in('ok','cells','blockage','wall','steps')},flush=True)
     assert I['ok'];return I
 def empty_check(c,tag='',show=True):
-    K=case(c);z=zz(K);I,a=v.series(f'{OUT}/{c}e{tag}',len(z)*21);m=a[math.ceil(K['spin']/(I['every']*I['chunk'])):].mean(0).reshape(len(z),21,8);p=profile(K);o=[]
+    K=case(c);z=zz(K);I,a=v.series(f'{OUT}/{c}e{tag}',len(z)*21);m=a[math.ceil(ESPIN/(I['every']*I['chunk'])):].mean(0).reshape(len(z),21,8);p=profile(K);o=[]
     for h,q in zip(z,m):
         t=p(h);k=.5*(q[:,5:8].sum(1)-(q[:,:3]**2).sum(1)).mean();kt=.5*(t[1]**2+t[2]**2+t[3]**2);o.append((h,q[:,0].mean(),t[0],k,kt))
         if show:print('  %s z %.2f b (%3.0f m)  U %.3f target %.3f (%+.1f%%)   k %.4f target %.4f (ratio %.2f)'%(c,h,30*h,o[-1][1],t[0],100*(o[-1][1]/t[0]-1),k,kt,k/kt))
