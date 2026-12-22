@@ -22,7 +22,8 @@
 
 ### unit.json 格式
 - `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（收斂測試結果 `{deg:{N,W,g,nN,nW}}`；N／W 為第一、第二個窗，`g` 格距標籤（預設「2米」），`nN`／`nW` 選用附註）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
-- 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`。
+- 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`、`DMIN`（2D／3D 差距達此絕對值才標示未解決風險，預設 0）。
+- `config.json` 的 `sec_E`（選用）：3D 剖面的東距，要等於 `WN[0]+SECDX`，否則剖面流線與大廈輪廓會錯位；不寫則取第一個窗的東距。
 - `text`：`title`、`mark`、`h2`、`lede`、`figs`、`notes`、`src`、`srcbox`（HTML 片段，左欄及「來源」面板）。
 - `links`（選用）：頁籤內的連結，例如 YOHO 的 10 章報告。
 

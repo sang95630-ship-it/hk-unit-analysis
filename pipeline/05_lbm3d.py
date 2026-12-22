@@ -41,7 +41,7 @@ if L['u0']*math.log(L['H']/L['z0'])/math.log(C['slice_h']/L['z0'])>.1:print('NOT
 G=51;xs=CT[0]+np.linspace(-150,150,G);ys=CT[1]+np.linspace(-150,150,G);hs=1.5+6*np.arange(27)
 H3,N3,E3=np.meshgrid(hs,ys,xs,indexing='ij');V,SOL=samp(E3,N3,H3)
 q=np.clip(np.round(V/2.2*127),-127,127).astype(np.int8);q[SOL,0]=-128
-secE=C['unit']['windows'][next(iter(C['unit']['windows']))]['p'][0];Ns=np.arange(-66,105,3.0);Hs=1.5+3*np.arange(int(L['H']/3))
+secE=C.get('sec_E',C['unit']['windows'][next(iter(C['unit']['windows']))]['p'][0]);Ns=np.arange(-66,105,3.0);Hs=1.5+3*np.arange(int(L['H']/3))
 Hm,Nm=np.meshgrid(Hs,Ns,indexing='ij');Vs,Ss=samp(np.full_like(Nm,secE),Nm,Hm)
 qs=np.clip(np.round(Vs[...,1:]/2.2*127),-127,127).astype(np.int8);qs[Ss,0]=-128
 pr={}
