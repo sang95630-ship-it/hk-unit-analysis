@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1050" role="img" aria-label="翱然第2B座G室平面示意圖，上方為露台一面">
+<style>.fl{fill:var(--fp-floor,#F4F1EA)}.br{fill:var(--fp-bed,#E3EAF3)}.wt{fill:var(--fp-wet,#DCE9E4)}.ba{fill:var(--fp-bal,#EEF3E6);stroke:var(--fp-line,#6B7280);stroke-width:2}.ac{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.2;stroke-dasharray:5 4}.wl{fill:var(--fp-wall,#23272E)}.gl{fill:var(--fp-glass,#8FB8DE);stroke:var(--fp-wall,#23272E);stroke-width:1}.dr{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.8}.fx{fill:none;stroke:var(--fp-line,#6B7280);stroke-width:1.6}.nm{font:700 25px "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;fill:var(--fp-ink,#1B1F26);text-anchor:middle}.nm.s{font-size:20px}.sm{font:400 18px "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;fill:var(--fp-ink2,#4B5563);text-anchor:middle}</style>
+<polygon class="fl" points="57.0,227.0 1002.0,227.0 1102.0,413.0 1007.0,456.0 1057.0,579.0 687.0,749.0 677.0,811.0 518.0,811.0 518.0,551.0 57.0,551.0"/>
+<rect class="br" x="296.0" y="236.0" width="201.0" height="200.0"/>
+<rect class="br" x="74.0" y="236.0" width="210.0" height="297.0"/>
+<polygon class="br" points="284.0,448.0 402.0,448.0 402.0,533.0 74.0,533.0 74.0,448.0"/>
+<polygon class="wt" points="790.0,236.0 997.0,236.0 1082.0,406.0 909.0,483.0 874.0,403.0 790.0,403.0"/>
+<polygon class="wt" points="862.0,509.0 997.0,453.0 1052.0,573.0 857.0,659.0 799.0,537.0"/>
+<rect class="ba" x="474.0" y="80.0" width="361.0" height="138.0"/>
+<rect class="ac" x="486.0" y="92.0" width="61.0" height="126.0"/>
+<rect class="ac" x="762.0" y="92.0" width="61.0" height="126.0"/>
+<polyline class="fx" points="864.0,236.0 864.0,301.0 960.0,301.0 987.0,366.0 892.0,409.0"/>
+<polyline class="fx" points="917.0,483.0 979.0,623.0"/>
+<rect class="fx" x="902.0" y="249.0" width="43.0" height="42.0" rx="5"/>
+<polygon class="fx" points="849.1,647.3 901.1,624.3 884.9,587.7 832.9,610.7"/>
+<polygon class="fx" points="926.6,613.9 952.6,601.9 933.4,560.1 907.4,572.1"/>
+<polygon class="fx" points="974.0,308.0 1007.0,294.0 1032.0,351.0 1000.0,366.0"/>
+<circle class="fx" cx="994.0" cy="315.0" r="11"/>
+<circle class="fx" cx="1011.0" cy="348.0" r="11"/>
+<path class="dr" d="M402.0,521.0L332.0,521.0A70.0,70.0 0 0 1 402.0,451.0"/>
+<path class="dr" d="M489.0,436.0L489.0,369.0A67.0,67.0 0 0 0 422.2,441.6"/>
+<path class="dr" d="M803.0,406.0L803.0,331.0A75.0,75.0 0 0 1 878.0,406.0"/>
+<path class="dr" d="M797.0,535.0L829.0,603.0A75.2,75.2 0 0 0 866.0,505.3"/>
+<path class="dr" d="M541.0,811.0L541.0,716.0A95.0,95.0 0 0 1 636.0,811.0"/>
+<rect class="wl" x="37.0" y="218.0" width="37.0" height="351.0"/>
+<rect class="wl" x="37.0" y="218.0" width="45.0" height="18.0"/>
+<rect class="wl" x="282.0" y="218.0" width="30.0" height="18.0"/>
+<rect class="wl" x="425.0" y="186.0" width="17.0" height="50.0"/>
+<rect class="wl" x="425.0" y="218.0" width="125.0" height="18.0"/>
+<rect class="wl" x="757.0" y="218.0" width="135.0" height="18.0"/>
+<rect class="wl" x="877.0" y="186.0" width="15.0" height="50.0"/>
+<rect class="wl" x="497.0" y="236.0" width="36.0" height="207.0"/>
+<rect class="wl" x="487.0" y="436.0" width="46.0" height="12.0"/>
+<rect class="wl" x="284.0" y="236.0" width="12.0" height="212.0"/>
+<rect class="wl" x="284.0" y="436.0" width="133.0" height="12.0"/>
+<rect class="wl" x="396.0" y="519.0" width="12.0" height="14.0"/>
+<rect class="wl" x="37.0" y="533.0" width="496.0" height="36.0"/>
+<rect class="wl" x="503.0" y="569.0" width="30.0" height="249.0"/>
+<rect class="wl" x="449.0" y="804.0" width="86.0" height="14.0"/>
+<rect class="wl" x="777.0" y="236.0" width="13.0" height="177.0"/>
+<rect class="wl" x="777.0" y="403.0" width="30.0" height="10.0"/>
+<rect class="wl" x="627.0" y="804.0" width="90.0" height="14.0"/>
+<polygon class="wl" points="991.0,188.0 1013.0,188.0 1030.0,231.0 1123.0,428.0 1107.0,436.0 1079.0,416.0 995.0,236.0 989.0,236.0"/>
+<polygon class="wl" points="911.8,494.0 1106.8,409.0 1097.2,387.0 902.2,472.0"/>
+<polygon class="wl" points="859.4,511.5 914.4,487.5 909.6,476.5 854.6,500.5"/>
+<polygon class="wl" points="867.8,406.3 910.8,486.3 923.2,479.7 880.2,399.7"/>
+<polygon class="wl" points="783.7,536.3 851.7,684.3 866.3,677.7 798.3,529.7"/>
+<polygon class="wl" points="989.2,454.4 1008.2,496.4 1031.8,485.6 1012.8,443.6"/>
+<polygon class="wl" points="1035.1,556.2 1049.1,588.2 1072.9,577.8 1058.9,545.8"/>
+<polygon class="wl" points="689.7,771.8 1122.7,579.8 1111.3,554.2 678.3,746.2"/>
+<polygon class="wl" points="672.0,753.0 717.0,741.0 717.0,818.0 672.0,818.0"/>
+<rect class="gl" x="82.0" y="222.0" width="200.0" height="10.0"/>
+<rect class="gl" x="312.0" y="222.0" width="113.0" height="10.0"/>
+<rect class="gl" x="550.0" y="222.0" width="207.0" height="10.0"/>
+<rect class="gl" x="892.0" y="222.0" width="97.0" height="10.0"/>
+<polygon class="gl" points="1015.4,493.1 1042.4,553.1 1051.6,548.9 1024.6,488.9"/>
+<text class="nm" x="182.0" y="351.0">睡房2</text>
+<text class="sm" x="182.0" y="377.0">2.2 × 3.0</text>
+<text class="nm" x="397.0" y="321.0">睡房1</text>
+<text class="sm" x="397.0" y="347.0">2.1 × 2.1</text>
+<text class="nm" x="642.0" y="411.0">客飯廳</text>
+<text class="sm" x="642.0" y="437.0">闊 2.5 米</text>
+<text class="nm s" x="897.0" y="343.0">廚房</text>
+<text class="nm s" x="959.0" y="553.0">浴室</text>
+<text class="sm" x="607.0" y="681.0">玄關</text>
+<text class="nm s" x="654.0" y="156.0">露台＋工作平台</text>
+<text class="sm" x="654.0" y="177.0">2.2 × 1.3</text>
+<g transform="translate(70,90)"><circle class="fx" r="34"/><g transform="rotate(-41.5)"><path class="wl" d="M0,-30L9,12L0,5L-9,12Z"/><text class="sm" y="-40" style="font-weight:700">N</text></g></g>
+<g transform="translate(40,1010)"><path class="dr" d="M0,-8V0H197.6V-8M98.8,-6V0"/><text class="sm" x="98.8" y="24">2 米</text></g>
+<text class="sm" x="1140" y="1034" style="text-anchor:end">示意圖，按售樓說明書量度重繪；尺寸約數（米）</text>
+</svg>
