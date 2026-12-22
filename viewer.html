@@ -49,6 +49,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 #drag{position:absolute;left:820px;bottom:122px;z-index:9;font-size:14px;color:var(--ink3);font-family:var(--mono)}
 </style>
 <div id="stage">
+<p id="warn" role="note">風速數值復核中，暫勿用作揀窗或揀樓依據</p>
 <div id="view"><div id="grain"></div><div id="pins"></div>
 <svg id="compass" viewBox="-33 -33 66 66" aria-hidden="true"><circle r="30" fill="none" stroke="currentColor" stroke-opacity=".3"/><g id="cn"><path d="M0-26L6-4H-6Z" fill="currentColor"/><text y="22" text-anchor="middle" font-size="12" font-family="IBM Plex Mono" fill="currentColor">N</text></g></svg>
 <div id="scale"><i id="sb"></i><span id="sl">50 m</span></div>
@@ -74,6 +75,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 .mob #sunbox{position:static;width:auto;margin:0 12px 10px}
 #m3note{position:absolute;left:820px;top:96px;z-index:9;font-size:14px;color:var(--ink2);font-family:var(--mono);display:none;background:var(--btn);padding:6px 10px;border:1px solid var(--rule)}
 .mob #m3note{left:12px;top:12px}
+#warn{position:absolute;left:72px;top:84px;margin:0;font-size:14px;line-height:1.5;color:var(--risk);z-index:20}.mob #warn{position:static;padding:4px 14px;font-size:12.5px;border-bottom:1px solid var(--rule)}
 </style>
 <header id="top"><div id="mark"><b id="mk"></b><span>單位環境分析</span></div>
 <div id="tools"><div class="vm" role="group" aria-label="顯示模式"><button class="tb" data-v="3" aria-pressed="true" type="button">立體</button><button class="tb" data-v="2" aria-pressed="false" type="button">切面</button><button class="tb" data-v="S" aria-pressed="false" type="button">日照</button></div><button class="tb" id="auto" aria-pressed="false" type="button">自動播放</button><button class="tb" id="reset" type="button" aria-label="重設視角">↺<span class="hm"> 重設視角</span></button><button class="tb" id="theme" type="button">明暗</button><button class="tb" id="srcb" type="button" aria-expanded="false">來源</button><button class="tb" id="fs" type="button">全螢幕</button></div></header>
@@ -198,6 +200,7 @@ body.mob{overflow:auto}
 #fpL{position:absolute;left:0;right:0;bottom:100%;height:248px;overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--ink);z-index:3}#fpL[hidden]{display:none}
 #fpL table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}#fpL th,#fpL td{text-align:right;font-weight:400;color:var(--ink2);padding:0 8px;height:24px;white-space:nowrap}#fpL th:first-child{text-align:left}#fpL thead th{position:sticky;top:0;background:var(--bg);color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink)}
 #fpL tbody tr{cursor:pointer}#fpL tbody tr:hover{background:var(--btn)}#fpL tr.on th,#fpL tr.on td{background:var(--proj);color:var(--ink);font-weight:700}#fpL button{border:0;background:transparent;font:inherit;color:inherit;padding:0;cursor:pointer}
+.fpn a,#dcap a,#fkN a{color:inherit;text-underline-offset:2px}
 .fpn{font-size:11.5px;line-height:1.45;color:var(--ink3);margin:5px 0 0}
 .mob #fpB{width:100%}.mob #fpD{font-size:13.5px}.mob #fpD div{padding:4px 0}.mob .fpr{font-size:13.5px}.mob .fps button{width:44px;height:44px}.mob .fps input{height:44px}.mob #fpA{font-size:13.5px;padding:8px 10px}.mob .fpn{font-size:12.5px}.mob #fpL table{font-size:13.5px}.mob #fpL th,.mob #fpL td{height:32px}
 #fpZ{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
@@ -259,7 +262,7 @@ if(FA){document.body.classList.add('flats');const tb=$('.tabs'),[a,z]=FA.meta.fl
 <div id="fpP"><div class="fpr"><span id="fpFl"></span><span id="fpPr"></span><span id="fpQ"></span></div>
 <div class="fps"><button type="button" id="fpDn" aria-label="下一層（低）">−</button><input type="range" id="fpS" min="${a}" max="${z}" step="1" aria-label="售價樓層"><button type="button" id="fpUp" aria-label="上一層（高）">＋</button></div>
 <div class="fpr"><span id="fpX"></span><button type="button" id="fpA" aria-expanded="false" aria-controls="fpL">全部樓層</button></div><div id="fpL" role="region" aria-label="全部樓層售價" tabindex="0" hidden></div></div>
-<p class="fpn">風及日照只計算 ${MU.show.join('、')} 樓。${C.TABS.F||''}</p></div>`);
+<p class="fpn">風及日照只計算 ${MU.show.join('、')} 樓。${C.PRICENOTE||''}${C.TABS.F||''}</p></div>`);
  document.body.insertAdjacentHTML('beforeend','<dialog id="fpZ" aria-labelledby="fzN"><div id="fzV"><div id="fzC"></div></div><div id="fzT"><b id="fzN"></b><button type="button" id="fzO" aria-label="縮小">−</button><button type="button" id="fzI" aria-label="放大">＋</button><button type="button" id="fzX" autofocus>關閉</button></div></dialog><div id="fpK" role="dialog" aria-label="平面圖速覽"><div id="fkT"></div><div id="fkS"></div><div id="fkP"></div><div id="fkN"><b></b><span></span></div></div><button type="button" id="fpH" aria-label="平面圖速覽：按住顯示，輕按保持開啟" aria-expanded="false" aria-controls="fpK"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h7M14 12h7M12 3v5M12 16v5"/></svg>平面圖</button>');}
 // ===============================================
 let ci=3;
@@ -646,7 +649,7 @@ function tableM(){const rows=Object.keys(MU.units).map(u=>stat(u,FL)),[k,d]=SORT
  $('#cmpF').innerHTML=MU.show.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===FL}">${f}樓</button>`).join('');
  $('#cmpT').innerHTML=`<thead><tr>${COLS.map(([c,t])=>`<th aria-sort="${c===k?(d>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c}">${t}<i>${c===k?(d>0?'▲':'▼'):''}</i></button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr data-u="${r.u}" ${r.u===UN?'class="on"':''}><th scope="row"><button type="button" data-u="${r.u}">${r.u}</button></th><td title="${r.face}">${r.az}°</td><td>${f2(r.sum)}</td><td title="${r.ty?`8號${cName(r.ty.d)} ${RN[r.ty.k]}`:''}">${f2(r.tv)}</td><td>${r.ss.toFixed(1)}</td><td>${r.sw.toFixed(1)}</td><td>${r.gap==null?'開揚':Math.round(r.gap)+'米'}</td>${FA?`<td>${usd(r.pr)}</td><td>${usd(r.psf)}</td>`:''}</tr>`).join('')}</tbody>`;}
 function capM(){const t=document.querySelector('.tabs button[aria-pressed=true]').dataset.t,c=CASES[ci],d3=mode3&&c.w3&&c.w3.f;
- $('#dcap').textContent=t==='P'?`窗前約 72 × 41 米・北向上・${d3?`${FL}樓 3D`:'20樓 2D'}`:t==='S'?`沿客廳窗正前方・紅點為${FL}樓`:t==='M'?FA?'現況・3D・點欄名排序・左右捲動看售價':'現況・3D・點欄名排序，點單位切換':C.TABS.C;}
+ $('#dcap').textContent=t==='P'?`窗前約 72 × 41 米・北向上・${d3?`${FL}樓 3D`:'20樓 2D'}`:t==='S'?`沿客廳窗正前方・紅點為${FL}樓`:t==='M'?FA?'現況・3D・點欄名排序・左右捲動看售價':'現況・3D・點欄名排序，點單位切換':C.TABS.C;if(t==='M'&&FA&&C.PRICENOTE)$('#dcap').insertAdjacentHTML('beforeend','<br>'+C.PRICENOTE);}
 // horizontal 3 m slices of the 3D field at the selected floor (fallback: 2D slice)
 function velF(E,N){const m=CASES[ci].w3;if(!(mode3&&m&&m.f))return solid(E,N)?null:vel(E,N);const S=m.sl,G=S.G,z=S.floors.indexOf(FL),fx=(E-S.x0)/S.step,fy=(N-S.y0)/S.step;if(z<0||fx<0||fy<0||fx>G-1||fy>G-1)return null;
  const x0=Math.floor(fx),y0=Math.floor(fy),x1=Math.min(G-1,x0+1),y1=Math.min(G-1,y0+1),ax=fx-x0,ay=fy-y0;let u=0,v=0,ws=0;
@@ -728,7 +731,7 @@ function initF(){const [a,z]=FA.meta.floors,set=f=>{PF=Math.max(a,Math.min(z,f))
 function initPeek(){const H=$('#fpH'),K=$('#fpK'),Q=$('#fkP');let on=false,pin=false,shut=false,t0=0,tu=-1e4,id=null,own=false,seq=0;
  const hint=()=>{$('#fkN b').textContent=pin?'按一下關閉':'鬆手關閉';};
  const show=async()=>{const u=UN,x=FA.units[u],n=++seq;if(!x)return;on=true;K.classList.add('on');stage.inert=true;H.setAttribute('aria-expanded',true);
-  $('#fkT').textContent=`${uLab(u,null)} ${PF}樓`;$('#fkS').textContent=`${x.saleable_sqft} 平方呎・${usd(fpv(u,PF).p)}・望${x.face}`;$('#fkN span').textContent=C.TABS.F||'';hint();
+  $('#fkT').textContent=`${uLab(u,null)} ${PF}樓`;$('#fkS').textContent=`${x.saleable_sqft} 平方呎・${usd(fpv(u,PF).p)}・望${x.face}`;$('#fkN span').innerHTML=(C.PRICENOTE||'')+(C.TABS.F||'');hint();
   const v=$('#fpB svg');own=!v;if(v){Q.replaceChildren(v);return;}Q.textContent='';
   try{const t=await planTxt(u);if(on&&n===seq)Q.replaceChildren(planSvg(t));}catch(e){if(on&&n===seq)Q.textContent='平面圖載入失敗';}};
  const hide=()=>{if(!on)return;on=pin=false;seq++;const v=Q.querySelector('svg');if(v&&!own)$('#fpB').prepend(v);Q.textContent='';K.classList.remove('on');stage.inert=false;H.setAttribute('aria-expanded',false);};
