@@ -25,7 +25,7 @@ description: 為香港住宅單位做環境推演（大廈3D模型、日照、�
 - **地政總署 3D-BIT00 圖幅**：要涵蓋單位半徑約 500 米，通常 2–4 個 1:1000 圖幅。圖幅編號及下載連結可查 CSDI FeatureServer：`https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1637306559892_42396/FeatureServer/0/query?geometry=<E0,N0,E1,N1>&geometryType=esriGeometryEnvelope&inSR=2326&outFields=*&f=json`，`Format_VRML` 欄就是壓縮檔連結。2026-12-21 起工作空間可直接下載（合益大廈個案）；如再被封鎖，才請用戶下載後上載。
 - **OpenStreetMap 底圖**：Overpass 經常故障，改用官方 API。邊界框為「西,南,東,北」，約 ±0.006° 經緯度：
   `https://api.openstreetmap.org/api/0.6/map?bbox=W,S,E,N`
-- **天文台每日盛行風向**：揀最近的測風站，例如 LFS 流浮山、SHA 沙田、TC 大老山。
+- **天文台每日盛行風向**：揀最近的測風站，例如 LFS 流浮山、SHA 沙田、TC 大老山、SE 啟德（2007 年起近乎完整）。
   `https://data.weather.gov.hk/cis/csvfile/<站>/ALL/daily_<站>_PDIR_ALL.csv`
   工作空間網絡同樣連不上，要用戶下載。
 - **規劃署高空風（自行讀取，不用用戶下載）**：
@@ -53,6 +53,15 @@ python3 05_lbm3d.py <deg>          # 每個個案一次，3 米格距約 6.6 分
 python3 05_lbm3d.py <deg> 2        # 2 米收斂測試約 30 分鐘：要放背景執行，timeout 設 3600000，並在同一回覆內等候
 python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍明顯上升時再加做；所有窗的增幅都收窄才可寫「接近收斂」
 ```
+- 遠處有高過 150 米的大廈時，用 `lbm3d` 的 `NX`／`NY`／`up`（格數）把上風位加長至可包括它，`H` 至少比計算域內最高大廈高 80 米，`out_top` 設輸出高度。Hemma Sky 的 8號東北就完全受 470 米外、194 米高的 AIRSIDE 尾流支配，沿用 432 米的計算域會看不到。
+- `python3 05_lbm3d.py <deg> s2` 跑「日後」情景（計入 site.json 內 `s:2` 的地盤）；`resample` 只重新取樣，不重跑求解器。
+- `lbm3d.c` 已向量化（AVX-512 約 60 MLUPS／4 核），與原版逐點差異少於 0.00001。
+
+### 多單位頁籤（同一屋苑十多個候選單位）
+1. `config.json` 加 `multi`：`floors`（樓層名 → 窗高）、`show`（頁面顯示的樓層）、`slices`、`units`（單位 → 窗 → `p`／`n`／`az`）、`names`、`latlon`、`balcony`。每個風向只跑一次，全部單位在同一個風場取樣。
+2. 官方模型沒有新樓盤時，按布局圖及樓面平面圖建輪廓：先用地盤界線把布局圖定位，再把樓面平面圖配對到布局圖，外牆偏差要少於 2 米；A／B 兩座當作一件剛體一起配對。輪廓用外牆，露台另存為 `v:1`。售樓圖則不可放入 repo。
+3. `python3 08_multi.py` 把 w3d、wind.json 的結果，加上日照及前方樓距，寫成 `multi.json`。
+4. 選情景二的風向：用 2D 對兩個情景各跑一次，揀窗前風速比平均變化最大的兩個。
 - 先只跑一個 3D 個案，截圖給用戶確認，再跑其餘個案。
 - 05 會檢查切面平均風速比，正常應在 0.7–1.2 之間。超出範圍代表邊界條件出錯，不可使用結果。
 - 數值不穩定（NaN）時，依次降低 u0、提高 tau、加粗格距，並把最終用了甚麼參數寫入「來源」面板。
@@ -70,7 +79,7 @@ python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍�
 - `yoho-town-3-29h/report/index.html` 是 10 章報告（價格、座向、日照熱圖、視野、天際線、風險、結論），可按需要沿用，並在 `unit.json` 的 `links` 加連結。
 
 ## 第 6 步：檢查（必做）
-- 安裝：`npm i three@0.160.0`。然後在 repo 根目錄執行 `python3 pipeline/07_shot_tabs.py . out`：每個頁籤各截桌面（1600×900）及手機（390×844）圖，並檢查頁面錯誤、左欄註釋有否溢出到來源行、頁籤切換及返回鍵。瀏覽器可用 `CHROME=<路徑>` 指定。
+- 安裝：`npm i three@0.160.0`。然後在 repo 根目錄執行 `python3 pipeline/07_shot_tabs.py . out`（可在最後加頁籤 id 或 `switch`，分段同時執行）：每個頁籤各截桌面（1600×900）及手機（390×844）圖，並檢查頁面錯誤、左欄註釋有否溢出到來源行、頁籤切換及返回鍵。瀏覽器可用 `CHROME=<路徑>` 指定。
 - 單獨檢查一個資料夾的舊式頁面可用 `06_shot.py`。
 - 再看截圖：手機版個案按鈕是否置頂、粒子顏色在深淺兩種主題下是否清楚。
 

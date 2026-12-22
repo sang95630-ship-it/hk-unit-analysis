@@ -13,11 +13,12 @@
 | `index.html` | 頁籤殼：讀 `units.json` 建立頁籤，以 iframe 載入 `viewer.html?u=<id>`；切換時先呼叫 `__dispose()` 釋放上一個單位的 three.js 場景，再移除 iframe |
 | `viewer.html` | 氣流頁程式（唯一一份）：立體／切面／日照三個模式；所有單位資料由 `<資料夾>/unit.json` 讀入，不寫死任何單位 |
 | `units.json` | 頁籤順序、`id`、屋苑英文名 `tab`（頁籤名稱）、單位 `unit`、資料夾 `dir` |
-| `pipeline/` | 數據處理及模擬程式（01–07）、`config.example.json`、`SKILL.md`（完整流程、下載連結、已知陷阱） |
+| `pipeline/` | 數據處理及模擬程式（01–08）、`config.example.json`、`SKILL.md`（完整流程、下載連結、已知陷阱） |
 | `yoho-town-3-29h/` | YOHO Town 3座29H：`unit.json`、數據檔及 `report/` 10 章報告（頁籤內有連結） |
 | `greenfields-2-5f/` | 雍翠豪園 2座5F：`unit.json`、`config.json`、數據檔 |
 | `hop-yick-house-7g/` | 合益大廈 7G（元朗合財街33號）：`unit.json`、`config.json`、數據檔；西向單位，修正了過時的 L1 大廈高度 |
 | `kingswood-kenswood-12-24b/` | 嘉湖山莊 景湖居12座24B（天水圍天龍路2號）：`unit.json`、`config.json`、數據檔；客廳窗斜向東北，位於兩翼之間的凹角 |
+| `hemma-sky/` | Hemma Sky 翱然（啟德沐禮街3號）：一個頁籤內 12 個候選單位 × 4 個樓層；`multi.json` 存放各單位的風速比、日照及前方樓距；分「現況／日後」兩個情景 |
 
 各單位資料夾內的 `index.html` 只是轉址到 `../?u=<id>`，保留舊連結。本機預覽：在 repo 根目錄執行 `python3 -m http.server`，開 `http://localhost:8000/`。
 
@@ -25,6 +26,8 @@
 - `config`：`TID`（大廈 id → 標籤，如 `"3座"`）、`ME`（單位所在大廈標籤）、`HY`（窗台離地米數）、`WN`／`WW`（兩個窗位，local E,N 米）、`NEAR`、`LATLON`、`UNIT`、`CONV`（收斂測試結果 `{deg:{N,W,g,nN,nW}}`；N／W 為第一、第二個窗，`g` 格距標籤（預設「2米」），`nN`／`nW` 選用附註）、`BASIS`、`PREF3D`、`TXT`（個案說明句子；`conv` 內 `{N2D}` 代入 2D 數值）、`GRID`（規劃署網格）、`TABS`（右欄三個圖示的說明）。
 - 選用：`WL`（兩個窗的名稱，預設北窗／西窗）、`WNV`（窗面法線）、`KEYS`（wind.json／w3d 探測點的鍵名，預設 `["N","W"]`）、`WBOX`、`AZ0`（預設視角方位）、`PINLIFT`、`DETLAB`、`DETTOWER`、`SECDX`、`SECLAB`、`SECGAP`、`DMIN`（2D／3D 差距達此絕對值才標示未解決風險，預設 0）、`GAPTXT`（剖面圖下方氣流方向的五句文字，預設為「窄縫」字眼；沒有窄縫的單位要改寫）、`ACCLAB`（加速位置的標籤，預設「窄縫／角隅加速」）。
 - `config.json` 的 `sec_E`（選用）：3D 剖面的東距，要等於 `WN[0]+SECDX`，否則剖面流線與大廈輪廓會錯位；不寫則取第一個窗的東距。
+- 選用（多單位頁籤，例：`hemma-sky/`）：`MULTI`（`multi.json` 檔名，由 `08_multi.py` 產生）、`DEF`（預設 `[單位, 樓層]`）、`GROUND`（`[測風站, 年期]`，預設流浮山 1991–2020）、`SLICENOTE`（切面模式的說明）；`ME` 可寫成多座的陣列。設了 `MULTI` 才會出現「座數－室號－樓層」選擇器、「12 個單位比較」分頁及「現況／日後」切換；標題、引言、數字由程式按所選單位產生，`HY` 只作剖切及 2D 切面高度。
+- `site.json` 選用欄位：`s:2`（只在「日後」情景出現的地盤）、`v:1`（只在畫面顯示，不計入風及日照，例如露台）。
 - `text`：`title`、`mark`、`h2`、`lede`、`figs`、`notes`、`src`、`srcbox`（HTML 片段，左欄及「來源」面板）。
 - `links`（選用）：頁籤內的連結，例如 YOHO 的 10 章報告。
 
