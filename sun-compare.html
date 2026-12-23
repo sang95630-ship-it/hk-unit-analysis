@@ -44,7 +44,7 @@ button{height:44px;padding:0 24px;border:1px solid var(--ink);background:var(--i
 <li><b>前方樓距</b>：由窗向正前方拉一條水平線，到第一幢同樣高度建築的距離；「開揚」即 480 米內沒有。窗的位置稍為移動，結果可以改變；如左右移 1.5 米會近很多，會另外列出。</li>
 <li><b>雍翠豪園</b>：未有平面圖，未能確定兩扇窗屬於哪個房間。</li>
 <li><b>窗高</b>：沿用各頁模型的高度。雍翠豪園和合益大廈的窗高其後查證有約 3 米差距，對夏至直射的影響少於半小時。</li>
-<li><b>Hemma Sky</b>：按現況計算，不計日後落成的鄰近大廈；客廳上層露台會擋去部分陽光，詳見該頁。</li>
+<li><b>Hemma Sky</b>：按現況計算，不計日後落成的鄰近大廈；客廳另列計入上層露台後的時數（取自該頁數據），並以此判斷有沒有西斜；睡房沒有露台。</li>
 </ul>
 </main>
 <script type="module">
@@ -54,14 +54,14 @@ try{
  const [S,{units}]=await Promise.all([import('./sun.js'),get('units.json')]);const h1=x=>x.toFixed(1);
  // one window -> one table row; every figure comes from sun.js
  const row=(u,w)=>{const W=S.win(w.p[0],w.p[1],w.h,w.n),mo=S.monthMap(u.B,W,u.ll),su=mo[5],wi=mo[11],k=Math.hypot(...w.n),side=o=>S.ahead(u.B,S.win(w.p[0]-w.n[1]/k*o,w.p[1]+w.n[0]/k*o,w.h,w.n)),g=S.ahead(u.B,W),near=[side(-1.5),side(1.5)].filter(Boolean).sort((a,b)=>a.d-b.d)[0];
-  const who=g&&u.tid[g.id]?`（${u.tid[g.id]}）`:'',alt=near&&(!g||near.d<g.d*.7)?`<small>移 1.5 米：約 ${Math.round(near.d)} 米</small>`:'',hrs=x=>`<b>${h1(x.h)}</b> 小時${x.h?`<small>${S.hm(x.f)}–${S.hm(x.l+5)}${x.l+5-x.f-x.h*60>10?'，中間有遮擋':''}</small>`:''}`;
-  return `<td class="w"><b>${w.name}</b><small>${wx(w.n)}</small></td><td data-h="夏至直射">${hrs(su)}</td><td data-h="冬至直射">${hrs(wi)}</td><td data-h="西斜">${su.pm>=1?`<b>有</b><small>14:00 後 ${h1(su.pm)} 小時</small>`:'<span class="no">沒有</span>'}</td><td data-h="前方樓距"><b>${g?`約 ${Math.round(g.d)} 米`:'開揚'}</b>${who?`<small>${who.slice(1,-1)}</small>`:''}${alt}</td><td class="y" data-h="每月每日直射時數"><div class="yr">${mo.map((x,i)=>`<u data-t="${u.name} ${w.name} ${i+1}月：每日約 ${h1(x.h)} 小時" ${x.h?`style="--p:${Math.min(100,25+Math.round(x.h/6*75))}%"`:''}></u>`).join('')}${mo.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></td>`;};
+  const who=g&&u.tid[g.id]?`（${u.tid[g.id]}）`:'',alt=near&&(!g||near.d<g.d*.7)?`<small>移 1.5 米：約 ${Math.round(near.d)} 米</small>`:'',pm=w.bal?Math.min(su.pm,w.bal[0]):su.pm,hrs=(x,b)=>`<b>${h1(x.h)}</b> 小時${b!=null&&b<x.h-.01?`<small>計入露台約 ${h1(b)} 小時</small>`:''}${x.h?`<small>${S.hm(x.f)}–${S.hm(x.l+5)}${x.l+5-x.f-x.h*60>10?'，中間有遮擋':''}</small>`:''}`;
+  return `<td class="w"><b>${w.name}</b><small>${wx(w.n)}</small></td><td data-h="夏至直射">${hrs(su,w.bal&&w.bal[0])}</td><td data-h="冬至直射">${hrs(wi,w.bal&&w.bal[1])}</td><td data-h="西斜">${pm>=1?`<b>有</b><small>${w.bal?'已計入上層露台':`14:00 後 ${h1(su.pm)} 小時`}</small>`:`<span class="no">沒有</span>${su.pm>=1?'<small>被上層露台遮擋</small>':''}`}</td><td data-h="前方樓距"><b>${g?`約 ${Math.round(g.d)} 米`:'開揚'}</b>${who?`<small>${who.slice(1,-1)}</small>`:''}${alt}</td><td class="y" data-h="每月每日直射時數"><div class="yr">${mo.map((x,i)=>`<u data-t="${u.name} ${w.name} ${i+1}月：每日約 ${h1(x.h)} 小時" ${x.h?`style="--p:${Math.min(100,25+Math.round(x.h/6*75))}%"`:''}></u>`).join('')}${mo.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></td>`;};
  const paint=(tb,u)=>{const L=u.wins();tb.innerHTML=L.map((w,i)=>`<tr>${i?'':`<th scope="rowgroup" rowspan="${L.length}">${u.head()}</th>`}${row(u,w)}</tr>`).join('');};
  const load=async e=>{const d=e.dir.replace(/\/?$/,'/'),[j,site]=await Promise.all([get(d+'unit.json'),get(d+'site.json')]),C=j.config,u={B:S.blockers(site),ll:C.LATLON,tid:C.TID||{}};
   if(!C.MULTI){const n=C.WL||['北窗','西窗'],v=C.WNV||[[0,1],[-1,0]],a=C.MAIN||0;u.name=j.text.mark;u.head=()=>u.name;u.wins=()=>[a,1-a].map(i=>({name:n[i],p:i?C.WW:C.WN,n:v[i],h:C.HY}));return u;}
   const M=await get(d+C.MULTI);let [k,f]=C.DEF;u.name='Hemma Sky 翱然';const opt=(l,v,t)=>l.map(x=>`<option value="${x}" ${x===v?'selected':''}>${t(x)}</option>`).join('');
   u.head=()=>`${j.text.mark}<br><select data-s="u" aria-label="單位">${opt(Object.keys(M.units),k,x=>`${M.units[x].t}座${M.units[x].r}室`)}</select><select data-s="f" aria-label="樓層">${opt(M.show,f,x=>x+'樓')}</select>`;
-  u.wins=()=>[['L','客廳'],['B1','睡房1'],['B2','睡房2']].map(([r,name])=>({name,p:M.units[k].win[r].p,n:M.units[k].win[r].n,h:M.H[f]}));u.set=(s,v)=>{if(s==='u')k=v;else f=v;};return u;};
+  u.wins=()=>[['L','客廳'],['B1','睡房1'],['B2','睡房2']].map(([r,name])=>({name,p:M.units[k].win[r].p,n:M.units[k].win[r].n,h:M.H[f],...(r==='L'?{bal:[1,3].map(i=>M.sun[k][f].L[1][i][3])}:{})}));u.set=(s,v)=>{if(s==='u')k=v;else f=v;};return u;};
  const L=await Promise.allSettled(units.map(load));if(L.every(x=>x.status==='rejected'))throw L[0].reason;
  out.innerHTML=`<table><thead><tr><th>單位</th><th>窗</th><th>夏至直射</th><th>冬至直射</th><th>西斜</th><th>前方樓距</th><th>1 至 12 月，每日直射時數</th></tr></thead>${L.map((_,i)=>`<tbody data-i="${i}"></tbody>`).join('')}</table><p class="lg">0<u></u><u style="--p:25%"></u><u style="--p:62%"></u><u style="--p:100%"></u>每日 6 小時或以上<span id="tip" aria-live="polite">按一格看該月時數</span></p>`;
  L.forEach((x,i)=>{const tb=out.querySelector(`[data-i="${i}"]`);if(x.status==='fulfilled')paint(tb,x.value);else{console.error(x.reason);tb.innerHTML=`<tr><th>${units[i].tab} ${units[i].unit}</th><td colspan="6">未能載入，請重新整理頁面。</td></tr>`;}});
