@@ -683,10 +683,14 @@ const lvlR=(d,k,sc)=>lev([...estM(d,k),...(sc===2?[(w3v(d,UN,FL,2)||{})[k]]:[])]
 function stat(u,f){const m=g=>avg(SDEG.map(d=>avg(vals(g(d)))).filter(v=>v!=null)),s0=lev([m(d=>w3v(d,u,f)),m(d=>(MU.w2[d]||{})[u])],GT),sum=s0==='q'&&SDEG.some(d=>head(d,u))?'u':s0,fd=TDEG.find(d=>ad(d,MU.units[u].az)<=60),fw=CASES.find(c=>c.deg===fd)||null;
  const S=MU.sun[u][f].L[1],g=MU.gap[u][f].L[1];return {u,az:MU.units[u].az,face:MU.units[u].face,sum,so:GO[sum],fw,fs:fw?fw.share:0,ss:S[1][0],sw:S[3][0],west:S[1][4],gap:g,...(FA?{pr:fpv(u,f).p,psf:fpv(u,f).q}:{})};}
 const rank=(rows,k,dir)=>{const me=rows.find(r=>r.u===UN)[k],R=v=>+v.toFixed(2),better=rows.filter(r=>dir*(R(r[k])-R(me))>0).length,same=rows.filter(r=>R(r[k])===R(me)).length;return `${same>1?'並列':''}第 ${better+1}`;};
-function panelM(){const o=stat(UN,FL),rows=Object.keys(MU.units).map(u=>stat(u,FL)),L=MU.sun[UN][FL].L[1],x=L[1],w=o.west>=1,at=`約 ${shm(x[1])}–${shm(x[2]+5)}`;
- $('#mk').textContent=TX.mark+'・'+uLab();$('#h2').innerHTML=`${MU.units[UN].t}座${MU.units[UN].r}室望${o.face}<br>${w?'有西斜':'沒有西斜'}，通風${GL[o.sum]}`;
- $('#lede').innerHTML=`<span class="sun1">夏至<b>${w?'有西斜':'沒有西斜'}</b>：${FL}樓客廳${x[0]?`在${at} 之間有直射陽光`:'沒有直射陽光'}（假設全日晴天）${x[0]-x[3]>=.25?`；上層露台會${x[3]?`擋去一部分，餘下約 ${x[3].toFixed(1)} 小時`:'完全擋去這段陽光'}`:''}。</span>同層 12 個單位之中，西斜由少至多${rank(rows,'west',-1)}；夏季通風${o.sum==='u'?'未能確定':`屬${GL[o.sum]}的一組（${rows.filter(r=>r.sum===o.sum).length} 個）`}。`;
- $('#figs').innerHTML=`<div class="fig"><div class="n">${o.ss.toFixed(1)}<small>／${o.sw.toFixed(1)} 時</small></div><div class="l">客廳夏至／冬至直射</div></div><div class="fig"><div class="n t">${GL[o.sum]}</div><div class="l">夏季通風<br>（與同層單位比較）</div></div><div class="fig"><div class="n t">${o.fw?o.fw.n:'–'}</div><div class="l">八號風球正面迎風方向${o.fw?`（佔總時數 ${o.fw.share}%）`:''}</div></div>`;}
+// summer west sun by room: L = the living room still gets 1 hour or more behind the balcony above it, B = only the bedrooms (no balcony) do, '' = none
+const westM=(u=UN,f=FL)=>{const s=MU.sun[u][f],p=k=>s[k][1][1];return Math.min(p('L')[3],p('L')[4])>=1?'L':['B1','B2'].some(k=>p(k)[4]>=1)?'B':'';};
+function panelM(){const o=stat(UN,FL),rows=Object.keys(MU.units).map(u=>stat(u,FL)),S=k=>MU.sun[UN][FL][k][1],x=S('L')[1],y=S('L')[3],w=westM(),wt={L:'有西斜',B:'睡房有西斜','':'沒有西斜'}[w],R=(a,b)=>`約 ${shm(a)}–${shm(b+5)}`,b=[S('B1')[1],S('B2')[1]].filter(q=>q[0]),
+  sun=w==='B'?`${FL}樓睡房在${R(Math.min(...b.map(q=>q[1])),Math.max(...b.map(q=>q[2])))} 之間有直射陽光（假設全日晴天）；客廳${x[3]?`受上層露台遮擋，只有約 ${x[3].toFixed(1)} 小時`:'的直射陽光則被上層露台完全擋去'}`
+   :`${FL}樓客廳${x[0]?`在${R(x[1],x[2])} 之間有直射陽光`:'沒有直射陽光'}（假設全日晴天）${x[0]-x[3]>=.25?`；上層露台會${x[3]?`擋去一部分，餘下約 ${x[3].toFixed(1)} 小時`:'完全擋去這段陽光'}`:''}`;
+ $('#mk').textContent=TX.mark+'・'+uLab();$('#h2').innerHTML=`${MU.units[UN].t}座${MU.units[UN].r}室望${o.face}<br>${wt}，通風${GL[o.sum]}`;
+ $('#lede').innerHTML=`<span class="sun1">夏至<b>${wt}</b>：${sun}。</span>同層 12 個單位之中，客廳西斜由少至多${rank(rows,'west',-1)}（未計露台）；夏季通風${o.sum==='u'?'未能確定':`屬${GL[o.sum]}的一組（${rows.filter(r=>r.sum===o.sum).length} 個）`}。`;
+ $('#figs').innerHTML=`<div class="fig"><div class="n">${o.ss.toFixed(1)}<small>／${o.sw.toFixed(1)} 時</small></div><div class="l">客廳夏至／冬至直射${x[0]!==x[3]||y[0]!==y[3]?`<br>計入露台：${x[3].toFixed(1)}／${y[3].toFixed(1)}`:''}</div></div><div class="fig"><div class="n t">${GL[o.sum]}</div><div class="l">夏季通風<br>（與同層單位比較）</div></div><div class="fig"><div class="n t">${o.fw?o.fw.n:'–'}</div><div class="l">八號風球正面迎風方向${o.fw?`（佔總時數 ${o.fw.share}%）`:''}</div></div>`;}
 const COLS=[['u','單位'],['az','朝向'],['so','夏季<br>通風'],['fs','正面迎<br>八號'],['ss','夏至<br>直射'],['sw','冬至<br>直射'],['gap','前方<br>樓距'],...(FA?[['pr','售價'],['psf','呎價']]:[])];
 function tableM(){const rows=Object.keys(MU.units).map(u=>stat(u,FL)),[k,d]=SORT,val=r=>r[k]==null?(k==='gap'?1e4:-1):r[k];
  rows.sort((a,b)=>(k==='u'?(a.u<b.u?-1:1):val(a)-val(b))*d||(a.u<b.u?-1:1));
@@ -729,7 +733,7 @@ function viewM(){const c=CASES[ci],u=MU.units[UN],o=[u.az+28,u.az-28].sort((a,b)
  dl.position.set(Math.sin(az-.7)*300,420,-Math.cos(az-.7)*300);   // keep the visible façade lit
  return {p:new T.Vector3(t.x+Math.sin(az)*Math.cos(el)*900,t.y+Math.sin(el)*900,t.z-Math.cos(az)*Math.cos(el)*900),t,z:mob?1.1:1};}
 function sstM(){SST=MU.seas.map((_,i)=>{const o={};for(const k of WK){const x=MU.sun[UN][FL][k][FUT?2:1][i];o[RN[k]]={h:x[0],f:x[1],l:x[2]};}return o;});}
-function sunNoteM(){const x=MU.sun[UN][FL].L[FUT?2:1][si];return `<br>客廳計入上層露台遮擋約 ${x[3].toFixed(1)} 小時；14:00 後直射 ${x[4].toFixed(1)} 小時。`;}
+function sunNoteM(){const x=MU.sun[UN][FL].L[FUT?2:1][si];return `<br>客廳計入上層露台遮擋約 ${x[3].toFixed(1)} 小時；14:00 後直射 ${x[4].toFixed(1)} 小時（未計露台）。`;}
 function applyScen(){if(!MU)return;const c=CASES[ci];FUT=SC===2&&(sunMode||hasS2(c));futG.visible=FUT&&!sunMode;if(sunG)for(const m of sunG.children)if(m.userData.fu)m.visible=FUT;
  $('#scBar').style.display=sunMode||hasS2(c)?'flex':'none';for(const b of $('#scBar').children)b.setAttribute('aria-pressed',+b.dataset.s===SC);}
 // ---------- floor plans and prices (config.FLATS). PF = price floor, independent of the simulated floor FL ----------

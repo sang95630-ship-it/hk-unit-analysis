@@ -36,6 +36,7 @@ CHECK='''()=>{const r=e=>e&&e.getBoundingClientRect(),q=s=>document.querySelecto
  for(const e of document.querySelectorAll('#h2,#lede,.fig,.nt,#wnote,#dcap,.pin,#wsec text,#cmpT th,#cmpT td')){const t=e.textContent,m=t.match(/(?<![\\d.])[01]\\.\\d{2}(?!\\d)|風速比|[\\d.]+\\s*倍/);if(m)out.push(`wind ratio "${m[0]}" in ${e.id||e.className||e.tagName}: ${t.slice(0,40)}`);if(/undefined|NaN/.test(t))out.push('bad text: '+t.slice(0,40));}
  // the headline is written by hand, the sunlight sentence is computed: they must agree
  if(q('#sunS')&&/沒有西斜/.test(q('#h2').textContent)!==/沒有西斜/.test(q('#sunS').textContent))out.push('headline and computed sunlight disagree');
+ if(q('.sun1')){const w=e=>(e.textContent.match(/睡房有西斜|沒有西斜|有西斜/)||[])[0];if(!w(q('.sun1'))||w(q('.sun1'))!==w(q('#h2')))out.push('headline and sunlight sentence disagree');}
  // phone, single-unit tabs: the two window labels stay inside the 3D view
  if(q('#sunS')&&!document.body.classList.contains('desk')){const v=r(q('#view'));for(const e of [...document.querySelectorAll('.pin')].filter(e=>e.style.getPropertyValue('--c').includes('--risk'))){const c=r(e.querySelector('.cap'));if(e.style.opacity==='1'&&(c.top<v.top||c.left<v.left||c.right>v.right))out.push('window label cut off: '+e.textContent.trim());}}
  if(!q('#h2').textContent.trim())out.push('empty title');return out;}'''
