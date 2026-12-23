@@ -11,6 +11,7 @@ def load(base,rel,why):
     except ValueError as e:bad.append(f'{base}/{rel}: not valid JSON ({e})')
 units=(load('','units.json','tab list') or {}).get('units',[])
 if not units:bad.append('units.json: no units')
+for p in('viewer.html','sun.js',*re.findall(r"page:'([^']+)'",open(os.path.join(root,'index.html'),encoding='utf-8').read())):need('',p,'site page')
 if len({u['id'] for u in units})!=len(units):bad.append('units.json: duplicate id')
 for u in units:
     d=u['dir'];U=load(d,'unit.json','tab '+u['id'])
@@ -21,7 +22,7 @@ for u in units:
     for l in U.get('links') or []:
         if need(d,l['href'],'links'):   # files that a linked page fetches itself
             here=os.path.dirname(l['href'])
-            for f in re.findall(r"fetch\('([^':]+)'\)",open(os.path.join(root,d,l['href']),encoding='utf-8').read()):need(d,os.path.normpath(os.path.join(here,f)),'fetched by '+l['href'])
+            for f in re.findall(r"(?:fetch|import)\('(?!three)([^':]+)'\)",open(os.path.join(root,d,l['href']),encoding='utf-8').read()):need(d,os.path.normpath(os.path.join(here,f)),'fetched by '+l['href'])
     if F:
         a,z=F['meta']['floors'];n=z-a+1
         if M and set(F['units'])!=set(M['units']):bad.append(f"{d}/{C['FLATS']}: units differ from {C['MULTI']}")

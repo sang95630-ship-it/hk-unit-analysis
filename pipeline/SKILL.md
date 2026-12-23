@@ -78,12 +78,13 @@ python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍�
   4. 在根目錄 `units.json` 加一個頁籤：`{"id":"…","tab":"<屋苑英文名>","unit":"<座數樓層室號>","dir":"<資料夾>"}`。`tab` 只寫屋苑英文名（例如 `Yoho Town`），`unit` 寫單位（例如 `3座29H`）；同屋苑多於一個單位時頁籤會自動加上 `unit`。`id` 是 `?u=` 網址，定了不要改。手機版頁籤下方的單位小字取自 `unit.json` 的 `text.mark`。
   5. 單位資料夾內可放一個轉址 `index.html`（指向 `../?u=<id>`），方便舊連結。
 - 發佈：GitHub Pages（main 分支、根目錄，已有 `.nojekyll`）：https://sang95630-ship-it.github.io/hk-unit-analysis/ 。如用 Artifact 工具發佈，**不能放 .bin 檔**，數據一律用 base64 JSON。
-- 日照時數用光線投射計算，窗面夾角少於約 12°（dot<0.2）不計；窗面法線由 `WNV` 決定。
+- 日照時數、每月日照圖和前方樓距全部由根目錄 `sun.js` 計算，窗面夾角少於約 12°（dot<0.2）不計；窗面法線由 `WNV` 決定。其他頁面要用日照時，請 `import` 這個檔案，不要另寫一份。
+- 新單位會自動加入「日照比較」頁籤（`sun-compare.html`）；頁內的附註要按新單位更新（例如窗屬於哪個房間）。
 - `yoho-town-3-29h/report/index.html` 是 10 章報告（價格、座向、日照熱圖、視野、天際線、風險、結論），可按需要沿用，並在 `unit.json` 的 `links` 加連結。
 
 ## 第 6 步：檢查（必做）
-- 先執行 `python3 pipeline/09_check_files.py`，檢查引用的檔案和售價長度。
-- 安裝：在 repo 根目錄執行 `npm i --no-save three@0.160.0`，或用 `THREE_DIR=<路徑>` 指定。然後執行 `python3 pipeline/07_shot_tabs.py . out`（可在最後加頁籤 id 或 `switch`，分段同時執行）：每個頁籤各截桌面（1600×900）及手機（390×844）圖，並檢查頁面錯誤、左欄註釋有否溢出到來源行、頁籤切換及返回鍵，以及 7 個風向的首屏、窗前說明和標籤有沒有風速比數字。有問題時結束代碼為 1；開 PR 時 GitHub Actions 會自動執行同一套檢查。瀏覽器可用 `CHROME=<路徑>` 指定。
+- 先執行 `python3 pipeline/09_check_files.py`，檢查引用的檔案和售價長度；再執行 `node pipeline/10_check_sun.mjs`，核對日照時數（新單位要在檔內的 `REF` 加入首次計算的時數）。
+- 安裝：在 repo 根目錄執行 `npm i --no-save three@0.160.0`，或用 `THREE_DIR=<路徑>` 指定。然後執行 `python3 pipeline/07_shot_tabs.py . out`（可在最後加頁籤 id、`switch`、`sun` 或 `report`，分段同時執行）：每個頁籤各截桌面（1600×900）及手機（390×844）圖，並檢查頁面錯誤、左欄註釋有否溢出到來源行、頁籤切換及返回鍵，以及 7 個風向的首屏、窗前說明和標籤有沒有風速比數字。有問題時結束代碼為 1；開 PR 時 GitHub Actions 會自動執行同一套檢查。瀏覽器可用 `CHROME=<路徑>` 指定。
 - 單獨檢查一個資料夾的舊式頁面可用 `06_shot.py`。
 - 再看截圖：手機版個案按鈕是否置頂、粒子顏色在深淺兩種主題下是否清楚。
 

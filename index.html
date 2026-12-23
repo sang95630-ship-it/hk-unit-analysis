@@ -19,7 +19,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 #tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
 #tabs button[aria-selected=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--ink)}
 #tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-#sub{display:none;position:fixed;left:0;right:0;top:var(--h);height:var(--s);padding:0 14px;align-items:center;font-size:12px;color:var(--ink2);background:var(--bg);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:9}
+#sub{display:none;position:fixed;left:0;right:0;top:var(--h);height:var(--s);padding:0 14px;align-items:center;font-size:12px;color:var(--ink2);background:var(--bg);border-bottom:1px solid var(--rule);white-space:nowrap;z-index:9}
+#sub span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#sub button{border:0;background:transparent;font:inherit;color:var(--ink);font-weight:500;padding:0 0 0 12px;height:100%;cursor:pointer}#sub.last button{display:none}
 .m #sub{display:flex}
 #view{position:fixed;left:0;right:0;top:var(--h);bottom:0}
 .m #view{top:calc(var(--h) + var(--s))}
@@ -29,14 +30,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 </head>
 <body>
 <header id="bar"><div id="brand">單位環境推演</div><nav id="tabs" role="tablist" aria-label="單位"></nav></header>
-<div id="sub" aria-live="polite"></div>
+<div id="sub"><span aria-live="polite"></span><button type="button">日照比較 ›</button></div>
 <main id="view"></main>
 <script>
 (async()=>{
 const tabs=document.getElementById('tabs'),view=document.getElementById('view');
-const {units}=await fetch('units.json').then(r=>r.json());
+// the last tab is not a unit: a sun-only comparison of all of them
+const units=[...(await fetch('units.json').then(r=>r.json())).units,{id:'sun',tab:'日照比較',unit:'',page:'sun-compare.html'}];
 let cur=null;
-const sub=document.getElementById('sub');
+const sub=document.getElementById('sub'),subT=sub.firstElementChild;sub.lastElementChild.onclick=()=>tabs.lastElementChild.click();
 // tab label: estate name only; add the unit when the same estate has two or more tabs
 const label=u=>units.filter(x=>x.tab===u.tab).length>1?`${u.tab} ${u.unit}`:u.tab;
 const full=u=>u.unit?`${u.tab} ${u.unit}`:u.tab;
@@ -53,11 +55,11 @@ function mount(u){
   // release the previous unit's three.js scene before dropping its frame
   const old=view.querySelector('iframe');
   if(old){try{old.contentWindow.__dispose&&old.contentWindow.__dispose();}catch(e){}old.src='about:blank';old.remove();}
-  const f=document.createElement('iframe');f.title=`${full(u)}｜單位環境推演`;f.src=`viewer.html?u=${encodeURIComponent(u.id)}`;f.allow='fullscreen';view.appendChild(f);
+  const f=document.createElement('iframe');f.title=`${full(u)}｜單位環境推演`;f.src=u.page||`viewer.html?u=${encodeURIComponent(u.id)}`;f.allow='fullscreen';view.appendChild(f);
   document.title=`${full(u)}｜單位環境推演`;
-  sub.textContent=full(u);
+  subT.textContent=u.page?'只比較日照、窗向和樓距':full(u);sub.classList.toggle('last',!!u.page);if(u.page)return;
   // mobile unit line: the viewer's own mark text (desktop shows it inside the viewer)
-  fetch(`${u.dir.replace(/\/?$/,'/')}unit.json`).then(r=>r.json()).then(j=>{if(cur===u.id&&j.text&&j.text.mark)sub.textContent=j.text.mark;}).catch(()=>{});
+  fetch(`${u.dir.replace(/\/?$/,'/')}unit.json`).then(r=>r.json()).then(j=>{if(cur===u.id&&j.text&&j.text.mark)subT.textContent=j.text.mark;}).catch(()=>{});
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const u=units.find(x=>x.id===b.dataset.id);
   const url=new URL(location.href);url.searchParams.set('u',u.id);history.pushState(null,'',url);mount(u);});

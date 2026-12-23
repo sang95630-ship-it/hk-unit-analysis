@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>YOHO Town 3座29H 單位環境分析</title>
 <meta name="claude:search" content="元朗YOHO Town第3座29樓H室的單位環境分析資訊圖，分章節展示成交時程、價格走勢、同屋苑放盤比較、座向平面、四季日照熱圖、季候風及八號風球受風程度、視野、天際線和風險。附可旋轉的3D大廈模型，可選季節、時間和風向。類似建築基地分析或樓盤盡職調查報告。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +178,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <section class="ch" id="c5"><div class="wrap">
 <div class="no">05 日照</div>
 <h2 id="h5">夏季下午西斜；冬季客廳沒有直射陽光</h2>
-<p class="lead">按元朗經緯度計算每月21日每小時的直射分鐘數，並計及鄰座和3座自身西翼的遮擋。顏色越深，直射越多。</p>
+<p class="lead">按元朗經緯度計算每月約21日、每小時的直射分鐘數（假設全日晴天），並計及鄰座和3座自身西翼的遮擋。顏色越深，直射越多。</p>
 <style>
 .hm{display:grid;grid-template-columns:3.2em repeat(14,minmax(0,1fr));gap:2px;font-size:11px;margin-bottom:22px}
 .hm b{font-weight:400;color:var(--mute);text-align:center;align-self:end}
@@ -246,9 +247,9 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <tr><td>窗戶座向</td><td>北／西</td><td><b>主窗只向西</b>（北面牆只有冷氣機位）</td><td class="up">按平面圖更正</td></tr>
 <tr><td>西窗前方最近大廈</td><td>開揚</td><td>7座，客廳約38米、大睡房約49米</td><td class="up">新增遮擋</td></tr>
 <tr><td>29H 離地高度</td><td>約92米</td><td>約82米</td><td>低約10米</td></tr>
-<tr><td>客廳窗直射（夏至）</td><td>5.3小時</td><td>5.3小時（大睡房窗5.4）</td><td>相同</td></tr>
-<tr><td>客廳窗直射（春分／秋分）</td><td>3.4／3.5小時</td><td>1.1／1.1小時（大睡房窗2.8／2.9）</td><td class="dn">約−2.4小時（7座及3座西翼遮擋）</td></tr>
-<tr><td>客廳窗直射（冬至）</td><td>0.3小時</td><td>0小時（大睡房窗2.4）</td><td class="dn">−0.3小時（3座西翼遮擋）</td></tr>
+<tr><td>客廳窗直射（夏至）</td><td>5.3小時</td><td><span data-h="L1">–</span>小時（大睡房窗<span data-h="B1">–</span>）</td><td class="dn" data-d="5.3 L1"></td></tr>
+<tr><td>客廳窗直射（春分／秋分）</td><td>3.4／3.5小時</td><td><span data-h="L0">–</span>／<span data-h="L2">–</span>小時（大睡房窗<span data-h="B0">–</span>／<span data-h="B2">–</span>）</td><td class="dn"><span data-d="3.4 L0"></span>（7座及3座西翼遮擋）</td></tr>
+<tr><td>客廳窗直射（冬至）</td><td>0.3小時</td><td><span data-h="L3">–</span>小時（大睡房窗<span data-h="B3">–</span>）</td><td class="dn"><span data-d="0.3 L3"></span>（3座西翼遮擋）</td></tr>
 <tr><td>八號風球受風「高」</td><td>14%時數</td><td>0%</td><td class="dn">西北及西南被8座、3座部分遮擋</td></tr>
 <tr><td>八號風球受風「中」</td><td>40%時數</td><td>26%時數</td><td class="dn">−14個百分點</td></tr>
 <tr><td>8號西北窗前風速</td><td>未計算</td><td>不確定（各方法不一致）</td><td>新增氣流模擬</td></tr>
@@ -275,7 +276,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 .risk h3{margin:4px 0 6px;font-size:18px}.risk p{margin:0;font-size:15px;color:var(--mute)}
 </style>
 <div class="risk">
-<div><span class="lv hi">高</span><h3>夏季西斜</h3><p>客廳及兩間睡房的主窗都向西：夏至約13:20–19:05直射（5.3–5.4小時）；春秋分客廳只有約1.1小時，大睡房約2.8小時。對策：西窗貼隔熱膜、換 Low-E 氣密窗，預留較強冷氣。</p></div>
+<div><span class="lv hi">高</span><h3>夏季西斜</h3><p>客廳及兩間睡房的主窗都向西：夏至約13:20–19:05直射（客廳<span data-h="L1">–</span>小時，大睡房<span data-h="B1">–</span>小時）；春分客廳只有約<span data-h="L0">–</span>小時，大睡房約<span data-h="B0">–</span>小時。對策：西窗貼隔熱膜、換 Low-E 氣密窗，預留較強冷氣。</p></div>
 <div><span class="lv lo">低</span><h3>對望</h3><p>北翼末端與2座相距約11.6米，但H室北面牆只有冷氣機位，不構成窗對窗。西面最近是7座，客廳約38米、大睡房約49米。睇樓時核實窗位。</p></div>
 <div><span class="lv md">中</span><h3>8號西北（未解決風險）</h3><p>8號東北及東南（合共約74%時數）主窗在背風面。8號西北正面吹向主窗，但 2D、三種格距的 3D 和 OpenFOAM 結果不一致，風力大小未能確定。數值是平均風速，未計陣風。</p></div>
 <div><span class="lv lo">低至中</span><h3>對面A室事故</h3><p>銀行網上估價未見扣減，29H 本身不是凶宅；影響主要在轉售速度。</p></div>
@@ -424,75 +425,43 @@ fetch('../wind.json').then(r=>r.json()).then(W=>{
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
-{
-const LAT=22.445,LON=114.03,TZ=8,R=Math.PI/180;
+// Sunlight (sun.js, the same calculation as the unit tab), wind exposure and views need only site.json. three.js is needed for the model at the top only, so everything else still works without it
+const $=id=>document.getElementById(id),LL=[22.445,114.03],R=Math.PI/180;
+const fail=(t,e)=>{console.error(e);const s=$('stage'),l=document.createElement('div');$('load')?.remove();l.id='load';l.setAttribute('role','alert');l.innerHTML=`<div style="text-align:center;padding:16px"><b style="color:#fff;font-size:17px">${t}</b><br>可能是網絡問題，或裝置不支援立體顯示。<br>其他章節仍可閱讀。<br><button type="button" style="margin-top:10px;min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#e9eef3;color:#0d1b2a;font:inherit;font-weight:700;cursor:pointer">重試</button></div>`;s.replaceChildren(l);l.querySelector('button').onclick=()=>location.reload();for(const c of document.querySelectorAll('#hero .ctl'))c.style.display='none';};
+const slow=setTimeout(()=>{if($('load'))$('load').textContent='載入時間較長，請稍候…';},20000);
+const LIB=Promise.all(['three','three/addons/controls/OrbitControls.js','three/addons/renderers/CSS2DRenderer.js'].map(f=>import(f)));LIB.catch(()=>{});
+let SITE,SL;try{[SITE,SL]=await Promise.all([fetch('site.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}),import('../../sun.js')]);}
+catch(e){clearTimeout(slow);fail('未能載入大廈數據',e);for(const id of ['sunc','windc','t8c','viewc'])$(id).innerHTML='<p style="color:var(--mute)">數據未能載入，請重新整理頁面。</p>';}
+if(SITE){
 const SEASONS=[{n:'春分',d:'3月20日',doy:79,wf:110,wn:'東至東南風',wt:'回南天，潮濕'},{n:'夏至',d:'6月21日',doy:172,wf:180,wn:'南風（規劃署200米）',wt:'夏季季候風，間中颱風'},{n:'秋分',d:'9月23日',doy:266,wf:60,wn:'東至東北風',wt:'天氣轉乾爽'},{n:'冬至',d:'12月22日',doy:356,wf:20,wn:'北至東北風',wt:'東北季候風，乾冷'}];
-const SITE=await fetch('site.json').then(r=>r.json());
 const TID={'2190133652':'1','2189933613':'2','2190033575':'3','2190133536':'5','2189933500':'6','2183833588':'7','2179133649':'8','2177533677':'9'};
 const storey=f=>f-[4,14,24,34].filter(x=>x<=f).length;
 const winY=f=>9+(storey(f)-1)*2.85+1.5;
-const mkWin=f=>[{f:'L',n:'客廳窗',p:new THREE.Vector3(-7.4,winY(f),-7.5),nv:new THREE.Vector3(-1,0,0)},{f:'B',n:'大睡房窗',p:new THREE.Vector3(-6.5,winY(f),-12.2),nv:new THREE.Vector3(-1,0,0)}];
+// both windows face west: p = on the wall (views, wind), s = sun sample point 0.6 m outside
+const at=(e,n,h)=>({p:[e,h,-n],nv:[-1,0,0],s:SL.win(e,n,h,[-1,0])});
+const mkWin=f=>[{f:'L',n:'客廳窗',...at(-7.4,7.5,winY(f))},{f:'B',n:'大睡房窗',...at(-6.5,12.2,winY(f))}];
 const WIN=mkWin(29);
-const CEN=new THREE.Vector3(-30,0,10);
-const $=id=>document.getElementById(id);
-const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+const hm=SL.hm,sunPos=(doy,m)=>SL.sunPos(doy,m,LL);
 
-const stage=$('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-stage.prepend(renderer.domElement);$('load').remove();
-const lr=new CSS2DRenderer({element:$('lbl')});
-const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(40,1,1,6000);cam.position.set(210,230,300);
-const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-20,50,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.48;ctl.minDistance=120;ctl.maxDistance=1600;
-function tag(text,cls,x,y,z){const e=document.createElement('div');e.className='tag '+(cls||'');e.textContent=text;const o=new CSS2DObject(e);o.position.set(x,y,z);scene.add(o);return o;}
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),new THREE.MeshStandardMaterial({color:0x34433a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const blockers=[];
-const mT=new THREE.MeshStandardMaterial({color:0xe6e1d6,roughness:.85}),m3=new THREE.MeshStandardMaterial({color:0xf2b766,roughness:.8}),mO=new THREE.MeshStandardMaterial({color:0xaab4bd,roughness:.9});
-for(const b of SITE){const h=b.t-b.b;if(h<2||b.r.length<3)continue;
- let g;try{g=new THREE.ExtrudeGeometry(new THREE.Shape(b.r.map(([x,z])=>new THREE.Vector2(x,-z))),{depth:h,bevelEnabled:false});}catch(e){continue;}
- g.rotateX(-Math.PI/2);const tid=TID[b.id];const me=new THREE.Mesh(g,tid==='3'?m3:tid?mT:mO);me.position.y=Math.max(0,b.b);me.castShadow=me.receiveShadow=true;
- me.userData.name=tid?tid+'座':(h>60?'鄰近大廈':'低座建築');scene.add(me);if(h>4)blockers.push(me);
- if(tid){let cx=0,cz=0;for(const [x,z] of b.r){cx+=x;cz+=z;}tag(tid+'座','',cx/b.r.length,b.t+6,cz/b.r.length);}}
-const mH=new THREE.MeshBasicMaterial({color:0xe5484d});
-for(const w of WIN){const b=new THREE.Mesh(new THREE.BoxGeometry(.8,3,2.3),mH);b.position.copy(w.p);scene.add(b);}
-tag('29H','h',-9,winY(29)+8,-11);tag('N','n',CEN.x,4,-330);
-scene.add(new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(CEN.x,2,-230),90,0xf29a1f,24,14));
-const hemi=new THREE.HemisphereLight(0xcfe3ff,0x3a4a3a,.8);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-450,right:450,top:450,bottom:-450,near:10,far:2400});sun.shadow.bias=-0.0006;sun.target.position.copy(CEN);scene.add(sun,sun.target);
-const ball=new THREE.Mesh(new THREE.SphereGeometry(16,24,16),new THREE.MeshBasicMaterial({color:0xffc24a}));scene.add(ball);
-const pathGeo=new THREE.BufferGeometry();const path=new THREE.Line(pathGeo,new THREE.LineDashedMaterial({color:0xf29a1f,dashSize:12,gapSize:8}));scene.add(path);
-
-function sunPos(doy,min){const h=min/60,g=2*Math.PI/365*(doy-1+(h-12)/24);
- const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
- const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
- const ha=((min+eq+4*LON-60*TZ)/4-180)*R,la=LAT*R;const cz=Math.sin(la)*Math.sin(de)+Math.cos(la)*Math.cos(de)*Math.cos(ha);
- const alt=Math.asin(Math.max(-1,Math.min(1,cz)));const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(de)*Math.cos(la))+Math.PI;
- return {alt,az,v:new THREE.Vector3(Math.sin(az)*Math.cos(alt),Math.sin(alt),-Math.cos(az)*Math.cos(alt))};}
-const rc=new THREE.Raycaster();
-function hit(p,dir,far){rc.set(p,dir);rc.far=far||4000;const h=rc.intersectObjects(blockers,false);return h[0]||null;}
-const fromV=deg=>new THREE.Vector3(Math.sin(deg*R),0,-Math.cos(deg*R));
-const lit=(w,sp)=>sp.alt>R&&sp.v.dot(w.nv)>0.2&&!hit(w.p,sp.v);
+const blockers=SL.blockers(SITE),NAME=Object.fromEntries(SITE.map(b=>[b.id,TID[b.id]?TID[b.id]+'座':(b.t-b.b>60?'鄰近大廈':'低座建築')]));
+const hit=(p,dir,far)=>{const h=SL.hit(blockers,p,dir,far||4000);return h&&{distance:h.d,name:NAME[h.id]};};
+const fromV=deg=>[Math.sin(deg*R),0,-Math.cos(deg*R)],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const lit=(w,sp)=>SL.lit(blockers,w.s,sp);
 
 // sunlight stats
-function stats(s){const o={win:{}};
- for(const w of WIN){let n=0,first=null,last=null;for(let m=330;m<=1200;m+=5){if(lit(w,sunPos(s.doy,m))){n++;if(first===null)first=m;last=m;}}o.win[w.f]={h:n*5/60,first,last};}
+function stats(s){const o={win:{}};for(const w of WIN){const x=SL.day(blockers,w.s,s.doy,LL);o.win[w.f]={h:x.h,first:x.f,last:x.l};}
  let rise=null,set=null;for(let m=300;m<=1230;m++){if(sunPos(s.doy,m).alt>-0.833*R){if(rise===null)rise=m;set=m;}}o.rise=rise;o.set=set;
- const wv=fromV(s.wf);o.wind=WIN.map(w=>{const c=wv.dot(w.nv);return {n:w.n,c,b:c>0.25?hit(w.p,wv,400):null};});return o;}
+ const wv=fromV(s.wf);o.wind=WIN.map(w=>{const c=dot(wv,w.nv);return {n:w.n,c,b:c>0.25?hit(w.p,wv,400):null};});return o;}
 const ST=SEASONS.map(stats);
 $('hs1').textContent=ST[1].win.L.h.toFixed(1)+'小時';
+// hours quoted in the text: data-h="<window><season>", data-d="<old estimate> <window><season>"
+const hrs=k=>ST[k[1]].win[k[0]].h;for(const e of document.querySelectorAll('[data-h]'))e.textContent=hrs(e.dataset.h).toFixed(1);
+for(const e of document.querySelectorAll('[data-d]')){const [o,k]=e.dataset.d.split(' '),v=(+hrs(k).toFixed(1)-o).toFixed(1);e.textContent=v==0?'相同':`約${v<0?'−':'+'}${Math.abs(v).toFixed(1)}小時`;}
 const span=x=>x.first===null?'沒有直射':hm(x.first)+'–'+hm(x.last+5);
-const windTxt=x=>x.c>0.25?(x.b?'迎風，但約'+Math.round(x.b.distance)+'米外被'+x.b.object.userData.name+'擋':'迎風'):(x.c>-0.25?'側風':'背風');
+const windTxt=x=>x.c>0.25?(x.b?'迎風，但約'+Math.round(x.b.distance)+'米外被'+x.b.name+'擋':'迎風'):(x.c>-0.25?'側風':'背風');
 $('sunc').innerHTML=SEASONS.map((s,i)=>{const o=ST[i];return `<div class="card"><h3>${s.n}<small>${s.d}</small></h3><div class="row"><span>日出／日落</span><span class="num">${hm(o.rise)}／${hm(o.set)}</span></div><div class="row"><span>客廳窗直射</span><span class="num">${o.win.L.h.toFixed(1)} 小時</span></div><div class="bar"><i style="width:${o.win.L.h/7*100}%"></i></div><div class="row"><span>大睡房窗直射</span><span class="num">${o.win.B.h.toFixed(1)} 小時</span></div><div class="bar"><i style="width:${o.win.B.h/7*100}%"></i></div><div class="row"><span>客廳窗時段</span><span>${span(o.win.L)}</span></div></div>`;}).join('');
-const MD=[0,31,59,90,120,151,181,212,243,273,304,334];
-function heat(w,el){let s='<b></b>'+Array.from({length:14},(_,i)=>`<b>${i+6}</b>`).join('');
- for(let mo=0;mo<12;mo++){s+=`<span class="m">${mo+1}月</span>`;const doy=MD[mo]+21;
-  for(let hr=6;hr<20;hr++){let n=0;for(let m=0;m<60;m+=5)if(lit(w,sunPos(doy,hr*60+m)))n++;const p=n/12;s+=`<span title="${mo+1}月21日 ${hr}時：${n*5}分鐘" style="background:color-mix(in srgb,var(--sun) ${Math.round(p*100)}%,var(--line))"></span>`;}}
- el.innerHTML=s;}
+function heat(w,el){el.innerHTML='<b></b>'+Array.from({length:14},(_,i)=>`<b>${i+6}</b>`).join('')
+ +SL.monthMap(blockers,w.s,LL).map((x,mo)=>`<span class="m">${mo+1}月</span>`+x.by.slice(6,20).map((n,i)=>`<span title="${mo+1}月 ${i+6}時：${n}分鐘" style="background:color-mix(in srgb,var(--sun) ${Math.round(n/60*100)}%,var(--line))"></span>`).join('')).join('');}
 heat(WIN[1],$('hmW'));heat(WIN[0],$('hmN'));
 
 // seasonal wind cards
@@ -500,13 +469,13 @@ $('windc').innerHTML=SEASONS.map((s,i)=>`<div class="card"><h3>${s.n}季候風<s
 
 // typhoon
 const TY=[{n:'季候風'},{n:'8號東北',deg:45,cnt:73,avg:7+49/60},{n:'8號東南',deg:135,cnt:60,avg:7+57/60},{n:'8號西南',deg:225,cnt:35,avg:4+58/60},{n:'8號西北',deg:315,cnt:31,avg:6+10/60}];
-let ti=0;const wdeg=()=>ti?TY[ti].deg:SEASONS[si].wf;const wname=()=>ti?TY[ti].n:SEASONS[si].wn;
+let si=1,ti=0,t=900,playing=false;const wdeg=()=>ti?TY[ti].deg:SEASONS[si].wf;const wname=()=>ti?TY[ti].n:SEASONS[si].wn;
 const totH=TY.slice(1).reduce((a,x)=>a+x.cnt*x.avg,0);
-function expo(w,deg){const c=fromV(deg).dot(w.nv);if(c<=0)return {c,e:0,b:null};let free=0,n=0,b=null;for(let a=-20;a<=20;a+=5){n++;const h=hit(w.p,fromV(deg+a),300);if(!h)free++;else if(!b||h.distance<b.distance)b=h;}return {c,e:c*free/n,b};}
+function expo(w,deg){const c=dot(fromV(deg),w.nv);if(c<=0)return {c,e:0,b:null};let free=0,n=0,b=null;for(let a=-20;a<=20;a+=5){n++;const h=hit(w.p,fromV(deg+a),300);if(!h)free++;else if(!b||h.distance<b.distance)b=h;}return {c,e:c*free/n,b};}
 const lvl=e=>e>0.45?['hi','高','var(--risk)']:e>0.2?['md','中','var(--sun)']:['lo','低','var(--ok)'];
 const T8=TY.slice(1).map(x=>({...x,share:x.cnt*x.avg/totH,w:WIN.map(w=>({n:w.n,...expo(w,x.deg)}))}));
 const ex=x=>Math.max(...x.w.map(y=>y.e));
-const wtx=y=>y.c<=0?'背風':(y.e<0.05?'迎風但被'+y.b.object.userData.name+'擋':(y.b?'迎風，部分被'+y.b.object.userData.name+'擋':'直接迎風'));
+const wtx=y=>y.c<=0?'背風':(y.e<0.05?'迎風但被'+y.b.name+'擋':(y.b?'迎風，部分被'+y.b.name+'擋':'直接迎風'));
 $('t8c').innerHTML=T8.map(x=>{const L=lvl(ex(x));return `<div class="card"><h3>${x.n}<small>${x.cnt}次・平均${Math.floor(x.avg)}時${Math.round(x.avg%1*60)}分</small></h3><div class="row"><span>佔八號總時數</span><span class="num">${Math.round(x.share*100)}%</span></div><div class="bar"><i style="width:${x.share*100}%;background:var(--wind)"></i></div>${x.w.map(y=>`<div class="row"><span>${y.n}</span><span>${wtx(y)}</span></div>`).join('')}<div class="row"><span>29H 受風程度</span><span style="color:${L[2]};font-weight:900">${L[1]}</span></div></div>`;}).join('');
 const sh=k=>Math.round(T8.filter(x=>lvl(ex(x))[0]===k).reduce((a,x)=>a+x.share,0)*100);
 $('t8f').innerHTML=`簡易迎風估算（只計迎風角度和遮擋，按懸掛時數加權）：約 <b>${sh('lo')}%</b> 時間低、<b>${sh('md')}%</b> 中、<b>${sh('hi')}%</b> 高。這個估算未計角隅加速和下沖氣流，只代表方向和遮擋，不代表風力大小。`;
@@ -519,7 +488,7 @@ function fan(){const f=FLS[+$('fl').value];$('flv').textContent=f+'樓';const W2
  s+=`<text x="0" y="-206" text-anchor="middle" style="fill:var(--sun);font-weight:800">N</text><text x="208" y="4">E</text><text x="0" y="216" text-anchor="middle">S</text><text x="-214" y="4">W</text>`;
  s+=`<text x="4" y="-52">100m</text><text x="4" y="-102">300m</text><text x="4" y="-152">600m</text>`;
  const rs=d=>d<=100?d/100*50:d<=300?50+(d-100)/200*50:d<=600?100+(d-300)/300*50:Math.min(200,150+(d-600)/400*50);
- for(let a=0;a<360;a+=5){const v=fromV(a);const w=W2.find(w=>v.dot(w.nv)>0.17);if(!w)continue;const h=hit(w.p,v,1000);const d=h?h.distance:1000;seg.push({a,d,n:h?h.object.userData.name:null});
+ for(let a=0;a<360;a+=5){const v=fromV(a);const w=W2.find(w=>dot(v,w.nv)>0.17);if(!w)continue;const h=hit(w.p,v,1000);const d=h?h.distance:1000;seg.push({a,d,n:h?h.name:null});
   const r=rs(d),a1=(a-2.5)*R,a2=(a+2.5)*R,col=d<100?'var(--risk)':d<300?'var(--sun)':'var(--wind)';
   s+=`<path d="M0 0 L${Math.sin(a1)*r} ${-Math.cos(a1)*r} A${r} ${r} 0 0 1 ${Math.sin(a2)*r} ${-Math.cos(a2)*r}Z" fill="${col}" opacity=".85"/>`;}
  s+=`<circle r="6" fill="var(--ink)"/>`;$('fan').innerHTML=s;
@@ -528,7 +497,35 @@ function fan(){const f=FLS[+$('fl').value];$('flv').textContent=f+'樓';const W2
 }
 $('fl').addEventListener('input',fan);fan();
 const vN=hit(WIN[0].p,WIN[0].nv,1500);
-if(vN)$('h7').textContent=`客廳窗正前方（向西）約${Math.round(vN.distance)}米便是${vN.object.userData.name}`;
+if(vN)$('h7').textContent=`客廳窗正前方（向西）約${Math.round(vN.distance)}米便是${vN.name}`;
+
+// ---- 3D model
+try{
+const [THREE,{OrbitControls},{CSS2DRenderer,CSS2DObject}]=await LIB;const V=a=>new THREE.Vector3(...a),CEN=new THREE.Vector3(-30,0,10);
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const lr=new CSS2DRenderer({element:$('lbl')});
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,1,6000);cam.position.set(210,230,300);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.target.set(-20,50,0);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.48;ctl.minDistance=120;ctl.maxDistance=1600;
+function tag(text,cls,x,y,z){const e=document.createElement('div');e.className='tag '+(cls||'');e.textContent=text;const o=new CSS2DObject(e);o.position.set(x,y,z);scene.add(o);return o;}
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),new THREE.MeshStandardMaterial({color:0x34433a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const mT=new THREE.MeshStandardMaterial({color:0xe6e1d6,roughness:.85}),m3=new THREE.MeshStandardMaterial({color:0xf2b766,roughness:.8}),mO=new THREE.MeshStandardMaterial({color:0xaab4bd,roughness:.9});
+for(const b of SITE){const h=b.t-b.b;if(h<2||b.r.length<3)continue;
+ let g;try{g=new THREE.ExtrudeGeometry(new THREE.Shape(b.r.map(([x,z])=>new THREE.Vector2(x,-z))),{depth:h,bevelEnabled:false});}catch(e){continue;}
+ g.rotateX(-Math.PI/2);const tid=TID[b.id];const me=new THREE.Mesh(g,tid==='3'?m3:tid?mT:mO);me.position.y=Math.max(0,b.b);me.castShadow=me.receiveShadow=true;scene.add(me);
+ if(tid){let cx=0,cz=0;for(const [x,z] of b.r){cx+=x;cz+=z;}tag(tid+'座','',cx/b.r.length,b.t+6,cz/b.r.length);}}
+const mH=new THREE.MeshBasicMaterial({color:0xe5484d});
+for(const w of WIN){const b=new THREE.Mesh(new THREE.BoxGeometry(.8,3,2.3),mH);b.position.set(...w.p);scene.add(b);}
+tag('29H','h',-9,winY(29)+8,-11);tag('N','n',CEN.x,4,-330);
+scene.add(new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(CEN.x,2,-230),90,0xf29a1f,24,14));
+const hemi=new THREE.HemisphereLight(0xcfe3ff,0x3a4a3a,.8);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d6,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-450,right:450,top:450,bottom:-450,near:10,far:2400});sun.shadow.bias=-0.0006;sun.target.position.copy(CEN);scene.add(sun,sun.target);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(16,24,16),new THREE.MeshBasicMaterial({color:0xffc24a}));scene.add(ball);
+const pathGeo=new THREE.BufferGeometry();const path=new THREE.Line(pathGeo,new THREE.LineDashedMaterial({color:0xf29a1f,dashSize:12,gapSize:8}));scene.add(path);
 
 // particles & controls
 const NP=700,pp=new Float32Array(NP*3),pgeo=new THREE.BufferGeometry();const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -536,7 +533,6 @@ for(let i=0;i<NP;i++){pp[i*3]=CEN.x+rnd(-450,450);pp[i*3+1]=rnd(25,180);pp[i*3+2
 pgeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
 const parts=new THREE.Points(pgeo,new THREE.PointsMaterial({color:0x5ad1e6,size:5,transparent:true,opacity:.85}));scene.add(parts);
 const warr=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),140,0x5ad1e6,40,24);scene.add(warr);
-let si=1,t=900,playing=false;
 const sky0=new THREE.Color(0x0b1626),skyL=new THREE.Color(0xf0a868),skyH=new THREE.Color(0x8ec3ee);
 const seg=(id,arr,get,set)=>{$(id).innerHTML=arr.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===get()}">${x.n}</button>`).join('');$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);for(const x of $(id).children)x.setAttribute('aria-pressed',x===b);setSeason();update();});};
 seg('seasons',SEASONS,()=>si,v=>si=v);seg('ty',TY,()=>ti,v=>ti=v);
@@ -545,10 +541,10 @@ const toggle=()=>{playing=!playing;$('play').textContent=playing?'暫停':'播�
 $('play').addEventListener('click',toggle);
 $('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen().catch(()=>{});}catch(e){}});
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle();}if(e.key==='f'||e.key==='F')$('fs').click();});
-function setSeason(){const s=SEASONS[si],pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(s.doy,m);if(sp.alt>0)pts.push(CEN.clone().addScaledVector(sp.v,520));}
- pathGeo.setFromPoints(pts);path.computeLineDistances();const wv=fromV(wdeg());warr.setDirection(wv.clone().negate());warr.position.copy(CEN).addScaledVector(wv,520).setY(200);}
+function setSeason(){const s=SEASONS[si],pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(s.doy,m);if(sp.alt>0)pts.push(CEN.clone().addScaledVector(V(sp.v),520));}
+ pathGeo.setFromPoints(pts);path.computeLineDistances();const wv=V(fromV(wdeg()));warr.setDirection(wv.clone().negate());warr.position.copy(CEN).addScaledVector(wv,520).setY(200);}
 function update(){const s=SEASONS[si],sp=sunPos(s.doy,t);$('t').value=t;$('tm').textContent=hm(t);const up=sp.alt>0;
- ball.visible=up;ball.position.copy(CEN).addScaledVector(sp.v,520);sun.position.copy(CEN).addScaledVector(sp.v,900);
+ ball.visible=up;ball.position.copy(CEN).addScaledVector(V(sp.v),520);sun.position.copy(CEN).addScaledVector(V(sp.v),900);
  sun.intensity=up?2.8*Math.min(1,Math.sin(sp.alt)*3):0;hemi.intensity=up?.55+.4*Math.min(1,Math.sin(sp.alt)*2):.25;
  const k=Math.min(1,Math.max(0,sp.alt/(30*R)));scene.background=up?skyL.clone().lerp(skyH,k):sky0;
  const st=WIN.map(w=>`<span class="dot ${lit(w,sp)?'on':''}"></span>${w.n}${lit(w,sp)?'直射':'無直射'}`).join('　');
@@ -556,11 +552,12 @@ function update(){const s=SEASONS[si],sp=sunPos(s.doy,t);$('t').value=t;$('tm').
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(playing){t+=dt*110;if(t>=1200){t=1200;playing=false;$('play').textContent='播放';}update();}
- const wv=fromV(wdeg()),to=wv.clone().negate(),pe=new THREE.Vector3(-wv.z,0,wv.x),spd=ti?170:60,a=pgeo.attributes.position.array;
+ const wv=V(fromV(wdeg())),to=wv.clone().negate(),pe=new THREE.Vector3(-wv.z,0,wv.x),spd=ti?170:60,a=pgeo.attributes.position.array;
  for(let i=0;i<NP;i++){let x=a[i*3]+to.x*spd*dt,z=a[i*3+2]+to.z*spd*dt;if(Math.abs(x-CEN.x)>460||Math.abs(z-CEN.z)>460){const r=rnd(-450,450);x=CEN.x+wv.x*440+pe.x*r;z=CEN.z+wv.z*440+pe.z*r;}a[i*3]=x;a[i*3+2]=z;}
  pgeo.attributes.position.needsUpdate=true;ctl.update();renderer.render(scene,cam);lr.render(scene,cam);requestAnimationFrame(frame);}
 const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();});ro.observe(stage);
-setSeason();update();requestAnimationFrame(frame);
+setSeason();update();clearTimeout(slow);$('load')?.remove();requestAnimationFrame(frame);
+}catch(e){clearTimeout(slow);fail('未能載入立體模型',e);}
 }
 </script>
 </body>
