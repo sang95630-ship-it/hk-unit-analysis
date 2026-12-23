@@ -181,7 +181,7 @@ body.mob{overflow:auto}
 /* loading failed: only the text panel, the sources panel and the retry message stay */
 .fail #msg{color:var(--ink2)}.fail :is(#side,#caseBar,#rail,#compass,#scale,#drag,#m3note,#sunbox,.vm,#auto,#reset,#theme,#fs,#fpH){display:none!important}.mob.fail #view{height:260px;min-height:0}.mob.fail #msg{top:120px}
 /* phone, single-unit tabs: headline and the three figures come before the 3D view */
-.mob #stage>h2{font-size:25px;line-height:1.3;margin:0;padding:10px 16px 0}.mob #stage>.figs{grid-template-columns:1.32fr 1fr .8fr;margin:8px 16px 10px;padding-top:10px;gap:0 12px}.mob #stage>.figs .n{font-size:26px}.mob #stage>.figs .n.t{font-size:22px;line-height:1.18}.mob #stage>.figs .n small{font-size:13px;margin-left:2px}.mob #stage>.figs .l{font-size:12.5px;margin-top:5px;line-height:1.4}.mob .figs~#view{height:48vh;min-height:300px}.mob .figs~#view #m3note{top:auto;bottom:12px;font-size:11px;line-height:1.4;padding:4px 8px;max-width:218px}
+.mob #stage>h2{font-size:25px;line-height:1.3;margin:0;padding:10px 16px 0}.mob #stage>.figs{grid-template-columns:1.32fr 1fr .8fr;margin:8px 16px 10px;padding-top:10px;gap:0 12px}.mob #stage>.figs .n{font-size:26px}.mob #stage>.figs .n.t{font-size:22px;line-height:1.18}.mob #stage>.figs .n small{font-size:13px;margin-left:2px}.mob #stage>.figs .l{font-size:12.5px;margin-top:5px;line-height:1.4}.mob .figs~#view{height:48vh;min-height:376px}.mob .figs~#view #m3note{top:auto;bottom:12px;font-size:11px;line-height:1.4;padding:4px 8px;max-width:218px}
 #sunS{display:block;min-height:3.5em;margin:0 0 8px;color:var(--ink)}
 #unitBar{display:flex;gap:6px;margin:0 0 12px}#unitBar select{flex:1;height:38px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);font:500 14px var(--sans);padding:0 4px 0 8px}
 #scBar{display:none;border:1px solid var(--ink)}#scBar button{border:0;background:transparent;font-size:13.5px;padding:0 9px;cursor:pointer;color:var(--ink2)}#scBar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -431,7 +431,9 @@ for(const [n,x,t,z,fu] of LBL)pin({at:[x,t+6,z],t:n,cls:'tiny',fu});
 const PL=C.PINLIFT||[96,58],pN=pin({at:[WN[0],HY,-WN[1]],lift:PL[0],c:'var(--risk)'}),pW=pin({at:[WW[0],HY,-WW[1]],lift:PL[1],c:'var(--risk)',cls:'l'});
 const pA=pin({at:[0,HY,0],lift:34,cls:'plain',c:'var(--windHi)'}),pS=pin({at:[0,HY,0],lift:30,cls:'plain l',c:'var(--windLo)'});
 function placePins(){const w=renderer.domElement.clientWidth||1920,h=renderer.domElement.clientHeight||1080,q=new T.Vector3(),nt=MU&&$('#m3note'),BX=nt&&nt.offsetWidth?[[nt.offsetLeft,nt.offsetTop,nt.offsetLeft+nt.offsetWidth,nt.offsetTop+nt.offsetHeight]]:[];   // small labels keep clear of the caption
- for(const p of MU?PINSM():PINS){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=(p.fu&&!FUT)||p.hide||q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>1490||y<96))||(mob&&(p===pA||p===pS));const ov=MU&&!off&&lapM(p,x,y,BX);p.e.style.opacity=off||ov?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;}}
+ for(const p of MU?PINSM():PINS){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=(p.fu&&!FUT)||p.hide||q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>1490||y<96))||(mob&&(p===pA||p===pS));const ov=MU&&!off&&lapM(p,x,y,BX);p.e.style.opacity=off||ov?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;
+  if(mob&&!MU&&(p===pN||p===pW)){const c=p.b.textContent+p.s.textContent;if(p.szk!==c){p.szk=c;p.ch=p.e.querySelector('.cap').offsetHeight;}const l=Math.round(Math.max(14,Math.min(p.lift,y-p.ch-6)));if(l!==p.lNow)p.e.style.setProperty('--lift',(p.lNow=l)+'px');}   // phone: shorter stems keep the window labels inside the view
+ }}
 
 // ---------- case UI ----------
 // rough wind level: every estimate at hand (2D, 3D, finer grids, other solver) has to fall on the same side of LT, else "uncertain"
