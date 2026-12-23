@@ -6,6 +6,7 @@ const S=await import(pathToFileURL(tmp)),J=f=>JSON.parse(fs.readFileSync(path.jo
 // hours on 春分, 夏至, 秋分, 冬至 as first published (2026-12-23). Change only when the geometry or window position of a unit is changed on purpose
 const REF={'yoho-3-29h':{'客廳窗':[1.3,4.9,1.3,0],'大睡房窗':[2.8,5.4,2.9,2.6]},'greenfields-2-5f':{'北窗':[0,2.8,0,0],'西窗':[1.5,5.1,1.5,1.8]},'hop-yick-7g':{'飄窗':[3.2,4.3,3.2,2.9],'廚房窗':[3.4,3.8,3.6,3.0]},'kingswood-12-24b':{'客廳窗':[0,1.2,0,0],'主人房窗':[0,0,0,0]}};
 let n=0;
+for(const [m,t] of [[599.7,'10:00'],[599.2,'09:59'],[330,'05:30']])if(S.hm(m)!==t)bad.push(`time of minute ${m}: ${S.hm(m)}, should be ${t}`);
 for(const u of J('units.json').units){const c=J(u.dir+'/unit.json').config,site=J(u.dir+'/site.json');
  if(!c.MULTI){const B=S.blockers(site),V=c.WNV||[[0,1],[-1,0]],N=c.WL||['北窗','西窗'],ref=REF[u.id];if(!ref){bad.push(`${u.id}: no recorded hours, add them to REF`);continue;}
   [[c.WN,V[0]],[c.WW,V[1]]].forEach(([p,v],i)=>S.SEASONS.forEach((s,k)=>{const h=S.day(B,S.win(p[0],p[1],c.HY,v),s.doy,c.LATLON).h;n++;if(h.toFixed(1)!==ref[N[i]][k].toFixed(1))bad.push(`${u.id} ${N[i]} ${s.n}: ${h.toFixed(2)}, recorded ${ref[N[i]][k]}`);}));continue;}

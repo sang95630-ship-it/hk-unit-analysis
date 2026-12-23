@@ -5,7 +5,7 @@ export const SEASONS=[{n:'春分',doy:79},{n:'夏至',doy:172},{n:'秋分',doy:2
 // about the 21st of each month; March, June, September and December are the four days above, so the month map and the season figures always agree
 export const MONTHS=[21,52,79,111,141,172,202,233,266,294,325,356];
 export const T0=330,T1=1200,STEP=5;   // 05:30 to 20:00, every 5 minutes
-export const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+export const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};   // whole minutes first, else 599.7 reads 09:60
 
 // NOAA solar position, Hong Kong time; v = unit vector towards the sun
 export function sunPos(doy,min,[lat,lon]){const g=2*Math.PI/365*(doy-1+(min/60-12)/24);

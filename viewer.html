@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>單位環境分析</title>
+<script>try{if(localStorage.getItem('hk-unit-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +24,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 </head>
 <body class="desk bare">
 <style>
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--bg);transform-origin:50% 50%}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);transform-origin:0 0}
 #view{position:absolute;inset:0}
 #view canvas{display:block;touch-action:none}
 #grain{position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -53,7 +54,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 <div id="view"><div id="grain"></div><div id="pins"></div>
 <svg id="compass" viewBox="-33 -33 66 66" aria-hidden="true"><circle r="30" fill="none" stroke="currentColor" stroke-opacity=".3"/><g id="cn"><path d="M0-26L6-4H-6Z" fill="currentColor"/><text y="22" text-anchor="middle" font-size="12" font-family="IBM Plex Mono" fill="currentColor">N</text></g></svg>
 <div id="scale"><i id="sb"></i><span id="sl">50 m</span></div>
-<div id="drag">⟲ 在模型上拖曳可旋轉視角</div><div id="m3note"></div>
+<div id="drag">⟲ <span class="d">在模型上拖曳可旋轉視角</span><span class="m">左右掃動可旋轉，兩指可放大</span></div><div id="m3note"></div>
 <div id="sunbox" role="group" aria-label="日照演示"><div class="sseg" id="sseg"></div>
 <div class="srow"><button class="tb" id="splay" type="button">播放</button><input type="range" id="st" min="330" max="1200" step="5" value="900" aria-label="時間"><b id="stm">15:00</b></div>
 <div id="sread"></div><div id="ssum"></div></div>
@@ -68,13 +69,13 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 .tb{height:36px;padding:0 14px;border:1px solid var(--rule);background:var(--btn);font-size:14px;font-family:var(--mono);cursor:pointer}
 .tb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vm{display:flex;margin-right:10px}.vm .tb+.tb{border-left:0}
-#sunbox{position:absolute;left:640px;bottom:150px;width:640px;z-index:9;background:var(--btn);border:1px solid var(--rule);padding:14px 16px;display:none;font-size:14px;color:var(--ink2)}
+#sunbox{position:absolute;left:max(592px,calc(50% - 320px));bottom:150px;width:min(640px,calc(100% - 1030px));z-index:9;background:var(--btn);border:1px solid var(--rule);padding:14px 16px;display:none;font-size:14px;color:var(--ink2)}
 .sseg{display:flex;border:1px solid var(--ink);margin-bottom:10px}.sseg button{flex:1;height:36px;border:0;background:transparent;font:inherit;color:var(--ink2);cursor:pointer}.sseg button+button{border-left:1px solid var(--ink)}.sseg button[aria-pressed=true]{background:#E0A12E;color:#1a1200;font-weight:700}
 .srow{display:flex;align-items:center;gap:12px}.srow input{flex:1;accent-color:#E0A12E;height:36px}.srow b{font-family:var(--mono);font-size:20px;color:var(--ink);min-width:3em}
 #sread{margin-top:8px;font-family:var(--mono);line-height:1.6}#sread .on{color:#C9811A;font-weight:700}#ssum{margin-top:4px;line-height:1.6}
 .mob #sunbox{position:static;width:auto;margin:0 12px 10px}
 #m3note{position:absolute;left:820px;top:96px;z-index:9;font-size:14px;color:var(--ink2);font-family:var(--mono);display:none;background:var(--btn);padding:6px 10px;border:1px solid var(--rule)}
-.mob #m3note{left:12px;top:12px}
+.mob #m3note{left:12px;top:12px}#m3note.wait{animation:late 0s .35s both}@keyframes late{from{visibility:hidden}to{visibility:visible}}
 #warn{position:absolute;left:72px;top:84px;margin:0;font-size:14px;line-height:1.5;color:var(--risk);z-index:20}.mob #warn{position:static;padding:4px 14px;font-size:12.5px;border-bottom:1px solid var(--rule)}
 </style>
 <header id="top"><div id="mark"><b id="mk"></b><span>單位環境分析</span></div>
@@ -120,7 +121,7 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 .rcap{font-size:12px;line-height:1.5;color:var(--ink3);text-align:center;margin:2px 0 0;font-family:var(--mono)}.rcap b{color:var(--ink);font-weight:500}
 .tabs{display:flex;gap:0;margin:12px 0 0;border:1px solid var(--rule);width:max-content}.tabs button{background:transparent;border:0;padding:8px 14px;font-size:13.5px;cursor:pointer;color:var(--ink2)}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #wsec{height:240px!important}#wsec,#wcmp{display:none;width:352px;height:222px;margin:10px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-#srcbox{position:absolute;right:56px;top:88px;width:560px;max-height:760px;overflow:auto;z-index:40;background:var(--bg);border:1px solid var(--ink);padding:20px 24px;font-size:14px;line-height:1.7;color:var(--ink2);display:none}#srcbox h3{font-size:15px;color:var(--ink);margin:0 0 6px;font-weight:500}#srcbox ul{margin:0 0 14px;padding-left:18px}#srcbox b{color:var(--ink);font-weight:500}
+#srcbox{position:absolute;right:56px;top:88px;width:560px;max-height:min(760px,calc(100% - 110px));overflow:auto;z-index:40;background:var(--bg);border:1px solid var(--ink);padding:20px 24px;font-size:14px;line-height:1.7;color:var(--ink2);display:none}#srcbox:focus{outline:0}#srcx{position:sticky;top:0;float:right;margin:-8px -10px 4px 12px;background:var(--bg)}#srcbox h3{font-size:15px;color:var(--ink);margin:0 0 6px;font-weight:500}#srcbox ul{margin:0 0 14px;padding-left:18px}#srcbox b{color:var(--ink);font-weight:500}
 #srcbox details{margin:0 0 14px;border:1px solid var(--rule);padding:6px 10px}#srcbox summary{cursor:pointer;color:var(--ink);font-weight:500}#rawT{overflow-x:auto}#rawT table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:6px 0}#rawT th,#rawT td{padding:2px 8px 2px 0;text-align:right;font-weight:400;white-space:nowrap}#rawT th:first-child,#rawT th:nth-child(2){text-align:left}#rawT thead th{color:var(--ink);border-bottom:1px solid var(--rule)}
 .mob #srcbox{position:fixed;left:8px;right:8px;top:60px;width:auto;max-height:80vh}
 .flowdash{stroke-dasharray:5 8;animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
@@ -158,16 +159,16 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 #chap button[aria-current=step]{color:var(--ink)}#chap button[aria-current=step] i{width:var(--pr,100%)}
 .arr{width:46px;border:0;background:transparent;cursor:pointer;font-size:20px;color:var(--ink2);font-family:var(--mono)}
 </style>
-<div id="srcbox" role="dialog" aria-label="資料來源與限制"><div id="srcin"></div></div>
+<div id="srcbox" role="dialog" aria-label="資料來源與限制" tabindex="-1"><button class="tb" id="srcx" type="button">關閉</button><div id="srcin"></div></div>
 <nav id="rail" aria-label="風向個案"><div id="chap"></div><button class="arr" id="prev" aria-label="上一個">←</button><button class="arr" id="next" aria-label="下一個">→</button></nav>
 <div id="msg" role="status">載入官方3D模型及模擬結果中…</div>
 </div>
 
 <style>
-body.mob{overflow:auto}
+body.mob{overflow:auto}#drag .m,.mob #drag .d{display:none}.mob #drag .m{display:inline}.mob #drag{left:12px;bottom:10px;font-size:12px;color:var(--ink2);pointer-events:none;text-shadow:0 0 3px var(--halo),0 0 6px var(--halo)}#drag.used,.mob #view:has(#m3note[style*=block]) #drag{display:none}
 .mob #stage{position:relative;left:auto;top:auto;width:100%;height:auto;transform:none!important;overflow:visible}
 .mob #view{position:relative;height:62vh;min-height:380px}
-.mob .scrimL,.mob .scrimR,.mob .scrimB,.mob #drag{display:none}
+.mob .scrimL,.mob .scrimR,.mob .scrimB{display:none}
 .mob #top{position:sticky;top:0;left:auto;right:auto;padding:0 14px;background:var(--bg);height:52px;border-bottom:1px solid var(--rule)}
 .mob #mark span{display:none}.mob #mark{display:none}.mob #top{justify-content:flex-end}.mob .tb{height:32px;padding:0 8px;font-size:12.5px;white-space:nowrap}.mob #tools{gap:5px}.mob .hm,.mob #fs{display:none}
 .mob #panel,.mob #side{position:relative;left:auto;top:auto;width:auto;bottom:auto;padding:22px 16px 0}
@@ -193,6 +194,15 @@ body.mob{overflow:auto}
 #cmpT{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}#cmpT td,#cmpT th{padding:0 2px;height:19px;text-align:right;font-weight:400;color:var(--ink2);white-space:nowrap}#cmpT th:first-child{text-align:left}
 #cmpT button{border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:inherit;line-height:1.25}#cmpT thead th{color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);height:36px;vertical-align:bottom;padding-bottom:3px}#cmpT i{font-style:normal;font-size:9px}
 #cmpT tbody tr{cursor:pointer}#cmpT tbody tr:hover{background:var(--btn)}#cmpT tr.on td,#cmpT tr.on th{background:var(--proj);color:var(--ink);font-weight:700}
+button,a,summary,select,.ms,.mm u{touch-action:manipulation}
+/* desktop panels scroll when the window is low; the narrow scroll bar sits outside the text */
+.desk #panel{display:flex;flex-direction:column;width:506px;overflow:hidden auto}.desk #panel>*{flex:none;width:490px}.desk .src{position:static;margin-top:auto;padding-top:14px}
+.desk #side{left:auto;right:42px;width:366px;overflow:hidden auto}.desk #side>*{max-width:352px}.desk #ring{margin-left:90px}.desk.multi #ring{margin-left:101px}
+.desk :is(#panel,#side)::-webkit-scrollbar{width:8px}.desk :is(#panel,#side)::-webkit-scrollbar-thumb{background:var(--rule);border-radius:4px}@supports not selector(::-webkit-scrollbar){.desk :is(#panel,#side){scrollbar-width:thin}}
+.short #top{top:14px}.short #warn{top:56px}.short #panel{top:88px;bottom:16px}.short #side{top:74px;bottom:16px}.short #srcbox{top:64px;max-height:calc(100% - 80px)}.short :is(#rail,.scrimB,.mk){display:none}
+.short #compass{bottom:20px}.short #scale{bottom:32px}.short #drag{left:592px;bottom:16px}.short #m3note{left:592px;top:70px;max-width:calc(100% - 1030px)}.short #sunbox{bottom:100px}
+.short h2{font-size:38px;margin-bottom:12px}.short .lede{font-size:16.5px;line-height:1.65;margin-bottom:16px}.short .figs{padding-top:12px;margin-bottom:16px}.short .fig .n{font-size:36px}.short .fig .n.t{font-size:30px}.short .notes{gap:9px}
+.short .gl{margin-bottom:4px}.short .seg{margin-bottom:9px}.short .seg button{height:36px}.short #ring,.short.multi #ring{width:132px;height:132px;margin-left:110px}.short .tabs{margin-top:8px}
 /* month map of direct sun: grid made by sun.js */
 #mon{display:none;margin:10px 0 6px;--mm0:color-mix(in srgb,var(--ink) 7%,var(--bg));--mm1:#C97F0A}[data-theme=dark] #mon{--mm1:#F2B03A}.monOn :is(#wnote,.spd){display:none}.multi.monOn :is(#ring,#rcap){display:none}
 .mm{display:grid;grid-template-columns:30px repeat(15,1fr) 32px;gap:1px;margin:0 0 9px;align-items:end;font-size:11px;line-height:11px;color:var(--ink3);font-variant-numeric:tabular-nums}.mm b{grid-column:span 5;font-size:13.5px;line-height:18px;font-weight:500;color:var(--ink)}.mm i{font-style:normal;white-space:nowrap}.mm i.r{text-align:right;color:var(--ink2)}.mm u{height:11px;background:color-mix(in srgb,var(--mm1) var(--p,0%),var(--mm0))}.mm u:hover,.mm u.on{outline:1.5px solid var(--ink)}
@@ -224,7 +234,7 @@ body.mob{overflow:auto}
 #fzT{position:absolute;left:16px;right:16px;top:12px;display:flex;align-items:center;gap:8px;z-index:1;pointer-events:none}#fzT>*{pointer-events:auto}#fzT b{font-weight:500;font-size:16px;margin-right:auto;pointer-events:none}#fzT button{min-width:44px;height:44px;border:1px solid var(--rule);background:var(--bg);font-size:15px;cursor:pointer;padding:0 10px}
 /* phone: hold-to-peek floor plan button */
 #fpH,#fpK{display:none}.mob #fpH{display:flex;position:fixed;right:14px;bottom:72px;z-index:61;width:60px;height:60px;border-radius:50%;border:0;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--ink);color:var(--bg);font-size:10.5px;line-height:1.2;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
-#fpH,#fpH *,#fpK,#fpK *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#fpH svg{pointer-events:none}.mob #fpH[aria-expanded=true]{background:var(--wind);color:#fff}.mob #fpH.off{visibility:hidden}
+#fpH,#fpH *,#fpK,#fpK *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#fpH svg{pointer-events:none}.mob #fpH[aria-expanded=true]{background:var(--wind);color:#fff}.mob #fpH.off,.srcOn #fpH{visibility:hidden}
 .mob #fpK.on{display:block;position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);padding:20px 16px;overflow:hidden}
 #fkT{font-size:26px;font-weight:300;line-height:1.25}#fkS{font-size:15px;color:var(--ink2);margin:4px 0 0;font-variant-numeric:tabular-nums}#fkP{width:min(100%,calc((100vh - 190px)*1160/1050));aspect-ratio:1160/1050;margin:14px auto 0;color:var(--ink3);font-size:14px}#fkP svg{display:block;width:100%;height:100%}
 #fkP .nm{font-size:29px;transform:translateY(-5px)}#fkP .nm.s{font-size:24px;transform:translateY(-4px)}#fkP .sm{font-size:20px}
@@ -235,6 +245,8 @@ body.mob{overflow:auto}
 .mob #caseBar{position:sticky;top:52px;z-index:25;background:var(--bg);padding:8px 12px 2px;border-bottom:1px solid var(--rule)}
 .mob #caseBar .gl{display:none}.mob #caseBar .seg{margin:0 0 6px}.mob #caseBar .seg button{height:38px;font-size:13px}
 .mob #caseBar .seg button::before{width:7px;height:7px;margin-right:4px}
+/* phone held sideways: bars scroll away with the page */
+@media (max-height:500px){.mob #top,.mob #caseBar{position:static}.mob #view,.mob .figs~#view{height:86vh;min-height:240px}}
 </style>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -273,8 +285,10 @@ document.title=TX.title;$('#mk').textContent=TX.mark;$('#h2').innerHTML=TX.h2;$(
 $('#notes').innerHTML=TX.notes+(UJ.links||[]).map(l=>`<div class="nt" style="--c:var(--ink)"><b>${l.label}</b><a href="${DIR+l.href}" target="_blank" rel="noopener">${l.text}</a></div>`).join('');
 textOn=true;document.body.classList.remove('bare');
 // sources panel works before (and without) the 3D scene
-$('#srcb').onclick=()=>{const o=$('#srcbox').style.display!=='block';$('#srcbox').style.display=o?'block':'none';$('#srcb').setAttribute('aria-expanded',o);};
-addEventListener('keydown',e=>{if(e.key==='Escape'){$('#srcbox').style.display='none';$('#srcb').setAttribute('aria-expanded',false);}});
+const srcOn=()=>$('#srcbox').style.display==='block',srcSet=(o,f=true)=>{$('#srcbox').style.display=o?'block':'none';document.body.classList.toggle('srcOn',o);$('#srcb').setAttribute('aria-expanded',o);if(f)(o?$('#srcbox'):$('#srcb')).focus({preventScroll:true});};
+$('#srcb').onclick=()=>srcSet(!srcOn());$('#srcx').onclick=()=>srcSet(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&srcOn())srcSet(false);});
+document.addEventListener('click',e=>{if(srcOn()&&!e.target.closest('#srcbox,#srcb'))srcSet(false,false);});
 // single-unit tabs: sunlight sentence and the first two figures are written by the code (sunText, ventText), never by hand; MAIN = index of the window shown large
 const MAIN=C.MAIN||0,W2=[MAIN,1-MAIN];
 if(!C.MULTI){$('#lede').insertAdjacentHTML('afterbegin','<span id="sunS">日照時段計算中…</span>');
@@ -285,12 +299,14 @@ let SL=null,SB=null,SST=null,SWIN=null;
 const SUNR=Promise.all([SITEQ,SUNQ]).then(([site,L])=>{SL=L;SB={1:L.blockers(site),2:L.blockers(site,true)};if(C.MULTI)return;
  SWIN=[[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,q,v])=>({name:n,...L.win(q[0],q[1],HY,v)}));SST=L.SEASONS.map(x=>Object.fromEntries(SWIN.map(w=>[w.name,L.day(SB[1],w,x.doy,LATLON)])));sunText();});SUNR.catch(()=>{});
 // stage scale / phone layout: no 3D needed
-const stage=$('#stage'),view=$('#view');let mob=false,S=1;
+const stage=$('#stage'),view=$('#view');let mob=false,S=1,SW=1920,SH=1080;
 function fitStage(){mob=innerWidth<900||innerHeight>innerWidth*1.1;document.body.classList.toggle('mob',mob);document.body.classList.toggle('desk',!mob);
  if(($('#h2').parentElement===stage)!==mob){(mob?$('#warn'):$('#kind')).after($('#h2'));(mob?$('#h2'):$('#lede')).after($('#figs'));}
  const cb=$('#caseBar'),sb=$('#sunbox');if(mob){if(cb.previousElementSibling!==$('#top'))$('#top').after(cb);if(sb.previousElementSibling!==cb)cb.after(sb);}else{if(cb.parentElement!==$('#side'))$('#side').prepend(cb);if(sb.previousElementSibling!==$('#m3note'))$('#m3note').after(sb);}
  if($('#msg'))(mob?$('#view'):stage).append($('#msg'));   // phone: the message sits inside the empty 3D area, not over the text
- S=mob?1:Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=mob?'':`translate(-50%,-50%) scale(${S})`;}
+ // desktop: designed for 1920 x 1080 and scaled to the window, but in a smaller window (laptops) not below about .8, or the text gets too small to read. The stage then has fewer design pixels: body.short = tighter layout, side panels scroll
+ const fit=Math.min(innerWidth/1920,innerHeight/1080);S=mob?1:fit>=.78?fit:Math.max(fit,Math.min(.82,innerWidth/1480));SW=mob?0:innerWidth/S;SH=mob?0:innerHeight/S;document.body.classList.toggle('short',!mob&&S>fit);
+ stage.style.width=mob?'':SW+'px';stage.style.height=mob?'':SH+'px';stage.style.transform=mob?'':`scale(${S})`;}
 fitStage();addEventListener('resize',fitStage);
 await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r));setTimeout(r,120);});   // let the text be painted before the heavy work (the timer covers hidden tabs)
 // multi-unit tab (config.MULTI = file name): one scene, unit/floor/scenario are switched in place. HY stays the cut & 2D-slice height; UH = window height of the selected unit
@@ -329,9 +345,9 @@ const cam=new T.OrthographicCamera(-1,1,1,-1,-2000,4000);
 const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.47;ctl.minZoom=.5;ctl.maxZoom=4;ctl.target.set(WN[0]-10,Math.max(22,HY*.5),-WN[1]+8);
 const az0=(C.AZ0??200)*Math.PI/180,el0=56*Math.PI/180;cam.position.set(ctl.target.x+Math.sin(az0)*Math.cos(el0)*900,ctl.target.y+Math.sin(el0)*900,ctl.target.z-Math.cos(az0)*Math.cos(el0)*900);
 let SPAN=500;
-function layout(){const w=mob?view.clientWidth:1920,h=mob?view.clientHeight:1080;
+function layout(){const w=mob?view.clientWidth:SW,h=mob?view.clientHeight:SH;renderer.domElement.style.touchAction=mob?'pan-y':'none';   // phone: a finger moving up or down scrolls the page, sideways turns the model
  renderer.setPixelRatio(Math.min(2,devicePixelRatio*S));renderer.setSize(w,h);
- const span=mob?SPAN*.75:SPAN,a=w/h;cam.left=-span/2;cam.right=span/2;cam.top=span/2/a;cam.bottom=-span/2/a;
+ const a=w/h,half=mob?SPAN*.375:SPAN*9/32*a;cam.left=-half;cam.right=half;cam.top=half/a;cam.bottom=-half/a;   // desktop: same height in metres on every window shape
  if(!mob)cam.setViewOffset(w,h,-110,10,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();try{const pr=renderer.getPixelRatio();lmat.resolution.set(w*pr,h*pr);lmat.linewidth=(mob?3.4:2.6)*pr;}catch(e){}}
 addEventListener('resize',layout);
 
@@ -429,7 +445,7 @@ function dashStep(dt){const c=CASES[ci],t=(c.deg+180)*Math.PI/180,dE=Math.sin(t)
   const f=Math.sin(Math.PI*Math.min(1,d.age/d.max));dO.position.set(d.e,0,-d.n);dO.rotation.set(0,th,0);dO.scale.set(Math.max(.01,d.len*f),1,.55);dO.updateMatrix();dash.setMatrixAt(i,dO.matrix);});dash.instanceMatrix.needsUpdate=true;}
 
 // slice plane + flow texture
-const SZ=2*HALF,WCV=1024,wcv=document.createElement('canvas');wcv.width=wcv.height=WCV;const wctx=wcv.getContext('2d');const wtex=new T.CanvasTexture(wcv);wtex.colorSpace=T.SRGBColorSpace;
+const SZ=2*HALF,WCV=1024,wcv=document.createElement('canvas');wcv.width=wcv.height=WCV;const wctx=wcv.getContext('2d');const wtex=new T.CanvasTexture(wcv);wtex.colorSpace=T.SRGBColorSpace;wtex.generateMipmaps=false;wtex.minFilter=T.LinearFilter;
 const sl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),M.slice);sl.rotation.x=-Math.PI/2;sl.position.set(CX,HY-.05,-CY);scene.add(sl);
 const fl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),new T.MeshBasicMaterial({map:wtex,transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.set(CX,HY+.1,-CY);scene.add(fl);
 if(!MU)for(const [x,z,w,d] of [[WN[0],-WN[1],...WBOX[0]],[WW[0],-WW[1],...WBOX[1]]]){const m=new T.Mesh(new T.BoxGeometry(w,3,d),M.win);m.position.set(x,HY,z);scene.add(m);}
@@ -443,9 +459,9 @@ function pin(o){const e=document.createElement('div');e.className='pin '+(o.cls|
 for(const [n,x,t,z,fu] of LBL)pin({at:[x,t+6,z],t:n,cls:'tiny',fu});
 const PL=C.PINLIFT||[96,58],pN=pin({at:[WN[0],HY,-WN[1]],lift:PL[0],c:'var(--risk)'}),pW=pin({at:[WW[0],HY,-WW[1]],lift:PL[1],c:'var(--risk)',cls:'l'});
 const pA=pin({at:[0,HY,0],lift:34,cls:'plain',c:'var(--windHi)'}),pS=pin({at:[0,HY,0],lift:30,cls:'plain l',c:'var(--windLo)'});
-function placePins(){const w=renderer.domElement.clientWidth||1920,h=renderer.domElement.clientHeight||1080,q=new T.Vector3(),nt=MU&&$('#m3note'),BX=nt&&nt.offsetWidth?[[nt.offsetLeft,nt.offsetTop,nt.offsetLeft+nt.offsetWidth,nt.offsetTop+nt.offsetHeight]]:[];   // small labels keep clear of the caption
- for(const p of MU?PINSM():PINS){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=(p.fu&&!FUT)||p.hide||q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>1490||y<96))||(mob&&(p===pA||p===pS));const ov=MU&&!off&&lapM(p,x,y,BX);p.e.style.opacity=off||ov?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;
-  if(mob&&!MU&&(p===pN||p===pW)){const c=p.b.textContent+p.s.textContent;if(p.szk!==c){p.szk=c;p.ch=p.e.querySelector('.cap').offsetHeight;}const l=Math.round(Math.max(14,Math.min(p.lift,y-p.ch-6)));if(l!==p.lNow)p.e.style.setProperty('--lift',(p.lNow=l)+'px');}   // phone: shorter stems keep the window labels inside the view
+function placePins(){const w=renderer.domElement.clientWidth||1920,h=renderer.domElement.clientHeight||1080,q=new T.Vector3(),nt=$('#m3note'),BX=nt&&nt.offsetWidth?[[nt.offsetLeft,nt.offsetTop,nt.offsetLeft+nt.offsetWidth,nt.offsetTop+nt.offsetHeight]]:[];   // small labels keep clear of the caption
+ for(const p of PINSM()){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=(p.fu&&!FUT)||p.hide||q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>w-430||y<96))||(mob&&(p===pA||p===pS));const ov=!off&&lapM(p,x,y,BX);p.e.style.opacity=off||ov?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;
+  if(mob&&!MU&&(p===pN||p===pW)){const c=p.b.textContent+p.s.textContent;if(p.chk!==c){p.chk=c;p.ch=p.e.querySelector('.cap').offsetHeight;}const l=Math.round(Math.max(14,Math.min(p.lift,y-p.ch-6)));if(l!==p.lNow)p.e.style.setProperty('--lift',(p.lNow=l)+'px');}   // phone: shorter stems keep the window labels inside the view
  }}
 
 // ---------- case UI ----------
@@ -503,7 +519,10 @@ function detail(){if(MU)return detailM();const cv=$('#det'),x=cv.getContext('2d'
   x.globalAlpha=.75;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();const an=Math.atan2(d-b,c2-a);x.beginPath();x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an-.5),d-9*Math.sin(an-.5));x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an+.5),d-9*Math.sin(an+.5));x.stroke();x.globalAlpha=1;}
  x.fillStyle=cssv('--risk');for(const [E2,N2] of [[WN[0],WN[1]],[WW[0],WW[1]]]){const [a,b]=toP(E2,N2);x.beginPath();x.arc(a,b,9,0,7);x.fill();}
  x.font='500 26px "Noto Sans TC",sans-serif';x.fillStyle=cssv('--ink');if(C.DETTOWER)for(const [t,E2,N2] of C.DETTOWER)x.fillText(t,toP(E2,N2)[0],toP(E2,N2)[1]);else for(const b of SITE){const t=TID[b.id];if(!t)continue;let cx=0,cz=0;for(const q of b.r){cx+=q[0];cz+=q[1];}cx/=b.r.length;cz/=b.r.length;const [px,py]=toP(cx,-cz);if(px>20&&px<Wd-20&&py>20&&py<Hd-20)x.fillText(t,px,py);}
- x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];x.fillText(WL[0]+' '+LV[lvl(c,0)],toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+' '+LV[lvl(c,1)],toP(...DL[1])[0],toP(...DL[1])[1]);}
+ x.fillStyle=cssv('--risk');x.font='700 25px "IBM Plex Mono","Noto Sans TC",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];
+ // label with a light outline and a line to its window, readable on every shade of the map
+ [WN,WW].forEach((q,i)=>{const t=WL[i]+' '+LV[lvl(c,i)],tw=x.measureText(t).width,[a,b]=toP(q[0],q[1]),p=toP(...DL[i]),tx=Math.max(4,Math.min(Wd-tw-4,p[0])),ty=Math.max(24,Math.min(Hd-8,p[1])),ex=a<tx?tx-5:a>tx+tw?tx+tw+5:a,ey=a<tx||a>tx+tw?ty-8:b<ty?ty-24:ty+6;
+  x.strokeStyle=cssv('--risk');x.lineWidth=1.5;x.beginPath();x.moveTo(a,b);x.lineTo(ex,ey);x.stroke();x.strokeStyle=cssv('--bg');x.lineWidth=7;x.lineJoin='round';x.strokeText(t,tx,ty);x.fillText(t,tx,ty);});}
 function maxPoint(){const c=CASES[ci];let best=[0,0,0],low=[9,0,0];for(let E2=-60;E2<=40;E2+=2)for(let N2=-60;N2<=80;N2+=2){if(solid(E2,N2))continue;const v=vel(E2,N2);if(!v)continue;const m=Math.hypot(v[0],v[1]);
   const near=NEAR.some(([a,b])=>Math.hypot(E2-a,N2-b)<34);if(near&&m>best[0])best=[m,E2,N2];if(near&&m<low[0])low=[m,E2,N2];}return [best,low];}
 // ---------- N-S section through 2/3座 ----------
@@ -559,29 +578,41 @@ function setCase(i){ci=(i+CASES.length)%CASES.length;const c=CASES[ci];root.styl
  if(MU){resetParts();P3=[];lgeo.instanceCount=0;applyScen();applyMode();setNote();ensure3();return;}
  const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?(C.ACCLAB||'窄縫／角隅加速'):'最強風位置','2D 示意');pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區','2D 示意');
  resetParts();P3=[];lgeo.instanceCount=0;applyMode();setNote();ensure3();}
-document.addEventListener('click',e=>{const b=e.target.closest('#sgM button,#sgT button,#chap button');if(b){setCase(+b.dataset.i);prog=0;}});
-$('#prev').onclick=()=>{setCase(ci-1);prog=0;};$('#next').onclick=()=>{setCase(ci+1);prog=0;};
-let auto=false,prog=0;$('#auto').onclick=()=>{auto=!auto;$('#auto').setAttribute('aria-pressed',auto);prog=0;};
+document.addEventListener('click',e=>{const b=e.target.closest('#sgM button,#sgT button,#chap button');if(b)pickCase(+b.dataset.i);});
+$('#prev').onclick=()=>pickCase(ci-1);$('#next').onclick=()=>pickCase(ci+1);
+// choosing a wind in the sunlight mode goes back to the wind picture, otherwise nothing would seem to happen
+function pickCase(i){if(sunMode)setSun(false);setCase(i);prog=0;}
+let auto=false,prog=0;const setAuto=o=>{auto=o;$('#auto').setAttribute('aria-pressed',o);prog=0;if(o&&sunMode)setSun(false);};$('#auto').onclick=()=>setAuto(!auto);
+// load a wind field as soon as the pointer or finger reaches its button
+document.addEventListener('pointerover',e=>{const b=e.target.closest('#sgM button,#sgT button,#chap button');if(b)w3get(CASES[+b.dataset.i].deg);});
 const V0={p:cam.position.clone(),t:ctl.target.clone(),z:cam.zoom};let tween=null;
+// a view the visitor has turned or zoomed stays when the wind changes; the reset button, another unit or another mode bring back the standard view. A touch that becomes a page scroll (pointercancel) does not count
+let held=false,held0=null;ctl.addEventListener('start',()=>{held0=[held,tween];held=true;tween=null;});ctl.addEventListener('end',()=>{if(held)$('#drag').classList.add('used');});
+renderer.domElement.addEventListener('pointercancel',()=>{if(held0)[held,tween]=held0;},true);
+let onScreen=true;new IntersectionObserver(e=>{onScreen=e[e.length-1].isIntersecting;}).observe(view);
 $('#reset').onclick=()=>goView();
 $('#compass').style.cursor='pointer';$('#compass').addEventListener('click',()=>$('#reset').click());
 $('#sdays').textContent=CLIM.days.toLocaleString();
-$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';mats();setCase(ci);};
+$('#theme').onclick=()=>{const t=root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('hk-unit-theme',t);}catch(e){}mats();setCase(ci);};   // remembered for the other tabs and the next visit; index.html follows
 $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('select'))return;if(e.key==='ArrowRight'){setCase(ci+1);prog=0;}if(e.key==='ArrowLeft'){setCase(ci-1);prog=0;}if(e.key===' '){e.preventDefault();$('#auto').click();}if(e.key==='f'||e.key==='F')$('#fs').click();});
+document.addEventListener('fullscreenchange',()=>{$('#fs').textContent=document.fullscreenElement?'退出全螢幕':'全螢幕';});
+// shortcuts: left / right = wind, space = auto play, F = full screen. Browser shortcuts (Ctrl+F, Alt+left), sliders and the button in focus keep their own keys
+addEventListener('keydown',e=>{const k=e.key,on=q=>!!(e.target.closest&&e.target.closest(q));if(e.ctrlKey||e.metaKey||e.altKey||on('select,input,textarea'))return;if(k==='ArrowRight')pickCase(ci+1);if(k==='ArrowLeft')pickCase(ci-1);if(k===' '&&!on('button,a,summary')){e.preventDefault();$('#auto').click();}if(k==='f'||k==='F')$('#fs').click();});
 
 // ---------- particles (on slice) ----------
-const NP=reduce?0:1400,TRAIL=10,WR=HALF-4;let PARTS=[];
+const NP=reduce?0:matchMedia('(max-width:900px)').matches?800:1400,TRAIL=5,WR=HALF-4;let PARTS=[];
 const toC=(E2,N2)=>[(E2-(CX-HALF))/SZ*WCV,((CY+HALF)-N2)/SZ*WCV];
 function spawnAny(p){for(let k=0;k<30;k++){p.x=CX+(Math.random()*2-1)*WR;p.y=CY+(Math.random()*2-1)*WR;if(!solid(p.x,p.y)&&vel(p.x,p.y))break;}p.age=0;p.max=160+Math.random()*260;p.h=[];}
 function spawnUp(p){const t=(CASES[ci].deg)*Math.PI/180,uE=Math.sin(t),uN=Math.cos(t),s=(Math.random()*2-1)*WR;p.x=CX+uE*(WR-2)+(-uN)*s;p.y=CY+uN*(WR-2)+uE*s;p.x=Math.max(CX-WR,Math.min(CX+WR,p.x));p.y=Math.max(CY-WR,Math.min(CY+WR,p.y));p.age=0;p.max=220+Math.random()*260;p.h=[];}
 function resetParts(){PARTS=[...Array(NP)].map(()=>{const p={};spawnAny(p);p.age=Math.random()*p.max;return p;});wctx.clearRect(0,0,WCV,WCV);if(reduce)drawStatic();wtex.needsUpdate=true;}
 const WB=[0,1,2].map(()=>[[],[],[]]);
-function stepWind(){const sp=1.1,c=CASES[ci];
- for(const p of PARTS){const v=vel(p.x,p.y);p.age++;if(!v||p.age>p.max||solid(p.x,p.y)){spawnAny(p);continue;}const m=Math.hypot(v[0],v[1]);if(m<.01){spawnAny(p);continue;}
+let windT=0;
+// 30 steps a second on every screen: same speed on 60 and 120 Hz, and light enough for phones
+function stepWind(dt){windT+=dt;if(windT<.031)return;windT=0;const sp=2.2,c=CASES[ci];
+ for(const p of PARTS){const v=vel(p.x,p.y);p.age+=2;if(!v||p.age>p.max||solid(p.x,p.y)){spawnAny(p);continue;}const m=Math.hypot(v[0],v[1]);if(m<.01){spawnAny(p);continue;}
   const nx=p.x+v[0]*sp,ny=p.y+v[1]*sp;if(Math.abs(nx-CX)>WR||Math.abs(ny-CY)>WR){spawnUp(p);continue;}const q=toC(nx,ny);p.h.push(q[0],q[1],m<.6?0:m>1.15?2:1);if(p.h.length>TRAIL*3)p.h.splice(0,3);p.x=nx;p.y=ny;}
  for(const a of WB)for(const b of a)b.length=0;
- for(const p of PARTS){const h=p.h,n=h.length/3;for(let i=1;i<n;i++){const age=n-1-i,ab=age<3?0:age<6?1:2;WB[h[i*3+2]][ab].push(h[i*3-3],h[i*3-2],h[i*3],h[i*3+1]);}}
+ for(const p of PARTS){const h=p.h,n=h.length/3;for(let i=1;i<n;i++){const age=n-1-i,ab=age<2?0:age<3?1:2;WB[h[i*3+2]][ab].push(h[i*3-3],h[i*3-2],h[i*3],h[i*3+1]);}}
  wctx.clearRect(0,0,WCV,WCV);wctx.lineWidth=2.6;wctx.lineCap='round';const AL=[1,.55,.22],COL=[c.c[1],c.c[0],c.c[2]];
  for(let k=0;k<3;k++)for(let ab=0;ab<3;ab++){const b=WB[k][ab];if(!b.length)continue;wctx.globalAlpha=AL[ab];wctx.strokeStyle=COL[k];wctx.beginPath();for(let i=0;i<b.length;i+=4){wctx.moveTo(b[i],b[i+1]);wctx.lineTo(b[i+2],b[i+3]);}wctx.stroke();}
  wctx.globalAlpha=1;wtex.needsUpdate=true;}
@@ -591,8 +622,9 @@ function drawStatic(){const c=CASES[ci];wctx.clearRect(0,0,WCV,WCV);wctx.lineWid
 // ---------- 3D wind (D3Q19 LBM, time-averaged) ----------
 let mode3=true;const W3={};
 const hasS2=c=>!!MU&&T3.has(c.deg+'s2'),scNow=c=>SC===2&&hasS2(c)?2:1;
-async function load3(c){const tg=scNow(c)===2?c.deg+'s2':c.deg;c.ws=c.ws||{};if(c.ws[tg]!==undefined)return c.w3=c.ws[tg];c.w3=undefined;const m3=await load3f(c,tg);c.ws[tg]=m3;if(scNow(c)===(tg===c.deg?1:2))c.w3=m3;return m3;}
-async function load3f(c,tg){if(!T3.has(tg))return null;
+async function load3(c){const tg=scNow(c)===2?c.deg+'s2':c.deg;c.ws=c.ws||{};if(c.ws[tg]!==undefined)return c.w3=c.ws[tg];c.w3=undefined;const m3=await w3get(tg);c.ws[tg]=m3;if(scNow(c)===(tg===c.deg?1:2))c.w3=m3;return m3;}
+const w3get=tg=>{if(!T3.has(tg))return Promise.resolve(null);return W3[tg]=W3[tg]||load3f(tg).then(m=>{if(!m)delete W3[tg];return m;});};   // one request per direction
+async function load3f(tg){
  try{const m=await fetch(`${DIR}w3d_${tg}.json`).then(r=>r.json());const b=Uint8Array.from(atob(m.b64),ch=>ch.charCodeAt(0)).buffer;delete m.b64;m.p=remap(m.p);const n=m.G*m.G*m.L*3;
   m.q=new Int8Array(b,0,n);m.s=new Int8Array(b,n,m.secNN*m.secNZ*2);if(m.sb64){m.f=Int8Array.from(atob(m.sb64),ch=>{const x=ch.charCodeAt(0);return x>127?x-256:x;});delete m.sb64;}return m;}catch(e){return null;}}
 function vel3(m,E,N,H){const fx=(E-m.x0)/m.step,fy=(N-m.y0)/m.step,fz=(H-m.h0)/m.step,G=m.G;if(fx<0||fy<0||fz<0||fx>G-1||fy>G-1||fz>m.L-1)return null;
@@ -625,15 +657,16 @@ function step3(dt){const c=CASES[ci],m=c.w3;if(!m)return;const h=Math.min(dt,.03
    lpos[j]=tr[a];lpos[j+1]=tr[a+1];lpos[j+2]=tr[a+2];lpos[j+3]=tr[b];lpos[j+4]=tr[b+1];lpos[j+5]=tr[b+2];
    lcol[j]=bgC.r+(cc.r-bgC.r)*f0;lcol[j+1]=bgC.g+(cc.g-bgC.g)*f0;lcol[j+2]=bgC.b+(cc.b-bgC.b)*f0;lcol[j+3]=bgC.r+(cc.r-bgC.r)*f1;lcol[j+4]=bgC.g+(cc.g-bgC.g)*f1;lcol[j+5]=bgC.b+(cc.b-bgC.b)*f1;o++;}}
  lgeo.instanceCount=o;IP.needsUpdate=true;IC.needsUpdate=true;}
-function applyMode(){if(sunMode)return;const c=CASES[ci],has=!!c.w3,show3=mode3&&has;if(!show3)document.querySelectorAll('.spd i').forEach((e,i)=>e.style.background=MU?`var(${['--windLo','--wind','--windHi'][i]})`:'');else reset3c();sl.visible=fl.visible=!show3;lines3.visible=show3;
+function applyMode(){if(sunMode)return;const c=CASES[ci],has=!!c.w3,show3=mode3&&c.w3!==null;   // undefined = still loading: keep the 3D picture, do not flash the slice
+ if(!show3)document.querySelectorAll('.spd i').forEach((e,i)=>e.style.background=MU?`var(${['--windLo','--wind','--windHi'][i]})`:'');else reset3c();sl.visible=fl.visible=!show3;lines3.visible=show3;
  M.ghost.opacity=show3?.5:.18;M.edgeG.opacity=show3?.25:.12;
  document.querySelectorAll('.vm .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v!=='S'&&(b.dataset.v==='3')===mode3));
- const n=$('#m3note');if(MU&&!show3){n.style.display='block';n.textContent=C.SLICENOTE;}else if(mode3&&!has){n.style.display='block';n.textContent=`這個風向的立體模擬未載入，暫以${Math.round(HY)}米高的切面顯示`;}else n.style.display='none';}
+ const n=$('#m3note'),wait=mode3&&c.w3===undefined;n.classList.toggle('wait',wait);if(wait){n.style.display='block';n.textContent='立體風場載入中…';}else if(MU&&!show3){n.style.display='block';n.textContent=C.SLICENOTE;}else if(mode3&&!has){n.style.display='block';n.textContent=`這個風向的立體模擬未載入，暫以${Math.round(HY)}米高的切面顯示`;}else n.style.display='none';}
 document.querySelectorAll('.vm .tb').forEach(b=>b.onclick=()=>{if(b.dataset.v==='S')return;mode3=b.dataset.v==='3';if(!sunMode){applyMode();if(MU){detail();section();noteM();}goView();}});
 function view3(c){if(MU)return viewM();const ad=(a,b)=>Math.abs(((a-b)%360+540)%360-180);const a1=(c.deg+90)%360,a2=(c.deg+270)%360,az=(ad(a1,300)<=ad(a2,300)?a1:a2)*Math.PI/180,el=40*Math.PI/180,t=new T.Vector3(WN[0]-8,Math.max(22,HY*.5),-WN[1]+8);
  return {p:new T.Vector3(t.x+Math.sin(az)*Math.cos(el)*900,t.y+Math.sin(el)*900,t.z-Math.cos(az)*Math.cos(el)*900),t,z:1.0};}
-function goView(){const c=CASES[ci],v=MU?viewM():mode3&&c.w3?view3(c):V0;tween={t:0,p:cam.position.clone(),q:ctl.target.clone(),z:cam.zoom,to:v};}
-async function ensure3(){const c=CASES[ci],k0=SC;await load3(c);if(CASES[ci]!==c||SC!==k0)return;reset3();applyMode();section();setNote();goView();}
+function goView(){held=false;const c=CASES[ci],v=MU?viewM():mode3&&c.w3?view3(c):V0;tween={t:0,p:cam.position.clone(),q:ctl.target.clone(),z:cam.zoom,to:v};}
+async function ensure3(){const c=CASES[ci],k0=SC;await load3(c);if(CASES[ci]!==c||SC!==k0)return;reset3();applyMode();section();setNote();if(!held)goView();}
 
 // ---------- sun (NOAA solar position, LATLON) ----------
 let sunMode=false;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -662,11 +695,11 @@ function sunPath(){const pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(SEA
 function sunUpd(){const s=SEAS[si],sp=sunPos(s.doy,stt),up=sp.alt>0;$('#st').value=stt;$('#stm').textContent=shm(stt);
  sball.visible=up;sball.position.copy(SCEN).addScaledVector(sp.q,430);sunL.position.copy(SCEN).addScaledVector(sp.q,900);sunL.intensity=up?1.9*Math.min(1,Math.sin(sp.alt)*3):0;
  $('#sread').innerHTML=`${s.n} ${shm(stt)}・太陽 ${up?`方位 ${Math.round(sp.az/SR)}°・仰角 ${Math.round(sp.alt/SR)}°`:'已落山'}<br>`+SWIN.map(w=>SL.lit(SB[FUT?2:1],w,sp)?`<span class="on">● ${w.name}直射</span>`:`○ ${w.name}無直射`).join('　');}
-function setSun(on){sunMode=on;if(on)sunInit();if(sunG)sunG.visible=on;bldG.visible=!on;applyScen();$('#sunbox').style.display=on?'block':'none';
+function setSun(on){sunMode=on;if(on){sunInit();if(auto)setAuto(false);}if(sunG)sunG.visible=on;bldG.visible=!on;applyScen();$('#sunbox').style.display=on?'block':'none';
  if(on){sl.visible=fl.visible=lines3.visible=dash.visible=arrow.visible=false;$('#m3note').style.display='block';$('#m3note').textContent='日照：NOAA 太陽位置公式，假設全日晴天，與窗面夾角少於約12°不計';if(MU)sstM();sunPath();sunUpd();
   const t=tabNow();if('PSC'.includes(t)){tab0=t;pickTab(tabBtn('Y'));}}   // the wind drawings mean little here: show the month map instead, and put the old drawing back afterwards
  else{dash.visible=arrow.visible=true;applyMode();if(tab0&&tabNow()==='Y')pickTab(tabBtn(tab0));tab0=null;}}
-document.querySelectorAll('.vm .tb').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;document.querySelectorAll('.vm .tb').forEach(x=>x.setAttribute('aria-pressed',x===b));if(v==='S'){if(!sunMode)setSun(true);}else if(sunMode)setSun(false);}));
+document.querySelectorAll('.vm .tb').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.v;document.querySelectorAll('.vm .tb').forEach(x=>x.setAttribute('aria-pressed',x===b));if(v==='S'){if(!sunMode)setSun(true);}else if(sunMode)setSun(false);if(mob&&!onScreen)view.scrollIntoView({behavior:reduce?'auto':'smooth'});}));   // phone: the buttons stay on screen, the picture may not
 
 // ---------- multi-unit tab (config.MULTI): selector, comparison table, scenario switch ----------
 const RN={L:'客廳',B1:'睡房1',B2:'睡房2'},WK=['L','B1','B2'],TDEG=[45,135,225,315],SDEG=[215,180];
@@ -725,10 +758,10 @@ function noteM(){const c=CASES[ci],sc=FUT?2:1,l=WK.map(k=>lvlM(c.deg,k,sc)),b=WK
  $('#wnote').innerHTML=`<b>${c.full}</b>${c.g==='T'?`約佔八號風球總時數 ${c.share}%`:c.sub}。<br>${FL}樓${FUT?'由現況到日後':'窗前'}：${WK.map((k,i)=>`${RN[k]} ${FUT?LV[b[i]]+'→':''}<b>${LV[l[i]]}</b>`).join('、')}。${mix?UNSURE:''}${hd?HEAD:''}${c.g==='T'?SAFE:''}`;
  pN.set('客廳 '+LV[l[0]],`${FL}樓・${why('L')}`);pW.set(`睡房 ${l[1]===l[2]?LV[l[1]]:LV[l[1]]+'／'+LV[l[2]]}`,'睡房1／睡房2');capM();}
 function rawM(){const cv=Object.keys(MU.conv||{});rawRows(['風向','窗',`3D ${FL}樓`,'2D 20樓',...cv.map(x=>`3D ${x.split('|')[1].replace('m','')} 米格距`),'分級'],CASES.flatMap(c=>WK.map(k=>[c.full,RN[k],(w3v(c.deg)||{})[k],((MU.w2[c.deg]||{})[UN]||{})[k],...cv.map(x=>+x.split('|')[0]===c.deg?((MU.conv[x][UN]||{})[FL]||{})[k]:null),LV[lvlM(c.deg,k)]])));}
-// multi-unit tab: unit pins first, then place names that do not overlap anything already placed
-const PINSM=()=>[pN,pW,...PINS.filter(p=>p!==pN&&p!==pW)];
-function lapM(p,x,y,B){const c=p.b.textContent+p.s.textContent;if(p.szk!==c){const e=p.e.querySelector('.cap');p.sz=[e.offsetWidth,e.offsetHeight];p.szk=c;}const [cw,ch]=p.sz,t=p.cls==='tiny',L=t?x-cw/2:(p.cls||'').includes('l')?x-cw:x,U=t?y-ch/2:y-(p.lift||56)-ch,b=[L,U,L+cw,U+ch];
- if(t&&B.some(o=>b[0]<o[2]+4&&b[2]>o[0]-4&&b[1]<o[3]+2&&b[3]>o[1]-2))return true;B.push(b);return false;}
+// unit pins first, then the two 2D pins and the place names, each only where it does not cover anything already placed
+const PINSM=()=>[pN,pW,pA,pS,...PINS.filter(p=>![pN,pW,pA,pS].includes(p))];
+function lapM(p,x,y,B){const c=p.b.textContent+p.s.textContent;if(p.szk!==c){const e=p.e.querySelector('.cap');p.sz=[e.offsetWidth,e.offsetHeight];p.szk=c;}const [cw,ch]=p.sz,t=p.cls==='tiny',L=t?x-cw/2:(p.cls||'').includes('l')?x-cw:x,U=t?y-ch/2:y-(p.lNow||p.lift||56)-ch,b=[L,U,L+cw,U+ch];
+ if((t||p===pA||p===pS)&&B.some(o=>b[0]<o[2]+4&&b[2]>o[0]-4&&b[1]<o[3]+2&&b[3]>o[1]-2))return true;B.push(b);return false;}
 function viewM(){const c=CASES[ci],u=MU.units[UN],o=[u.az+28,u.az-28].sort((a,b)=>Math.abs(ad(a,c.deg)-90)-Math.abs(ad(b,c.deg)-90))[0],top=!mode3&&!sunMode,az=(top?u.az:o)*Math.PI/180,el=(top?58:38)*Math.PI/180,t=new T.Vector3(WN[0]+u.win.L.n[0]*14,Math.max(24,UH*(mob?.88:.62)),-(WN[1]+u.win.L.n[1]*14));
  dl.position.set(Math.sin(az-.7)*300,420,-Math.cos(az-.7)*300);   // keep the visible façade lit
  return {p:new T.Vector3(t.x+Math.sin(az)*Math.cos(el)*900,t.y+Math.sin(el)*900,t.z-Math.cos(az)*Math.cos(el)*900),t,z:mob?1.1:1};}
@@ -800,20 +833,21 @@ function pickUnit(u,f,move=true){if(FL!==f)PF=+f;UN=u;FL=f;const w=MU.units[u].w
  panelM();tableM();rawM();if(FA){planM();priceM();if(mob&&FA.units[u])planTxt(u).catch(()=>{});}if(!move)return;detail();section();noteM();if(sunMode){sstM();sunPath();sunUpd();}goView();}
 function initM(){if(FA){initF();initPeek();}const g=new T.BoxGeometry(1,2,.5);for(const w of [2.9,1.9,1.9]){const m=new T.Mesh(g,M.win);m.scale.x=w;scene.add(m);WMB.push(m);}pA.hide=pS.hide=true;
  const first=t=>Object.keys(MU.units).find(u=>MU.units[u].t===t),id=(t,r)=>Object.keys(MU.units).find(u=>MU.units[u].t===t&&MU.units[u].r===r);
- $('#uT').onchange=e=>pickUnit(first(e.target.value),FL);$('#uR').onchange=e=>pickUnit(id($('#uT').value,e.target.value),FL);$('#uF').onchange=e=>{PF=+e.target.value;pickUnit(UN,e.target.value);};
+ $('#uT').onchange=e=>pickUnit(id(e.target.value,$('#uR').value)||first(e.target.value),FL);$('#uR').onchange=e=>pickUnit(id($('#uT').value,e.target.value),FL);$('#uF').onchange=e=>{PF=+e.target.value;pickUnit(UN,e.target.value);};
  $('#scBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;SC=+b.dataset.s;applyScen();monY();if(sunMode){sstM();sunPath();sunUpd();detail();section();noteM();}else{resetParts();P3=[];lgeo.instanceCount=0;detail();ensure3();}};
  $('#cmp').onclick=e=>{const b=e.target.closest('[data-k],[data-f],tr[data-u]');if(!b)return;if(b.dataset.k){SORT=[b.dataset.k,SORT[0]===b.dataset.k?-SORT[1]:['so','sw','gap'].includes(b.dataset.k)?-1:1];tableM();}else if(b.dataset.f){PF=+b.dataset.f;pickUnit(UN,b.dataset.f);}else pickUnit(b.dataset.u,FL);};
  pickUnit(...C.DEF,false);}
 
 // ---------- loop ----------
+let barL=50;
 function hud(){const az=Math.atan2(cam.position.x-ctl.target.x,-(cam.position.z-ctl.target.z));$('#cn').setAttribute('transform',`rotate(${(-az*180/Math.PI+180)})`);
- const h=renderer.domElement.clientHeight||1080,mPerPx=(cam.top-cam.bottom)/cam.zoom/h;$('#sb').style.width=(50/mPerPx)+'px';}
+ const h=renderer.domElement.clientHeight||1080,mPerPx=(cam.top-cam.bottom)/cam.zoom/h;const L=[100,50,20,10].find(v=>v/mPerPx<=(mob?90:200))||5;$('#sb').style.width=(L/mPerPx)+'px';if(L!==barL)$('#sl').textContent=(barL=L)+' m';}   // rounder, shorter bar when zoomed in
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(auto){prog+=dt/9;if(prog>=1){prog=0;setCase(ci+1);}const cur=$('#chap [aria-current=step]');if(cur)cur.style.setProperty('--pr',(prog*100)+'%');}
  if(tween){tween.t=Math.min(1,tween.t+dt/.8);const k=1-Math.pow(1-tween.t,3);const to=tween.to||V0;cam.position.lerpVectors(tween.p,to.p,k);ctl.target.lerpVectors(tween.q,to.t,k);cam.zoom=tween.z+(to.z-tween.z)*k;cam.updateProjectionMatrix();if(tween.t>=1)tween=null;}
  if(sunMode){if(splay){stt+=dt*110;if(stt>=1200){stt=1200;splay=false;$('#splay').textContent='播放';}sunUpd();}}
- else if(!reduce&&!document.hidden){if(mode3&&CASES[ci].w3)step3(dt);else stepWind();dashStep(dt);}ctl.update();renderer.render(scene,cam);placePins();hud();if(!DEAD)RAF=requestAnimationFrame(frame);}
+ else if(!reduce&&!document.hidden&&onScreen){if(mode3&&CASES[ci].w3)step3(dt);else if(!mode3||CASES[ci].w3===null)stepWind(dt);dashStep(dt);}ctl.update();if(onScreen){renderer.render(scene,cam);placePins();hud();}if(!DEAD)RAF=requestAnimationFrame(frame);}
 let RAF=0,DEAD=false;
 window.__dispose=()=>{DEAD=true;cancelAnimationFrame(RAF);try{ctl.dispose();}catch(e){}
  const seen=new Set(),free=o=>{if(o&&!seen.has(o)){seen.add(o);for(const k in o){const v=o[k];if(v&&v.isTexture)v.dispose();}o.dispose&&o.dispose();}};

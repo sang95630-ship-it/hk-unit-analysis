@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>日照比較｜單位環境推演</title>
+<script>try{if(localStorage.getItem('hk-unit-theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3F3F1;--ink:#161616;--ink2:#55575A;--ink3:#6F7276;--rule:rgba(22,22,22,.16);--mm0:#E3E3E0;--mm1:#C97F0A}
+:root[data-theme=dark]{--bg:#141516;--ink:#EDEDED;--ink2:#B4B6B9;--ink3:#8E9195;--rule:rgba(237,237,237,.16);--mm0:#2A2C2E;--mm1:#F2B03A;color-scheme:dark}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:1180px;margin:0 auto;padding:36px 32px 48px}
@@ -57,10 +60,10 @@ try{
   const who=g&&u.tid[g.id]?`（${u.tid[g.id]}）`:'',alt=near&&(!g||near.d<g.d*.7)?`<small>移 1.5 米：約 ${Math.round(near.d)} 米</small>`:'',pm=w.bal?Math.min(su.pm,w.bal[0]):su.pm,hrs=(x,b)=>`<b>${h1(x.h)}</b> 小時${b!=null&&b<x.h-.01?`<small>計入露台約 ${h1(b)} 小時</small>`:''}${x.h?`<small>${S.hm(x.f)}–${S.hm(x.l+5)}${x.l+5-x.f-x.h*60>10?'，中間有遮擋':''}</small>`:''}`;
   return `<td class="w"><b>${w.name}</b><small>${wx(w.n)}</small></td><td data-h="夏至直射">${hrs(su,w.bal&&w.bal[0])}</td><td data-h="冬至直射">${hrs(wi,w.bal&&w.bal[1])}</td><td data-h="西斜">${pm>=1?`<b>有</b><small>${w.bal?'已計入上層露台':`14:00 後 ${h1(su.pm)} 小時`}</small>`:`<span class="no">沒有</span>${su.pm>=1?'<small>被上層露台遮擋</small>':''}`}</td><td data-h="前方樓距"><b>${g?`約 ${Math.round(g.d)} 米`:'開揚'}</b>${who?`<small>${who.slice(1,-1)}</small>`:''}${alt}</td><td class="y" data-h="每月每日直射時數"><div class="yr">${mo.map((x,i)=>`<u data-t="${u.name} ${w.name} ${i+1}月：每日約 ${h1(x.h)} 小時" ${x.h?`style="--p:${Math.min(100,25+Math.round(x.h/6*75))}%"`:''}></u>`).join('')}${mo.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></td>`;};
  const paint=(tb,u)=>{const L=u.wins();tb.innerHTML=L.map((w,i)=>`<tr>${i?'':`<th scope="rowgroup" rowspan="${L.length}">${u.head()}</th>`}${row(u,w)}</tr>`).join('');};
- const load=async e=>{const d=e.dir.replace(/\/?$/,'/'),[j,site]=await Promise.all([get(d+'unit.json'),get(d+'site.json')]),C=j.config,u={B:S.blockers(site),ll:C.LATLON,tid:C.TID||{}};
-  if(!C.MULTI){const n=C.WL||['北窗','西窗'],v=C.WNV||[[0,1],[-1,0]],a=C.MAIN||0;u.name=j.text.mark;u.head=()=>u.name;u.wins=()=>[a,1-a].map(i=>({name:n[i],p:i?C.WW:C.WN,n:v[i],h:C.HY}));return u;}
+ const load=async e=>{const link=t=>`<a href="./?u=${e.id}" target="_top">${t}</a>`;const d=e.dir.replace(/\/?$/,'/'),[j,site]=await Promise.all([get(d+'unit.json'),get(d+'site.json')]),C=j.config,u={B:S.blockers(site),ll:C.LATLON,tid:C.TID||{}};
+  if(!C.MULTI){const n=C.WL||['北窗','西窗'],v=C.WNV||[[0,1],[-1,0]],a=C.MAIN||0;u.name=j.text.mark;u.head=()=>link(u.name);u.wins=()=>[a,1-a].map(i=>({name:n[i],p:i?C.WW:C.WN,n:v[i],h:C.HY}));return u;}
   const M=await get(d+C.MULTI);let [k,f]=C.DEF;u.name='Hemma Sky 翱然';const opt=(l,v,t)=>l.map(x=>`<option value="${x}" ${x===v?'selected':''}>${t(x)}</option>`).join('');
-  u.head=()=>`${j.text.mark}<br><select data-s="u" aria-label="單位">${opt(Object.keys(M.units),k,x=>`${M.units[x].t}座${M.units[x].r}室`)}</select><select data-s="f" aria-label="樓層">${opt(M.show,f,x=>x+'樓')}</select>`;
+  u.head=()=>`${link(j.text.mark)}<br><select data-s="u" aria-label="單位">${opt(Object.keys(M.units),k,x=>`${M.units[x].t}座${M.units[x].r}室`)}</select><select data-s="f" aria-label="樓層">${opt(M.show,f,x=>x+'樓')}</select>`;
   u.wins=()=>[['L','客廳'],['B1','睡房1'],['B2','睡房2']].map(([r,name])=>({name,p:M.units[k].win[r].p,n:M.units[k].win[r].n,h:M.H[f],...(r==='L'?{bal:[1,3].map(i=>M.sun[k][f].L[1][i][3])}:{})}));u.set=(s,v)=>{if(s==='u')k=v;else f=v;};return u;};
  const L=await Promise.allSettled(units.map(load));if(L.every(x=>x.status==='rejected'))throw L[0].reason;
  out.innerHTML=`<table><thead><tr><th>單位</th><th>窗</th><th>夏至直射</th><th>冬至直射</th><th>西斜</th><th>前方樓距</th><th>1 至 12 月，每日直射時數</th></tr></thead>${L.map((_,i)=>`<tbody data-i="${i}"></tbody>`).join('')}</table><p class="lg">0<u></u><u style="--p:25%"></u><u style="--p:62%"></u><u style="--p:100%"></u>每日 6 小時或以上<span id="tip" aria-live="polite">按一格看該月時數</span></p>`;
