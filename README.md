@@ -81,7 +81,7 @@
 | 程式 | 檢查內容 |
 |---|---|
 | `pipeline/09_check_files.py` | `units.json`、`unit.json` 引用的檔案及報告頁讀取的檔案都存在；JSON 格式正確；`flats.json` 的 `price`、`psf` 長度等於樓層數 |
-| `pipeline/07_shot_tabs.py` | 每個頁籤的桌面版（1600×900）和手機版（390×844）、7 個風向：沒有程式錯誤和文字溢出；首屏、窗前說明和圖上標籤沒有風速比數字；標題的西斜結論與計算結果一致；切換頁籤正常 |
+| `pipeline/07_shot_tabs.py` | 每個頁籤的桌面版（1600×900）和手機版（390×844）、7 個風向：沒有程式錯誤和文字溢出；首屏、窗前說明和圖上標籤沒有風速比數字；標題的西斜結論與計算結果一致；手機版窗戶標籤沒有被切掉；切換頁籤正常 |
 
 在自己電腦執行 `07_shot_tabs.py`：先裝 Playwright（Python）及 `npm i --no-save three@0.160.0`，或用環境變數 `THREE_DIR` 指定 three.js 位置，`CHROME` 指定瀏覽器。版本要與 `viewer.html` 相同。
 
