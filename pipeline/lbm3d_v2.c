@@ -74,7 +74,9 @@ static void build(int n){Lev*l=L+n,*p=n?L+n-1:0,*c=n+1<nl?L+n+1:0;long N=l->N;in
     else r=FI(k,sx,sy,sz);
     if(wall){nb++;int a=abs(cx[k])+abs(cy[k])+abs(cz[k]);if(a==1){nf++;face=cx[k]==1?1:cx[k]==-1?2:cy[k]==1?3:cy[k]==-1?4:cz[k]==1?5:6;}}
     S[k*16+q]=(int)r;}
-   if(nf==1&&nb==9){l->wm[(long)m*16+q]=face;l->wmany[m]=1;}
+   if(nf==1&&nb==9){   // a flat wall: the nine links must all belong to this one face (6 of them + 3 of an opposite corner in a diagonal gap also make 9)
+    int n1=(face-1)/2,sg=(face&1)?1:-1,flat=1;for(int k=0;k<Q;k++){int cc[3]={cx[k],cy[k],cz[k]};if(cc[n1]!=sg)continue;int sx=x-cx[k],sy=y-cy[k],sz=z-cz[k];if(sz<0&&l->gd)continue;if(n==0)sy=(sy+NY)%NY;if(!in(l,sx,sy,sz)||l->s[ID(l,sx,sy,sz)]!=1)flat=0;}
+    if(flat){l->wm[(long)m*16+q]=face;l->wmany[m]=1;}}
   }}
  // links whose path crosses the child grid: average of the 8 sub-cells
  char*grd=0;long cg=0;
