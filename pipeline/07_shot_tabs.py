@@ -31,7 +31,7 @@ CHECK='''()=>{const r=e=>e&&e.getBoundingClientRect(),q=s=>document.querySelecto
  // the headline is written by hand, the sunlight sentence is computed: they must agree
  if(q('#sunS')&&/沒有西斜/.test(q('#h2').textContent)!==/沒有西斜/.test(q('#sunS').textContent))out.push('headline and computed sunlight disagree');
  // phone, single-unit tabs: the two window labels stay inside the 3D view
- if(q('#sunS')&&!document.body.classList.contains('desk')){const v=r(q('#view'));for(const e of [...document.querySelectorAll('.pin')].slice(0,2)){const c=r(e.querySelector('.cap'));if(e.style.opacity==='1'&&(c.top<v.top||c.left<v.left||c.right>v.right))out.push('window label cut off: '+e.textContent.trim());}}
+ if(q('#sunS')&&!document.body.classList.contains('desk')){const v=r(q('#view'));for(const e of [...document.querySelectorAll('.pin')].filter(e=>e.style.getPropertyValue('--c').includes('--risk'))){const c=r(e.querySelector('.cap'));if(e.style.opacity==='1'&&(c.top<v.top||c.left<v.left||c.right>v.right))out.push('window label cut off: '+e.textContent.trim());}}
  if(!q('#h2').textContent.trim())out.push('empty title');return out;}'''
 errs=[];probs=[]
 async def one(b,gate,u,w,h,tag):
