@@ -1,9 +1,11 @@
-"""Headless screenshots of a page folder (desktop 1600x900 + phone 390x844). Needs: npm i three@0.160.0 ; google-chrome (or set CHROME=<path>; falls back to Playwright's bundled Chromium).
+"""Headless screenshots of a page folder (desktop 1600x900 + phone 390x844). Needs: npm i --no-save three@0.160.0 (or THREE_DIR=<path>) ; google-chrome (or set CHROME=<path>; falls back to Playwright's bundled Chromium).
 usage: python3 06_shot.py <page-dir> <out-prefix>   (rewrites jsdelivr three imports to a local copy)"""
-import asyncio,subprocess,time,sys,shutil,os,glob
+import asyncio,subprocess,time,sys,shutil,os
 from playwright.async_api import async_playwright
 src,pre=sys.argv[1],sys.argv[2];site='/tmp/shot_site';shutil.rmtree(site,True);shutil.copytree(src,site)
-three=glob.glob('/home/claude/node_modules/three')+glob.glob('node_modules/three');shutil.copytree(three[0],site+'/three')
+three=[p for p in(os.environ.get('THREE_DIR'),'node_modules/three') if p and os.path.isdir(p)]
+if not three:sys.exit('three.js not found: run "npm i --no-save three@0.160.0" here, or set THREE_DIR')
+shutil.copytree(three[0],site+'/three')
 p=site+'/index.html';s=open(p).read().replace('https://cdn.jsdelivr.net/npm/three@0.160.0/','./three/');open(p,'w').write(s)
 srv=subprocess.Popen(['python3','-m','http.server','8765','-d',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
 async def main():

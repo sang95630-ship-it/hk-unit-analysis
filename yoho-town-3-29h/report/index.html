@@ -219,7 +219,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <div class="wl">0<i></i>1.6 以上（風速比＝局部風速 ÷ 來風風速）</div></div>
 <div><div class="cards" id="lbmp" style="margin-bottom:12px"></div><div class="cards" id="lbmall"></div></div>
 </div>
-<p class="src">2D 模擬：Lattice Boltzmann（D2Q9＋Smagorinsky），格距1.5米，600米×600米，切面取29H高度，只計高於切面的塔樓；詳見「結論」章的假設與限制。八號風球次數及平均時長：<a href="https://www.hko.gov.hk/tc/publica/tc/tc2023/table46.html">香港天文台 1956–2023</a>。季候風方向按規劃署 200 米高空風數據（網格 e_00194）：冬季東北偏北、夏季南風。3D 模擬（D3Q19，格距3米；8號西北加做2米及1.5米收斂測試，未收斂）及互動立體氣流見<a href="https://claude.ai/artifact/Nu3eMgaMidFY4KCJKMQB9u">「氣流分析」頁</a>。上方卡片的受風程度 = 迎風角度 × 左右20°內300米沒有大廈遮擋的比例；屬示意，不是 CFD，沒有計算峽谷效應。</p>
+<p class="src">2D 模擬：Lattice Boltzmann（D2Q9＋Smagorinsky），格距1.5米，600米×600米，切面取29H高度，只計高於切面的塔樓；詳見「結論」章的假設與限制。八號風球次數及平均時長：<a href="https://www.hko.gov.hk/tc/publica/tc/tc2023/table46.html">香港天文台 1956–2023</a>。季候風方向按規劃署 200 米高空風數據（網格 e_00194）：冬季東北偏北、夏季南風。3D 模擬（D3Q19，格距3米；8號西北加做2米及1.5米收斂測試，未收斂）及互動立體氣流見<a href="../../?u=yoho-3-29h">「氣流分析」頁</a>。上方卡片的受風程度 = 迎風角度 × 左右20°內300米沒有大廈遮擋的比例；屬示意，不是 CFD，沒有計算峽谷效應。</p>
 </div></section>
 
 <section class="ch" id="c7"><div class="wrap">
@@ -391,7 +391,7 @@ const PAL=[[0,[27,42,107]],[.4,[47,127,209]],[.8,[67,197,158]],[1.1,[242,212,59]
 const col=v=>{for(let i=1;i<PAL.length;i++){if(v<=PAL[i][0]||i===PAL.length-1){const [a,ca]=PAL[i-1],[b,cb]=PAL[i];const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,k)=>Math.round(c+(cb[k]-c)*t));}}};
 // same rule as viewer.html: every method >= LT, every method < LT, or uncertain
 const LT=.2,lev=a=>a.every(x=>x>=LT)?'較通風':a.every(x=>x<LT)?'偏靜':'不確定';
-fetch('wind.json').then(r=>r.json()).then(W=>{
+fetch('../wind.json').then(r=>r.json()).then(W=>{
  const G=W.G,H=W.half,cv=$('lbm'),ctx=cv.getContext('2d');
  const cases=W.cases.map(c=>({...c,q:Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0)),v:Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;})}));
  let ci=3;

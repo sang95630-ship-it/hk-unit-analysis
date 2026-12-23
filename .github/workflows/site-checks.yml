@@ -1,0 +1,40 @@
+name: 網頁檢查
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    name: 檔案及售價長度
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 pipeline/09_check_files.py
+
+  pages:
+    name: 5 個頁籤（桌面及手機）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # the runner image already has Google Chrome, so no browser download is needed
+      - run: pip install playwright==1.66.1 && npm i --no-save --no-package-lock three@0.160.0
+      - run: mkdir -p shots && python3 pipeline/07_shot_tabs.py . shots/tab
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: shots/
+          retention-days: 7

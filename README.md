@@ -67,7 +67,7 @@
 2. **跑 pipeline**：`01_buildings.py` → `02_osm.py` → `03_climate.py` → `04_lbm2d.py` → `05_lbm3d.py <deg>`，把 `site.json`、`wind.json`、`env.json`、`w3d.json`、`w3d_<deg>.json` 放入資料夾。
 3. **寫 unit.json**：複製現有單位的 `unit.json` 修改 `config` 及 `text`。
 4. **在 units.json 加一個頁籤**：`{"id":"…","tab":"<屋苑英文名>","unit":"<座數樓層室號>","dir":"<資料夾>"}`，例如 `{"id":"yoho-3-29h","tab":"Yoho Town","unit":"3座29H","dir":"yoho-town-3-29h"}`。頁籤只顯示 `tab`；同一屋苑有兩個或以上單位時，頁籤自動顯示為「tab unit」（例如「Yoho Town 7座2E」）。瀏覽器標題用「tab unit｜單位環境推演」。`id` 決定 `?u=` 網址，定了不要改。
-5. 執行 `python3 pipeline/07_shot_tabs.py . out` 截圖檢查每個頁籤（桌面及手機），確認沒有頁面錯誤及文字溢出。
+5. 執行 `python3 pipeline/09_check_files.py` 及 `python3 pipeline/07_shot_tabs.py . out`，確認沒有問題（詳見「自動檢查」）。
 
 ## 數據來源
 地政總署 3D-BIT00、OpenStreetMap（ODbL）、香港天文台每日盛行風向、規劃署 Site Wind Availability Data。模擬屬示意，不等同 CFD 或風洞試驗，亦非估價或投資建議。個人出價資料不放入本 repo；頁面只可顯示公開價單的售價，現時只限 Hemma Sky。
@@ -75,6 +75,15 @@
 ## 共用數據
 - `data/hko/daily_LFS_PDIR_ALL.csv`：香港天文台流浮山每日盛行風向（1985-11 至 2026-11，2026-12-21 下載）。元朗一帶單位可直接沿用。
 - VRML 3D 模型壓縮檔體積大，不放入 repo；需要時按 SKILL.md 的連結下載。
+
+## 自動檢查
+開 PR 時，GitHub Actions（`.github/workflows/site-checks.yml`）會執行兩項檢查，任何一項不過就顯示紅叉。截圖可在該次執行的 Artifacts 下載，保留 7 天。
+| 程式 | 檢查內容 |
+|---|---|
+| `pipeline/09_check_files.py` | `units.json`、`unit.json` 引用的檔案及報告頁讀取的檔案都存在；JSON 格式正確；`flats.json` 的 `price`、`psf` 長度等於樓層數 |
+| `pipeline/07_shot_tabs.py` | 每個頁籤的桌面版（1600×900）和手機版（390×844）、7 個風向：沒有程式錯誤和文字溢出；首屏、窗前說明和圖上標籤沒有風速比數字；標題的西斜結論與計算結果一致；切換頁籤正常 |
+
+在自己電腦執行 `07_shot_tabs.py`：先裝 Playwright（Python）及 `npm i --no-save three@0.160.0`，或用環境變數 `THREE_DIR` 指定 three.js 位置，`CHROME` 指定瀏覽器。版本要與 `viewer.html` 相同。
 
 ## 協作約定
 - 每個單位資料夾由一個工作階段負責；其他工作請在新分支進行並開 PR。

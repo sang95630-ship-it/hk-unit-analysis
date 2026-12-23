@@ -1,53 +1,78 @@
 """Headless check of the tabbed site (root index.html + viewer.html + units.json).
-For every tab: desktop 1600x900 and phone 390x844 screenshots, page errors, text-overflow checks.
+For every tab: desktop 1600x900 and phone 390x844 screenshots, page errors, text-overflow checks, and no wind-ratio figures in the opening screen, window notes or labels in any of the 7 cases.
 Also clicks through all tabs in one page to confirm switching keeps a single frame.
-usage: python3 07_shot_tabs.py <repo-root> <out-prefix> [id,id|switch]   (needs: npm i three@0.160.0 in cwd or /home/claude)
-The optional third argument limits the run to some tabs, or to the tab-switching test only, so parts can run side by side.
+usage: python3 07_shot_tabs.py <repo-root> <out-prefix> [id,id|switch]   (exit code 1 when a problem is found)
+Needs Playwright for Python and three.js: npm i --no-save three@0.160.0 in the repo root or the current folder, or THREE_DIR=<path of the three package>.
+The optional third argument limits the run to some tabs, or to the tab-switching test only. JOBS=<n> pages run side by side (default 3).
 Set CHROME=<path> to choose the browser; falls back to Playwright's bundled Chromium."""
-import asyncio,subprocess,time,sys,shutil,os,glob,json,tempfile,socket
+import asyncio,subprocess,time,sys,shutil,os,json,re,tempfile,socket
 from playwright.async_api import async_playwright
-root,pre=sys.argv[1],sys.argv[2];only=sys.argv[3].split(',') if len(sys.argv)>3 else None;tmp=tempfile.mkdtemp(prefix='shot_tabs_');site=tmp+'/site'
+root,pre=sys.argv[1],sys.argv[2];only=sys.argv[3].split(',') if len(sys.argv)>3 else None
+three=next((p for p in(os.environ.get('THREE_DIR'),root+'/node_modules/three','node_modules/three') if p and os.path.isfile(p+'/build/three.module.js')),None)
+if not three:sys.exit('three.js not found: run "npm i --no-save three@0.160.0" in the repo root, or set THREE_DIR')
+tmp=tempfile.mkdtemp(prefix='shot_tabs_');site=tmp+'/site'
 with socket.socket() as so:so.bind(('',0));PORT=so.getsockname()[1]
-shutil.copytree(root,site,ignore=shutil.ignore_patterns('.git','.shots','node_modules'))
-three=glob.glob('/home/claude/node_modules/three')+glob.glob('node_modules/three');shutil.copytree(three[0],site+'/three')
-p=site+'/viewer.html';s=open(p).read().replace('https://cdn.jsdelivr.net/npm/three@0.160.0/','./three/');open(p,'w').write(s)
-units=json.load(open(site+'/units.json'))['units']
-srv=subprocess.Popen(['python3','-m','http.server',str(PORT),'-d',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+shutil.copytree(root,site,ignore=shutil.ignore_patterns('.git','.shots','node_modules'));shutil.copytree(three,site+'/three')
+p=site+'/viewer.html';s=open(p,encoding='utf-8').read()
+want=set(re.findall(r'npm/three@([\d.]+)/',s));have=json.load(open(three+'/package.json'))['version']
+if want!={have}:sys.exit(f'viewer.html uses three.js {want}, but {three} is {have}')
+s=re.sub(r'https://cdn\.jsdelivr\.net/npm/three@[\d.]+/','./three/',s);open(p,'w',encoding='utf-8').write(s)
+units=json.load(open(site+'/units.json',encoding='utf-8'))['units']
+srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'-d',site],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
+READY='''()=>{const q=s=>document.querySelector(s);return !!q('#wnote')&&q('#wnote').textContent.trim()!==''&&q('#h2').textContent.trim()!==''&&(!q('#sunS')||!!q('#sunS').dataset.ok);}'''
 CHECK='''()=>{const r=e=>e&&e.getBoundingClientRect(),q=s=>document.querySelector(s),out=[];
  if(document.body.classList.contains('desk')){const n=r(q('#notes')),s=r(q('#src'));if(n&&s&&n.bottom>s.top+1)out.push(`notes overlap source line by ${Math.round(n.bottom-s.top)}px`);
   const side=r(q('#side')),w=r(q('#wnote'));if(side&&w&&w.bottom>side.bottom+40)out.push('side note overflows');}
+ else if(document.documentElement.scrollWidth>innerWidth+1)out.push('page wider than the phone screen');
  for(const e of document.querySelectorAll('#panel *,#side *,#top *'))if(e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow==='hidden')out.push('clipped: '+(e.id||e.className));
+ for(const e of document.querySelectorAll('#h2,#lede,.fig,.nt,#wnote'))if(e.scrollWidth>e.clientWidth+2)out.push('text too wide: '+(e.id||e.className));
+ // rough levels only: no wind ratios (0.37, 1.05, "0.4 times") outside the sources panel. Each block is read on its own so that neighbouring figures are not joined
+ for(const e of document.querySelectorAll('#h2,#lede,.fig,.nt,#wnote,#dcap,.pin,#wsec text,#cmpT th,#cmpT td')){const t=e.textContent,m=t.match(/(?<![\\d.])[01]\\.\\d{2}(?!\\d)|風速比|[\\d.]+\\s*倍/);if(m)out.push(`wind ratio "${m[0]}" in ${e.id||e.className||e.tagName}: ${t.slice(0,40)}`);if(/undefined|NaN/.test(t))out.push('bad text: '+t.slice(0,40));}
+ // the headline is written by hand, the sunlight sentence is computed: they must agree
+ if(q('#sunS')&&/沒有西斜/.test(q('#h2').textContent)!==/沒有西斜/.test(q('#sunS').textContent))out.push('headline and computed sunlight disagree');
  if(!q('#h2').textContent.trim())out.push('empty title');return out;}'''
+errs=[];probs=[]
+async def one(b,gate,u,w,h,tag):
+    async with gate:
+        t0=time.time();name=f"{u['id']} {tag}";pg=await b.new_page(viewport={'width':w,'height':h})
+        pg.on('pageerror',lambda e:errs.append(f"{name}: {e}"))
+        pg.on('console',lambda m:m.type=='error' and 'fonts.g' not in (m.location or {}).get('url','') and errs.append(f"{name} console: {m.text}"))
+        try:
+            await pg.goto(f"http://localhost:{PORT}/index.html?u={u['id']}");await pg.wait_for_selector('#view iframe',state='attached')
+            fr=await (await pg.query_selector('#view iframe')).content_frame()
+            await fr.wait_for_function(READY,timeout=90000);await pg.wait_for_timeout(2500)
+            sel=await pg.eval_on_selector('#tabs [aria-selected=true]','e=>e.dataset.id')
+            if sel!=u['id']:probs.append(f"{name}: tab {sel} selected")
+            await pg.screenshot(path=f"{pre}_{u['id']}_{tag}.png");n=await fr.evaluate("document.querySelectorAll('#chap button').length")
+            if n!=7:probs.append(f"{name}: {n} wind cases")
+            seen=set()
+            for i in range(n):
+                await fr.evaluate("i=>document.querySelectorAll('#chap button')[i].click()",i);await pg.wait_for_timeout(300)
+                for x in await fr.evaluate(CHECK):
+                    if x not in seen:seen.add(x);probs.append(f"{name}: case {i+1}: {x}")
+        except Exception as e:probs.append(f"{name}: {str(e).splitlines()[0]}")
+        await pg.close();print(f"{name} {time.time()-t0:.0f}s",flush=True)
+async def switch(b,gate):   # click through every tab, back to first; one frame only, URL follows
+    async with gate:
+        t0=time.time();pg=await b.new_page(viewport={'width':1600,'height':900});pg.on('pageerror',lambda e:errs.append(f"switch: {e}"))
+        try:
+            await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(3000)
+            for u in units[1:]+units[:1]:
+                await pg.click(f"#tabs [data-id='{u['id']}']");await pg.wait_for_timeout(3000)
+                n=await pg.evaluate("document.querySelectorAll('#view iframe').length")
+                if n!=1 or f"u={u['id']}" not in pg.url:probs.append(f"switch to {u['id']}: frames={n} url={pg.url}")
+            await pg.go_back();await pg.wait_for_timeout(2000)
+            sel=await pg.eval_on_selector('#tabs [aria-selected=true]','e=>e.dataset.id')
+            if sel!=units[-1]['id']:probs.append(f"back button: selected {sel}")
+        except Exception as e:probs.append(f"switch: {str(e).splitlines()[0]}")
+        await pg.close();print(f"switch {time.time()-t0:.0f}s",flush=True)
 async def main():
     exe=os.environ.get('CHROME','/usr/bin/google-chrome');exe=exe if os.path.exists(exe) else None
     async with async_playwright() as pw:
-        b=await pw.chromium.launch(executable_path=exe,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-        errs=[];probs=[]
-        for w,h,dsf,tag in [(1600,900,1,'desk'),(390,844,2,'phone')]:
-            for u in units:
-                if only and u['id'] not in only:continue
-                pg=await b.new_page(viewport={'width':w,'height':h},device_scale_factor=dsf)
-                pg.on('pageerror',lambda e,u=u:errs.append(f"{u['id']}: {e}"))
-                pg.on('console',lambda m,u=u:m.type=='error' and errs.append(f"{u['id']} console: {m.text}"))
-                await pg.goto(f"http://localhost:{PORT}/index.html?u={u['id']}");await pg.wait_for_timeout(18000)
-                fr=pg.frames[1] if len(pg.frames)>1 else None
-                if fr is None:probs.append(f"{u['id']} {tag}: no frame")
-                else:
-                    sel=await pg.eval_on_selector('#tabs [aria-selected=true]','e=>e.dataset.id')
-                    if sel!=u['id']:probs.append(f"{u['id']} {tag}: tab {sel} selected")
-                    probs+= [f"{u['id']} {tag}: {x}" for x in await fr.evaluate(CHECK)]
-                await pg.screenshot(path=f"{pre}_{u['id']}_{tag}.png");await pg.close()
-        # switching: click through every tab, back to first; one frame only, URL follows
-        if only and 'switch' not in only:print('page errors:',errs);print('problems:',probs);await b.close();return
-        pg=await b.new_page(viewport={'width':1600,'height':900});pg.on('pageerror',lambda e:errs.append(f"switch: {e}"))
-        await pg.goto(f'http://localhost:{PORT}/index.html');await pg.wait_for_timeout(8000)
-        for u in units[1:]+units[:1]:
-            await pg.click(f"#tabs [data-id='{u['id']}']");await pg.wait_for_timeout(8000)
-            n=await pg.evaluate("document.querySelectorAll('#view iframe').length");url=pg.url
-            if n!=1 or f"u={u['id']}" not in url:probs.append(f"switch to {u['id']}: frames={n} url={url}")
-        await pg.go_back();await pg.wait_for_timeout(4000)
-        sel=await pg.eval_on_selector('#tabs [aria-selected=true]','e=>e.dataset.id')
-        if sel!=units[-1]['id']:probs.append(f"back button: selected {sel}")
-        print('page errors:',errs);print('problems:',probs);await b.close()
+        b=await pw.chromium.launch(executable_path=exe,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);gate=asyncio.Semaphore(int(os.environ.get('JOBS','3')))
+        jobs=[one(b,gate,u,w,h,tag) for w,h,tag in[(1600,900,'desk'),(390,844,'phone')] for u in units if not only or u['id'] in only]
+        if not only or 'switch' in only:jobs.append(switch(b,gate))
+        await asyncio.gather(*jobs);await b.close()
 try:asyncio.run(main())
 finally:srv.terminate();shutil.rmtree(tmp,True)
+print('page errors:',*(errs or ['none']),sep='\n  ');print('problems:',*(probs or ['none']),sep='\n  ');sys.exit(bool(errs or probs))
