@@ -204,7 +204,7 @@ button,a,summary,select,.ms,.mm u{touch-action:manipulation}
 .short h2{font-size:38px;margin-bottom:12px}.short .lede{font-size:16.5px;line-height:1.65;margin-bottom:16px}.short .figs{padding-top:12px;margin-bottom:16px}.short .fig .n{font-size:36px}.short .fig .n.t{font-size:30px}.short .notes{gap:9px}
 .short .gl{margin-bottom:4px}.short .seg{margin-bottom:9px}.short .seg button{height:36px}.short #ring,.short.multi #ring{width:132px;height:132px;margin-left:110px}.short .tabs{margin-top:8px}
 /* month map of direct sun: grid made by sun.js */
-#mon{display:none;margin:10px 0 6px;--mm0:color-mix(in srgb,var(--ink) 7%,var(--bg));--mm1:#C97F0A}[data-theme=dark] #mon{--mm1:#F2B03A}.monOn :is(#wnote,.spd){display:none}.multi.monOn :is(#ring,#rcap){display:none}
+#mon{display:none;margin:10px 0 6px;--mm0:color-mix(in srgb,var(--ink) 7%,var(--bg));--mm1:#C97F0A}[data-theme=dark] #mon{--mm1:#F2B03A}.monOn :is(#wnote,.spd){display:none}:is(.multi,.sx).monOn :is(#ring,#rcap){display:none}
 .mm{display:grid;grid-template-columns:30px repeat(15,1fr) 32px;gap:1px;margin:0 0 9px;align-items:end;font-size:11px;line-height:11px;color:var(--ink3);font-variant-numeric:tabular-nums}.mm b{grid-column:span 5;font-size:13.5px;line-height:18px;font-weight:500;color:var(--ink)}.mm i{font-style:normal;white-space:nowrap}.mm i.r{text-align:right;color:var(--ink2)}.mm u{height:11px;background:color-mix(in srgb,var(--mm1) var(--p,0%),var(--mm0))}.mm u:hover,.mm u.on{outline:1.5px solid var(--ink)}
 .mml{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;color:var(--ink3)}.mml u{width:14px;height:11px;background:color-mix(in srgb,var(--mm1) var(--p,0%),var(--mm0))}.mmr{margin-left:auto;color:var(--ink);white-space:nowrap}
 .mob .mm{line-height:16px;font-size:12px}.mob .mm u{height:16px}
@@ -290,14 +290,14 @@ $('#srcb').onclick=()=>srcSet(!srcOn());$('#srcx').onclick=()=>srcSet(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&srcOn())srcSet(false);});
 document.addEventListener('click',e=>{if(srcOn()&&!e.target.closest('#srcbox,#srcb'))srcSet(false,false);});
 // single-unit tabs: sunlight sentence and the first two figures are written by the code (sunText, ventText), never by hand; MAIN = index of the window shown large
-const MAIN=C.MAIN||0,W2=[MAIN,1-MAIN];
+const MAIN=C.MAIN||0,W2=[MAIN,1-MAIN];document.body.classList.toggle('sx',!!C.SX);
 if(!C.MULTI){$('#lede').insertAdjacentHTML('afterbegin','<span id="sunS">日照時段計算中…</span>');
  $('#figs').insertAdjacentHTML('afterbegin',`<div class="fig" id="figS"><div class="n" data-auto>…</div><div class="l">${WL[MAIN]}夏至／冬至直射<br>　</div></div><div class="fig" id="figV"><div class="n t" data-auto>…</div><div class="l">${WL[MAIN]}<br>夏季吹南風時</div></div>`);}
 else if(!TX.h2)$('#h2').textContent=TX.mark;
-// sunlight hours of the two windows: ready before the 3D picture, and still shown when the 3D picture cannot be loaded. SB = buildings that block the sun: 1 = now, 2 = with future buildings
+// sunlight hours of the two windows, and of config.SX = more windows with sunlight only (no wind result): ready before the 3D picture, and still shown when the 3D picture cannot be loaded. SB = buildings that block the sun: 1 = now, 2 = with future buildings
 let SL=null,SB=null,SST=null,SWIN=null;
 const SUNR=Promise.all([SITEQ,SUNQ]).then(([site,L])=>{SL=L;SB={1:L.blockers(site),2:L.blockers(site,true)};if(C.MULTI)return;
- SWIN=[[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,q,v])=>({name:n,...L.win(q[0],q[1],HY,v)}));SST=L.SEASONS.map(x=>Object.fromEntries(SWIN.map(w=>[w.name,L.day(SB[1],w,x.doy,LATLON)])));sunText();});SUNR.catch(()=>{});
+ SWIN=[...(C.SX||[]).map(w=>[w.n,w.p,w.v]),[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,q,v])=>({name:n,...L.win(q[0],q[1],HY,v)}));SST=L.SEASONS.map(x=>Object.fromEntries(SWIN.map(w=>[w.name,L.day(SB[1],w,x.doy,LATLON)])));sunText();});SUNR.catch(()=>{});
 // stage scale / phone layout: no 3D needed
 const stage=$('#stage'),view=$('#view');let mob=false,S=1,SW=1920,SH=1080;
 function fitStage(){mob=innerWidth<900||innerHeight>innerWidth*1.1;document.body.classList.toggle('mob',mob);document.body.classList.toggle('desk',!mob);
@@ -687,9 +687,9 @@ let monK='';
 function monY(){if(tabNow()!=='Y')return;const k=[UN,FL,SC].join();$('#dcap').textContent=`${MU?SC===2?'日後・':'現況・':''}每月約 21 日・假設晴天，未計露台遮擋`;if(k===monK)return;monK=k;
  $('#mon').innerHTML=SWIN.map(w=>SL.monthGrid(w.name,SL.monthMap(SB[SC],w,LATLON))).join('')+SL.monthLegend;SL.monthTips($('#mon'));}
 // west sun = at least 1 hour of direct sun after 14:00 on the summer solstice
-function sunText(){const [a,b]=W2.map(i=>WL[i]),su=SST[1],wi=SST[3],hh=n=>`${su[n].h.toFixed(1)}／${wi[n].h.toFixed(1)}`,at=(x,f)=>`約 ${SL.hm(f)}–${SL.hm(x.l+5)}`,pm=[a,b].filter(n=>su[n].pm>=1),q=$('#sunS');
- q.innerHTML=(pm.length?`夏至<b>有西斜</b>：${pm.map(n=>`${n}${at(su[n],su[n].pf)}`).join('、')} 之間有直射陽光`:`夏至<b>沒有西斜</b>：${[a,b].map(n=>su[n].h?`${n}在${at(su[n],su[n].f)} 之間有直射陽光`:`${n}沒有直射陽光`).join('，')}`)+'（假設全日晴天）。';q.dataset.ok=1;
- const f=$('#figS');f.querySelector('.n').innerHTML=su[a].h.toFixed(1)+`<small>／${wi[a].h.toFixed(1)} 時</small>`;f.querySelector('.l').innerHTML=`${a}夏至／冬至直射<br>${b}：${hh(b)} 時`;}
+function sunText(){const [a,b]=W2.map(i=>WL[i]),su=SST[1],wi=SST[3],hh=n=>`${su[n].h.toFixed(1)}／${wi[n].h.toFixed(1)}`,at=(x,f)=>`約 ${SL.hm(f)}–${SL.hm(x.l+5)}`,X=(C.SX||[]).map(w=>w.n),all=[a,...X,b],pm=all.filter(n=>su[n].pm>=1),q=$('#sunS'),grp=(l,f)=>{const m=new Map();l.forEach(n=>{const t=f(n);m.set(t,[...(m.get(t)||[]),n]);});return [...m].map(([t,k])=>[k.join('和'),t]);};   // windows with the same figures are named together
+ q.innerHTML=(pm.length?`夏至<b>有西斜</b>：${grp(pm,n=>at(su[n],su[n].pf)).map(x=>x.join('')).join('、')} 之間有直射陽光`:`夏至<b>沒有西斜</b>：${all.map(n=>su[n].h?`${n}在${at(su[n],su[n].f)} 之間有直射陽光`:`${n}沒有直射陽光`).join('，')}`)+'（假設全日晴天）。';q.dataset.ok=1;
+ const f=$('#figS');f.querySelector('.n').innerHTML=su[a].h.toFixed(1)+`<small>／${wi[a].h.toFixed(1)} 時</small>`;f.querySelector('.l').innerHTML=`${a}<span style="display:inline-block">夏至／冬至直射</span>${grp([...X,b],hh).map(([n,t])=>`<br>${n}：<span style="display:inline-block">${t} 時</span>`).join('')}`;}
 function sunPath(){const pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(SEAS[si].doy,m);if(sp.alt>0)pts.push(SCEN.clone().addScaledVector(sp.q,430));}spg.setFromPoints(pts);spath.computeLineDistances();
  const o=SST[si],sp=x=>x.f===null?'沒有直射':`${x.h.toFixed(1)} 小時（${shm(x.f)}–${shm(x.l+5)}）`;$('#ssum').innerHTML=`<b>${SEAS[si].n}全日直射</b>　`+SWIN.map(w=>`${w.name} ${sp(o[w.name])}`).join('・')+(MU?sunNoteM():'');}
 function sunUpd(){const s=SEAS[si],sp=sunPos(s.doy,stt),up=sp.alt>0;$('#st').value=stt;$('#stm').textContent=shm(stt);
