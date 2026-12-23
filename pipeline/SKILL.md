@@ -10,8 +10,8 @@ description: 為香港住宅單位做環境推演（大廈3D模型、日照、�
 
 ## 回覆原則
 - 全程繁體中文。每個結論要附反方論點；2D 和 3D 結果不一致時兩者並列，不要自行取捨。
-- 窗前數值預設以 2D（1.5 米格距）為準。只有做過網格收斂測試（2 米）而結果維持的個案，才改以 3D 為準。
-- 2D 與 3D 相差超過 30%，在頁面標示「未解決風險」。
+- 頁面不顯示窗前風速數字，只顯示「較通風／偏靜／不確定」。所有方法的結果都放入 `unit.json` 的 `EST`，由 `viewer.html` 判斷；規則見 README「風的顯示方式」。
+- 原始數字只放在「來源」面板的「技術資料」。標題和引言不可寫風速數字或颱風安全的字眼。
 - 所有數據要註明來源及日期。
 
 ## 第 1 步：向用戶索取資料
@@ -73,7 +73,7 @@ python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍�
 - 新增單位的步驟：
   1. 建立資料夾，放 `config.json`（第 3 步）。
   2. 跑 pipeline（第 4 步），把 site.json、wind.json、env.json、w3d.json（`{"tags":[deg...]}`）及各個 w3d_<deg>.json 放入資料夾。
-  3. 寫 `unit.json`：複製現有單位的檔案修改。`config` 是原本模板「SITE CONFIG」的內容（`TID` 的值寫完整標籤如 `"3座"`；`HY`、`WN`、`WW`、`NEAR`、`LATLON`、`UNIT`、`CONV`、`BASIS`、`PREF3D`、`TXT`、`GRID`、`TABS`）；`text` 是左欄標題、引言、數字、註釋和「來源」面板（HTML 片段）。窗不是北窗／西窗時用 `WL`、`WNV`、`KEYS`（例：合益大廈兩個窗都向西，`KEYS:["W","K"]`）。欄位說明見 README。
+  3. 寫 `unit.json`：複製現有單位的檔案修改。`config` 是原本模板「SITE CONFIG」的內容（`TID` 的值寫完整標籤如 `"3座"`；`HY`、`WN`、`WW`、`NEAR`、`LATLON`、`UNIT`、`EST`、`GRID`、`TABS`）；`text` 是左欄標題、引言、數字、註釋和「來源」面板（HTML 片段）。窗不是北窗／西窗時用 `WL`、`WNV`、`KEYS`（例：合益大廈兩個窗都向西，`KEYS:["W","K"]`）。欄位說明見 README。
   4. 在根目錄 `units.json` 加一個頁籤：`{"id":"…","tab":"<屋苑英文名>","unit":"<座數樓層室號>","dir":"<資料夾>"}`。`tab` 只寫屋苑英文名（例如 `Yoho Town`），`unit` 寫單位（例如 `3座29H`）；同屋苑多於一個單位時頁籤會自動加上 `unit`。`id` 是 `?u=` 網址，定了不要改。手機版頁籤下方的單位小字取自 `unit.json` 的 `text.mark`。
   5. 單位資料夾內可放一個轉址 `index.html`（指向 `../?u=<id>`），方便舊連結。
 - 發佈：GitHub Pages（main 分支、根目錄，已有 `.nojekyll`）：https://sang95630-ship-it.github.io/hk-unit-analysis/ 。如用 Artifact 工具發佈，**不能放 .bin 檔**，數據一律用 base64 JSON。

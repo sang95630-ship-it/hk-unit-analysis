@@ -70,7 +70,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 #play{min-height:40px;min-width:60px;border-radius:20px;border:0;background:#e9eef3;color:#0d1b2a;font-weight:700;cursor:pointer}
 #tm{font-weight:700;min-width:3.2em}
 </style>
-<p id="warn" role="note" style="margin:0;padding:8px 16px;text-align:center;font-size:14px;color:var(--sun)">風速數值復核中，暫勿用作揀窗或揀樓依據</p>
+<p id="warn" role="note" style="margin:0;padding:8px 16px;text-align:center;font-size:14px;color:var(--sun)">風只分三級，未通過驗證，只供粗略參考</p>
 <header id="hero"><div class="wrap">
 <div>
 <h1>3座29H<br>單位環境分析</h1>
@@ -198,7 +198,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 
 <section class="ch alt" id="c6"><div class="wrap">
 <div class="no">06 氣流</div>
-<h2 id="h6">8號西北最受風，窗前約0.4倍來風</h2>
+<h2 id="h6">客廳窗偏靜；8號西北未能確定</h2>
 <p class="lead" id="t8f">計算中…</p>
 <div class="cards" id="t8c" style="margin-bottom:22px"></div>
 <div class="cards" id="windc"></div>
@@ -211,7 +211,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 .wl i{flex:1;max-width:240px;height:10px;border-radius:2px;background:linear-gradient(90deg,#1b2a6b,#2f7fd1 25%,#43c59e 50%,#f2d43b 69%,#e5484d)}
 .big2{font-family:Archivo,sans-serif;font-weight:800;font-size:34px;line-height:1}
 </style>
-<h3 class="sub">2D 氣流模擬：29H 高度（約82米）水平切面，並列 3D 結果</h3>
+<h3 class="sub">2D 氣流模擬：29H 高度（約82米）水平切面，並列窗前分級</h3>
 <p class="lead" id="lbmf">載入模擬結果中…</p>
 <div class="seg" id="lbmseg" role="group" aria-label="風向個案" style="margin-bottom:12px"></div>
 <div class="two" style="align-items:start">
@@ -251,7 +251,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <tr><td>客廳窗直射（冬至）</td><td>0.3小時</td><td>0小時（大睡房窗2.4）</td><td class="dn">−0.3小時（3座西翼遮擋）</td></tr>
 <tr><td>八號風球受風「高」</td><td>14%時數</td><td>0%</td><td class="dn">西北及西南被8座、3座部分遮擋</td></tr>
 <tr><td>八號風球受風「中」</td><td>40%時數</td><td>26%時數</td><td class="dn">−14個百分點</td></tr>
-<tr><td>窗前風速比（最高，8號西北）</td><td>未計算</td><td>3D 1.5米：客廳窗 0.37、大睡房窗 0.41（未收斂）</td><td>新增氣流模擬</td></tr>
+<tr><td>8號西北窗前風速</td><td>未計算</td><td>不確定（各方法不一致）</td><td>新增氣流模擬</td></tr>
 </tbody></table>
 <p class="src">大廈輪廓及高度：地政總署 3D Spatial Data 3D-BIT00（圖格 6-NW-10C、10D、15A、15B，2026年版），屬 L1 模型（由佔地輪廓拉高），沒有露台細節。29樓高度按每層約2.85米推算。</p>
 </div></section>
@@ -277,7 +277,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <div class="risk">
 <div><span class="lv hi">高</span><h3>夏季西斜</h3><p>客廳及兩間睡房的主窗都向西：夏至約13:20–19:05直射（5.3–5.4小時）；春秋分客廳只有約1.1小時，大睡房約2.8小時。對策：西窗貼隔熱膜、換 Low-E 氣密窗，預留較強冷氣。</p></div>
 <div><span class="lv lo">低</span><h3>對望</h3><p>北翼末端與2座相距約11.6米，但H室北面牆只有冷氣機位，不構成窗對窗。西面最近是7座，客廳約38米、大睡房約49米。睇樓時核實窗位。</p></div>
-<div><span class="lv md">中</span><h3>8號西北（未解決風險）</h3><p>8號東北及東南（合共約74%時數）主窗在背風面。8號西北時 3D 隨格距加密上升：客廳窗 0.12→0.22→0.37，大睡房窗 0.30→0.39→0.41，未收斂，實際可能更高。數值是平均風速，未計陣風。</p></div>
+<div><span class="lv md">中</span><h3>8號西北（未解決風險）</h3><p>8號東北及東南（合共約74%時數）主窗在背風面。8號西北正面吹向主窗，但 2D、三種格距的 3D 和 OpenFOAM 結果不一致，風力大小未能確定。數值是平均風速，未計陣風。</p></div>
 <div><span class="lv lo">低至中</span><h3>對面A室事故</h3><p>銀行網上估價未見扣減，29H 本身不是凶宅；影響主要在轉售速度。</p></div>
 <div><span class="lv uk">未知</span><h3>Midtown 第3期資助房屋</h3><p>房協約720伙，約2028年落成，位置未確認，未納入模型。</p></div>
 <div><span class="lv lo">低</span><h3>地契及樓齡</h3><p>批約年期至2047年，《政府租契續期條例》已生效；樓齡22年，按揭一般沒有限制。</p></div>
@@ -313,8 +313,8 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 <li>模擬的雷諾數遠低於真實情況（真實約10⁷，模擬約10²–10³），渦流和尾流會比實際更大、更規則；結果只適合比較「哪裡較受風、哪裡較靜」，不能當作實際風速。</li>
 <li>模擬只計高於切面（約82米）的塔樓，忽略平台及低座建築；格距1.5米，窗前角隅氣流只有數格解像度，有一定誤差。</li>
 <li>風向：季候風按規劃署 200 米高空風數據（冬季東北偏北約20°；夏季南風約180°，取代原先假設的西南215°，原個案保留作比較）；八號風球取信號方向，元朗內陸實際風向會有偏差。</li>
-<li>3D 氣流：自寫 D3Q19 LBM，格距3米，域432×432×162米；雷諾數約10²，屬示意。窗前數值以2D為準；8號西北取較高的3D 1.5米值。收斂測試（3／2／1.5米）：客廳窗 0.12／0.22／0.37、細睡房窗 0.20／0.33／0.43、大睡房窗 0.30／0.39／0.41，整體未收斂，列作未解決風險。</li>
-<li>風速比是時間平均值，未計陣風；「平靜／微風」只描述相對來風的比例，不是蒲福氏風級。房間按平面圖間隔判斷，圖上沒有標示名稱。</li>
+<li>3D 氣流：自寫 D3Q19 LBM，格距3米，域432×432×162米；雷諾數約10²，屬示意。窗前分級由所有方法一併判斷：全部達來風兩成或以上為「較通風」，全部少於兩成為「偏靜」，否則為「不確定」。8號西北的 3D 收斂測試未收斂。</li>
+<li>風速比是時間平均值，未計陣風；「較通風／偏靜」只描述相對來風的比例，不是蒲福氏風級。房間按平面圖間隔判斷，圖上沒有標示名稱。</li>
 <li>以上均非專業風洞測試或 CFD 報告，亦非估價或投資建議。</li>
 </ul>
 <p class="src">本頁所有估算只供參考，並非專業估價或投資建議。</p>
@@ -389,11 +389,14 @@ const $=id=>document.getElementById(id);
 const TW=[['1',0,76],['2',1,38],['3',-1,0],['5',0,-38],['6',-1,-75],['7',-63,13],['8',-106,70],['9',-126,101]];
 const PAL=[[0,[27,42,107]],[.4,[47,127,209]],[.8,[67,197,158]],[1.1,[242,212,59]],[1.6,[229,72,77]]];
 const col=v=>{for(let i=1;i<PAL.length;i++){if(v<=PAL[i][0]||i===PAL.length-1){const [a,ca]=PAL[i-1],[b,cb]=PAL[i];const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return ca.map((c,k)=>Math.round(c+(cb[k]-c)*t));}}};
-const lv=r=>r<0.3?'平靜':r<0.7?'微風':r<1.0?'接近來風':'加速';
+// same rule as viewer.html: every method >= LT, every method < LT, or uncertain
+const LT=.2,lev=a=>a.every(x=>x>=LT)?'較通風':a.every(x=>x<LT)?'偏靜':'不確定';
 fetch('wind.json').then(r=>r.json()).then(W=>{
  const G=W.G,H=W.half,cv=$('lbm'),ctx=cv.getContext('2d');
  const cases=W.cases.map(c=>({...c,q:Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0)),v:Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;})}));
  let ci=3;
+ const P3={20:[.02,.05],215:[.13,.23],180:[.07,.11],45:[.04,.14],135:[.01,.08],225:[.09,.23],315:[.12,.30]},X3={315:{L:[.22,.37,.10],B:[.39,.41,.22]}};   // 3D 3 m; X3 = 3D 2 m, 3D 1.5 m, OpenFOAM fine
+ const est=(c,k)=>[c.p[k],P3[c.deg][k==='L'?0:1],...((X3[c.deg]||{})[k]||[])];
  const off=document.createElement('canvas');off.width=G;off.height=G;const octx=off.getContext('2d');
  const toPx=(E,N)=>[(E-(W.cx-H))/(2*H)*cv.width,((W.cy+H)-N)/(2*H)*cv.height];
  function draw(){const c=cases[ci],img=octx.createImageData(G,G);
@@ -408,14 +411,13 @@ fetch('wind.json').then(r=>r.json()).then(W=>{
   for(const [k,E,N] of [['L',-10.4,7.5],['B',-9.5,12.2]]){const [x,y]=toPx(E,N);ctx.fillStyle='#e5484d';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();}
   const a=(c.deg+180)*Math.PI/180,cx0=cv.width-44,cy0=44;ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx0-Math.sin(a)*22,cy0+Math.cos(a)*22);ctx.lineTo(cx0+Math.sin(a)*22,cy0-Math.cos(a)*22);ctx.stroke();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx0+Math.sin(a)*22,cy0-Math.cos(a)*22,5,0,7);ctx.fill();ctx.font='12px sans-serif';ctx.fillText('風向',cx0,cy0+40);ctx.fillText('N↑',22,20);
-  $('lbmp').innerHTML=[['客廳窗前','L'],['大睡房窗前','B']].map(([n,k])=>`<div class="card"><h3>${n}<small>${c.n}</small></h3><span class="big2">${c.p[k].toFixed(2)}</span> <span style="color:var(--mute)">2D・3D ${P3[c.deg][k==='L'?0:1].toFixed(2)}${c.deg===315?'（1.5米）':''}</span></div>`).join('');
+  $('lbmp').innerHTML=[['客廳窗前','L'],['大睡房窗前','B']].map(([n,k])=>`<div class="card"><h3>${n}<small>${c.n}</small></h3><span class="big2">${lev(est(c,k))}</span></div>`).join('');
  }
  $('lbmseg').innerHTML=cases.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ci}">${c.n}</button>`).join('');
  $('lbmseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.i;for(const x of $('lbmseg').children)x.setAttribute('aria-pressed',x===b);draw();});
- const P3={20:[.02,.05],215:[.13,.23],180:[.07,.11],45:[.04,.14],135:[.01,.08],225:[.09,.23],315:[.37,.41]};
- $('lbmall').innerHTML=`<div class="card" style="grid-column:1/-1"><h3>七個個案比較<small>風速比・2D／3D</small></h3>${cases.map(c=>{const q=P3[c.deg],cell=(a,b)=>`${a.toFixed(2)}／<b style="color:${c.deg===315?'var(--risk)':Math.abs(a-b)>=.1&&Math.abs(a-b)/a>.3?'var(--sun)':'inherit'}">${b.toFixed(2)}</b>`;return `<div class="row"><span>${c.n}</span><span class="num">客廳 ${cell(c.p.L,q[0])}・大睡房 ${cell(c.p.B,q[1])}</span></div>`;}).join('')}<p style="margin:8px 0 0;font-size:13px;color:var(--mute)">3D 格距3米；8號西北取1.5米值（紅色，未收斂）。橙色＝與2D相差超過30%且達0.1（未解決風險）。</p></div>`;
+ $('lbmall').innerHTML=`<div class="card" style="grid-column:1/-1"><h3>七個個案比較<small>窗前風的分級</small></h3>${cases.map(c=>`<div class="row"><span>${c.n}</span><span>客廳 ${lev(est(c,'L'))}・大睡房 ${lev(est(c,'B'))}</span></div>`).join('')}<details style="margin:10px 0 0;font-size:14px;color:var(--mute)"><summary style="cursor:pointer">技術資料：原始風速比（2D／3D 3米）</summary>${cases.map(c=>`<div class="row"><span>${c.n}</span><span class="num">客廳 ${est(c,'L').slice(0,2).map(x=>x.toFixed(2)).join('／')}・大睡房 ${est(c,'B').slice(0,2).map(x=>x.toFixed(2)).join('／')}</span></div>`).join('')}<p style="margin:8px 0 0">8號西北另有：3D 2米 客廳 0.22、大睡房 0.39；3D 1.5米 0.37、0.41；OpenFOAM 細格 0.10、0.22。各方法都未通過驗證，不應用來比較細微高低。</p></details></div>`;
  
- $('lbmf').innerHTML=`<b>客廳窗在凹位內</b>，七個風向 2D 只有 0.01–0.06；大睡房窗在北翼尖端，2D 0.08–0.32，以8號西南最高。<b>8號西北例外</b>：3D 隨格距加密上升，1.5米時客廳窗 0.37、大睡房窗 0.41，仍未完全收斂，屬未解決風險。8號東北及東南時主窗在背風面。`;
+ $('lbmf').innerHTML=`<b>客廳窗在凹位內</b>，七個風向中六個偏靜；大睡房窗在北翼尖端，吹西南風時較通風。<b>8號西北</b>正面吹向主窗，但各種計算方法結果不一致，未能確定。8號東北及東南時主窗在背風面。風速低不等於風壓低。`;
  draw();
 }).catch(()=>{$('lbmf').textContent='模擬結果載入失敗。';});
 }
@@ -507,7 +509,7 @@ const ex=x=>Math.max(...x.w.map(y=>y.e));
 const wtx=y=>y.c<=0?'背風':(y.e<0.05?'迎風但被'+y.b.object.userData.name+'擋':(y.b?'迎風，部分被'+y.b.object.userData.name+'擋':'直接迎風'));
 $('t8c').innerHTML=T8.map(x=>{const L=lvl(ex(x));return `<div class="card"><h3>${x.n}<small>${x.cnt}次・平均${Math.floor(x.avg)}時${Math.round(x.avg%1*60)}分</small></h3><div class="row"><span>佔八號總時數</span><span class="num">${Math.round(x.share*100)}%</span></div><div class="bar"><i style="width:${x.share*100}%;background:var(--wind)"></i></div>${x.w.map(y=>`<div class="row"><span>${y.n}</span><span>${wtx(y)}</span></div>`).join('')}<div class="row"><span>29H 受風程度</span><span style="color:${L[2]};font-weight:900">${L[1]}</span></div></div>`;}).join('');
 const sh=k=>Math.round(T8.filter(x=>lvl(ex(x))[0]===k).reduce((a,x)=>a+x.share,0)*100);
-$('t8f').innerHTML=`簡易迎風估算（只計迎風角度和遮擋，按懸掛時數加權）：約 <b>${sh('lo')}%</b> 時間低、<b>${sh('md')}%</b> 中、<b>${sh('hi')}%</b> 高。這個估算未計角隅加速和下沖氣流；按下方2D／3D氣流模擬，8號西北最受風，3D 1.5米格距約為來風0.4倍。`;
+$('t8f').innerHTML=`簡易迎風估算（只計迎風角度和遮擋，按懸掛時數加權）：約 <b>${sh('lo')}%</b> 時間低、<b>${sh('md')}%</b> 中、<b>${sh('hi')}%</b> 高。這個估算未計角隅加速和下沖氣流，只代表方向和遮擋，不代表風力大小。`;
 
 // view fan
 const FLS=Array.from({length:39},(_,i)=>i+1).filter(f=>f>1&&![4,14,24,34].includes(f));
