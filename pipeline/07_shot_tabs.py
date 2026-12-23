@@ -2,9 +2,10 @@
 For every tab: desktop 1600x900 and phone 390x844 screenshots, page errors, text-overflow checks, and no wind-ratio figures in the opening screen, window notes or labels in any of the 7 cases.
 Opens the month map in every tab, the sun comparison page, and every linked report (also with three.js blocked: a message must appear and the text must stay).
 Also clicks through all tabs in one page to confirm switching keeps a single frame.
-usage: python3 07_shot_tabs.py <repo-root> <out-prefix> [id,id|switch|sun|report]   (exit code 1 when a problem is found)
+Uses one single-unit and one multi-unit tab like a visitor (laptop 1366x650 and phone): text size, keyboard shortcuts, wind buttons in the sunlight mode, sources panel, finger swipes; and follows the chapter links of the reports.
+usage: python3 07_shot_tabs.py <repo-root> <out-prefix> [id,id|switch|sun|report|use]   (exit code 1 when a problem is found)
 Needs Playwright for Python and three.js: npm i --no-save three@0.160.0 in the repo root or the current folder, or THREE_DIR=<path of the three package>.
-The optional third argument limits the run to some tabs, or to the tab-switching test, the comparison page or the reports. JOBS=<n> pages run side by side (default 3).
+The optional third argument limits the run to some tabs, or to the tab-switching test, the comparison page, the reports or the visitor test. JOBS=<n> pages run side by side (default 3).
 Set CHROME=<path> to choose the browser; falls back to Playwright's bundled Chromium."""
 import asyncio,subprocess,time,sys,shutil,os,json,re,tempfile,socket
 from playwright.async_api import async_playwright
@@ -89,6 +90,54 @@ async def report(b,gate,f,w,h,tag,block=False):
             if empty:probs.append(f"{name}: {empty} sunlight figures not filled in")
         except Exception as e:probs.append(f"{name}: {str(e).splitlines()[0]}")
         await pg.close();print(f"{name} {time.time()-t0:.0f}s",flush=True)
+async def chapters(b,gate,f,w,h,tag):   # a chapter link has to arrive at its chapter
+    async with gate:
+        t0=time.time();name=f"chapters {f.split('/')[0]} {tag}";pg=await b.new_page(viewport={'width':w,'height':h});await pg.route('**/three/**',lambda r:r.abort())
+        try:
+            await pg.goto(f"http://localhost:{PORT}/{f}");await pg.wait_for_selector('#nav a')
+            ids=await pg.evaluate("[...document.querySelectorAll('#nav a')].map(a=>a.dataset.id)")
+            for i in [ids[-1],ids[1],ids[len(ids)//2]]:
+                await pg.evaluate("i=>document.querySelector(`#nav [data-id=${i}]`).click()",i)
+                for _ in range(30):   # smooth scrolling: wait until it arrives, at most 4.5 s
+                    await pg.wait_for_timeout(150);top,end=await pg.evaluate("i=>[document.getElementById(i).getBoundingClientRect().top,innerHeight+scrollY>=document.documentElement.scrollHeight-2]",i)
+                    if end and i==ids[-1] or -5<=top<=130:break
+                else:probs.append(f"{name}: link {i} stops {top:.0f}px from its chapter")
+        except Exception as e:probs.append(f"{name}: {str(e).splitlines()[0]}")
+        await pg.close();print(f"{name} {time.time()-t0:.0f}s",flush=True)
+STATE="()=>[document.querySelector('#wnote b').textContent,document.querySelector('.vm [aria-pressed=true]').dataset.v,document.querySelector('#auto').getAttribute('aria-pressed'),!!document.fullscreenElement]"
+async def use(b,gate,u,phone):
+    async with gate:
+        t0=time.time();name=f"use {u['id']} {'phone' if phone else 'laptop'}";cx=await b.new_context(viewport={'width':390,'height':844} if phone else {'width':1366,'height':650},is_mobile=phone,has_touch=phone)
+        # behaviour only: drawing is left out so that the test stays quick
+        await cx.add_init_script("for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=function(){};")
+        pg=await cx.new_page();pg.on('pageerror',lambda e:errs.append(f"{name}: {e}"));bad=lambda t:probs.append(f"{name}: {t}")
+        try:
+            await pg.goto(f"http://localhost:{PORT}/index.html?u={u['id']}");await pg.wait_for_selector('#view iframe',state='attached');fr=await (await pg.query_selector('#view iframe')).content_frame();await fr.wait_for_function(READY,timeout=60000);await pg.wait_for_timeout(900)
+            if phone:
+                cd=await cx.new_cdp_session(pg);v=await fr.locator('#view canvas').bounding_box();x,y=v['x']+v['width']/2,min(v['y']+v['height']*.7,760)
+                turn=lambda:fr.evaluate("[scrollY,document.querySelector('#cn').getAttribute('transform')]")
+                async def swipe(dx,dy):
+                    await cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+                    for i in range(1,11):await cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*i/10,'y':y+dy*i/10}]});await pg.wait_for_timeout(12)
+                    await cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await pg.wait_for_timeout(500)
+                await swipe(-150,0);a=await turn();await fr.evaluate('scrollTo(0,0)');await swipe(0,-200);z=await turn()
+                if a[0]:bad('sideways swipe on the 3D view scrolls the page')
+                if z[0]<100:bad('the page cannot be scrolled with a finger on the 3D view')
+            else:
+                small=await fr.evaluate("()=>{const S=+(/scale\\(([\\d.]+)/.exec(document.querySelector('#stage').style.transform)||[0,1])[1];return ['.lede','.nt','#sgM button','.wnote','.src','.fig .l','.tabs button'].map(q=>[q,parseFloat(getComputedStyle(document.querySelector(q)).fontSize)*S]).filter(x=>x[1]<10).map(x=>x[0]+' '+x[1].toFixed(1)+'px');}")
+                if small:bad('text too small on a laptop: '+', '.join(small))
+                s0=await fr.evaluate(STATE);await fr.focus('.tabs [data-t=S]');await pg.keyboard.press('Space');await pg.keyboard.press('Control+f');await pg.wait_for_timeout(300);s1=await fr.evaluate(STATE)
+                if s1!=s0 or not await fr.evaluate("document.querySelector('.tabs [data-t=S]').getAttribute('aria-pressed')==='true'"):bad(f'space or Ctrl+F on a button: {s0} -> {s1}')
+                await fr.click('.vm [data-v=S]');await fr.focus('#st');s0=await fr.evaluate(STATE);await pg.keyboard.press('ArrowRight');await pg.wait_for_timeout(100);s1=await fr.evaluate(STATE)
+                if s1!=s0:bad(f'arrow key on the time slider changes the wind: {s0} -> {s1}')
+                await fr.click('.vm [data-v=\"3\"]')
+            press=fr.tap if phone else fr.click
+            await press('.vm [data-v=S]');await press('#sgT button');await pg.wait_for_timeout(300);s=await fr.evaluate(STATE)
+            if s[1]=='S':bad('a wind button leaves the sunlight picture on')
+            await press('#srcb');await press('#srcx')
+            if await fr.evaluate("getComputedStyle(document.querySelector('#srcbox')).display")!='none':bad('sources panel does not close')
+        except Exception as e:bad(str(e).splitlines()[0])
+        await cx.close();print(f"{name} {time.time()-t0:.0f}s",flush=True)
 async def switch(b,gate):   # click through every tab, back to first; one frame only, URL follows
     async with gate:
         t0=time.time();pg=await b.new_page(viewport={'width':1600,'height':900});pg.on('pageerror',lambda e:errs.append(f"switch: {e}"))
@@ -110,8 +159,10 @@ async def main():
         jobs=[one(b,gate,u,w,h,tag) for w,h,tag in[(1600,900,'desk'),(390,844,'phone')] for u in units if not only or u['id'] in only]
         for w,h,tag in[(1600,900,'desk'),(390,844,'phone')]:
             if not only or 'sun' in only:jobs.append(sun(b,gate,w,h,tag))
-            if not only or 'report' in only:jobs.extend(report(b,gate,f,w,h,tag) for f in reports)
+            if not only or 'report' in only:jobs.extend(t(b,gate,f,w,h,tag) for f in reports for t in(report,chapters))
         if not only or 'report' in only:jobs.extend(report(b,gate,f,390,844,'phone',True) for f in reports)
+        if not only or 'use' in only:   # first single-unit tab and first multi-unit tab
+            multi=lambda u:'MULTI' in json.load(open(f"{site}/{u['dir']}/unit.json",encoding='utf-8'))['config'];jobs.extend(use(b,gate,x,p) for x in [next((u for u in units if multi(u)==k),None) for k in(False,True)] if x for p in(False,True))
         if not only or 'switch' in only:jobs.append(switch(b,gate))
         await asyncio.gather(*jobs);await b.close()
 try:asyncio.run(main())

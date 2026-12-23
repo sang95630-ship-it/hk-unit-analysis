@@ -326,9 +326,13 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--sun);ou
 const $=id=>document.getElementById(id);
 const CH=[['c1','時程'],['c2','價格'],['c3','比較'],['c4','座向'],['c5','日照'],['c6','氣流'],['c7','視野'],['c8','天際線'],['c9','風險'],['c10','結論']];
 $('nav').innerHTML=CH.map(([id,n])=>`<a href="#${id}" data-id="${id}">${n}</a>`).join('');
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of $('nav').children)a.classList.toggle('on',a.dataset.id===e.target.id);const a=$('nav').querySelector('.on');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'});}},{rootMargin:'-40% 0px -55% 0px'});
+// keep the marked chapter visible in the strip. Move the strip only: scrollIntoView would also stop a page scroll that is still running, so chapter links never arrived
+const keep=a=>{let b=$('nav');while(b&&b!==document.body&&b.scrollWidth<=b.clientWidth+1)b=b.parentElement;if(!b||b===document.body)return;const r=a.getBoundingClientRect(),v=b.getBoundingClientRect();if(r.left<v.left)b.scrollLeft+=r.left-v.left-8;else if(r.right>v.right)b.scrollLeft+=r.right-v.right+8;};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const a of $('nav').children)a.classList.toggle('on',a.dataset.id===e.target.id);const a=$('nav').querySelector('.on');if(a)keep(a);}},{rootMargin:'-40% 0px -55% 0px'});
 CH.forEach(([id])=>io.observe($(id)));
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const y=scrollY+80;const tops=CH.map(([id])=>$(id).offsetTop);let i=tops.findIndex(t=>t>y);if(i<0)i=tops.length;const k=e.key==='ArrowRight'?i:Math.max(0,i-2);const id=CH[Math.min(k,CH.length-1)][0];$(id).scrollIntoView();e.preventDefault();}});
+// browsers drop a chapter link pressed while the page is still gliding to another one: stop first, then go
+$('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',a.hash);scrollTo({top:scrollY,behavior:'instant'});requestAnimationFrame(()=>$(a.dataset.id).scrollIntoView());});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const y=scrollY+80;const tops=CH.map(([id])=>$(id).offsetTop);let i=tops.findIndex(t=>t>y);if(i<0)i=tops.length;const k=e.key==='ArrowRight'?i:Math.max(0,i-2);const id=CH[Math.min(k,CH.length-1)][0];$(id).scrollIntoView();e.preventDefault();}});
 
 // 02 price chart
 const P29=[[2003.65,2659,'一手'],[2005.97,4032],[2011.42,7258],[2014.73,9908],[2016.75,10415],[2024.79,11060,'480萬']];
@@ -394,7 +398,7 @@ const col=v=>{for(let i=1;i<PAL.length;i++){if(v<=PAL[i][0]||i===PAL.length-1){c
 const LT=.2,lev=a=>a.every(x=>x>=LT)?'較通風':a.every(x=>x<LT)?'偏靜':'不確定';
 fetch('../wind.json').then(r=>r.json()).then(W=>{
  const G=W.G,H=W.half,cv=$('lbm'),ctx=cv.getContext('2d');
- const cases=W.cases.map(c=>({...c,q:Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0)),v:Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;})}));
+ const cases=W.cases.map(c=>({...c,n:{215:'夏季西南風',180:'夏季南風'}[c.deg]||c.n,q:Uint8Array.from(atob(c.q),ch=>ch.charCodeAt(0)),v:Int8Array.from(atob(c.v),ch=>{const b=ch.charCodeAt(0);return b>127?b-256:b;})}));
  let ci=3;
  const P3={20:[.02,.05],215:[.13,.23],180:[.07,.11],45:[.04,.14],135:[.01,.08],225:[.09,.23],315:[.12,.30]},X3={315:{L:[.22,.37,.10],B:[.39,.41,.22]}};   // 3D 3 m; X3 = 3D 2 m, 3D 1.5 m, OpenFOAM fine
  const est=(c,k)=>[c.p[k],P3[c.deg][k==='L'?0:1],...((X3[c.deg]||{})[k]||[])];
@@ -540,7 +544,7 @@ $('t').addEventListener('input',e=>{t=+e.target.value;update();});
 const toggle=()=>{playing=!playing;$('play').textContent=playing?'暫停':'播放';if(playing&&t>=1200)t=330;};
 $('play').addEventListener('click',toggle);
 $('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen().catch(()=>{});}catch(e){}});
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle();}if(e.key==='f'||e.key==='F')$('fs').click();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|^A$/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();toggle();}if(e.key==='f'||e.key==='F')$('fs').click();});
 function setSeason(){const s=SEASONS[si],pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(s.doy,m);if(sp.alt>0)pts.push(CEN.clone().addScaledVector(V(sp.v),520));}
  pathGeo.setFromPoints(pts);path.computeLineDistances();const wv=V(fromV(wdeg()));warr.setDirection(wv.clone().negate());warr.position.copy(CEN).addScaledVector(wv,520).setY(200);}
 function update(){const s=SEASONS[si],sp=sunPos(s.doy,t);$('t').value=t;$('tm').textContent=hm(t);const up=sp.alt>0;
@@ -549,8 +553,8 @@ function update(){const s=SEASONS[si],sp=sunPos(s.doy,t);$('t').value=t;$('tm').
  const k=Math.min(1,Math.max(0,sp.alt/(30*R)));scene.background=up?skyL.clone().lerp(skyH,k):sky0;
  const st=WIN.map(w=>`<span class="dot ${lit(w,sp)?'on':''}"></span>${w.n}${lit(w,sp)?'直射':'無直射'}`).join('　');
  $('hud').innerHTML=`<b>${s.n} ${hm(t)}</b><br>太陽 ${up?`方位 ${Math.round(sp.az/R)}°・仰角 ${Math.round(sp.alt/R)}°`:'已落山'}<br>${st}<br><span style="color:#5ad1e6">風：${wname()}</span>`;}
-let last=performance.now();
-function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+let last=performance.now(),seen=true;new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;}).observe(stage);   // nothing to draw while the model is off the screen
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!seen){requestAnimationFrame(frame);return;}
  if(playing){t+=dt*110;if(t>=1200){t=1200;playing=false;$('play').textContent='播放';}update();}
  const wv=V(fromV(wdeg())),to=wv.clone().negate(),pe=new THREE.Vector3(-wv.z,0,wv.x),spd=ti?170:60,a=pgeo.attributes.position.array;
  for(let i=0;i<NP;i++){let x=a[i*3]+to.x*spd*dt,z=a[i*3+2]+to.z*spd*dt;if(Math.abs(x-CEN.x)>460||Math.abs(z-CEN.z)>460){const r=rnd(-450,450);x=CEN.x+wv.x*440+pe.x*r;z=CEN.z+wv.z*440+pe.z*r;}a[i*3]=x;a[i*3+2]=z;}
