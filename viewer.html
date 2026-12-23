@@ -49,7 +49,7 @@ button{font-family:inherit;color:inherit}:focus-visible{outline:2px solid var(--
 #drag{position:absolute;left:820px;bottom:122px;z-index:9;font-size:14px;color:var(--ink3);font-family:var(--mono)}
 </style>
 <div id="stage">
-<p id="warn" role="note">風速數值復核中，暫勿用作揀窗或揀樓依據</p>
+<p id="warn" role="note">風只分三級，未通過驗證，只供粗略參考</p>
 <div id="view"><div id="grain"></div><div id="pins"></div>
 <svg id="compass" viewBox="-33 -33 66 66" aria-hidden="true"><circle r="30" fill="none" stroke="currentColor" stroke-opacity=".3"/><g id="cn"><path d="M0-26L6-4H-6Z" fill="currentColor"/><text y="22" text-anchor="middle" font-size="12" font-family="IBM Plex Mono" fill="currentColor">N</text></g></svg>
 <div id="scale"><i id="sb"></i><span id="sl">50 m</span></div>
@@ -88,6 +88,7 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 .lede{font-size:17.5px;line-height:1.75;color:var(--ink2);margin:0 0 26px}
 .figs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 20px;margin:0 0 24px;padding:16px 0 0;border-top:1px solid var(--ink)}
 .fig .n{font-family:var(--mono);font-weight:300;font-size:42px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig .n.t{font-size:34px;line-height:1.24;letter-spacing:0}
 .fig .n small{font-family:var(--sans);font-size:15px;font-weight:400;margin-left:4px;color:var(--ink2)}
 .fig .l{font-size:13.5px;color:var(--ink3);margin-top:8px;line-height:1.45}
 .notes{display:flex;flex-direction:column;gap:13px}
@@ -120,6 +121,7 @@ h2{font-size:44px;line-height:1.24;font-weight:300;margin:0 0 20px;letter-spacin
 .tabs{display:flex;gap:0;margin:12px 0 0;border:1px solid var(--rule);width:max-content}.tabs button{background:transparent;border:0;padding:8px 16px;font-size:13.5px;cursor:pointer;color:var(--ink2)}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #wsec{height:240px!important}#wsec,#wcmp{display:none;width:352px;height:222px;margin:10px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 #srcbox{position:absolute;right:56px;top:88px;width:560px;max-height:760px;overflow:auto;z-index:40;background:var(--bg);border:1px solid var(--ink);padding:20px 24px;font-size:14px;line-height:1.7;color:var(--ink2);display:none}#srcbox h3{font-size:15px;color:var(--ink);margin:0 0 6px;font-weight:500}#srcbox ul{margin:0 0 14px;padding-left:18px}#srcbox b{color:var(--ink);font-weight:500}
+#srcbox details{margin:0 0 14px;border:1px solid var(--rule);padding:6px 10px}#srcbox summary{cursor:pointer;color:var(--ink);font-weight:500}#rawT{overflow-x:auto}#rawT table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:6px 0}#rawT th,#rawT td{padding:2px 8px 2px 0;text-align:right;font-weight:400;white-space:nowrap}#rawT th:first-child,#rawT th:nth-child(2){text-align:left}#rawT thead th{color:var(--ink);border-bottom:1px solid var(--rule)}
 .mob #srcbox{position:fixed;left:8px;right:8px;top:60px;width:auto;max-height:80vh}
 .flowdash{stroke-dasharray:5 8;animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-26}}
 .mob #wsec,.mob #wcmp{width:100%;height:auto}
@@ -168,7 +170,7 @@ body.mob{overflow:auto}
 .mob #top{position:sticky;top:0;left:auto;right:auto;padding:0 14px;background:var(--bg);height:52px;border-bottom:1px solid var(--rule)}
 .mob #mark span{display:none}.mob #mark{display:none}.mob #top{justify-content:flex-end}.mob .tb{height:32px;padding:0 8px;font-size:12.5px;white-space:nowrap}.mob #tools{gap:5px}.mob .hm,.mob #fs{display:none}
 .mob #panel,.mob #side{position:relative;left:auto;top:auto;width:auto;bottom:auto;padding:22px 16px 0}
-.mob h2{font-size:34px}.mob .lede{font-size:16.5px}.mob .fig .n{font-size:32px}
+.mob h2{font-size:34px}.mob .lede{font-size:16.5px}.mob .fig .n{font-size:32px}.mob .fig .n.t{font-size:26px}
 .mob .src{position:static;margin-top:22px}
 .mob #det{width:100%;height:auto;aspect-ratio:704/400}
 .mob #rail{position:sticky;bottom:0;left:auto;right:auto;background:var(--bg);padding:0 8px;border-top:1px solid var(--rule)}
@@ -245,11 +247,11 @@ const UL=await fetch('units.json').then(r=>r.json());const UQ=new URLSearchParam
 const UE=UL.units.find(x=>x.id===UQ)||UL.units[0];const DIR=UE.dir.replace(/\/?$/,'/');
 const UJ=await fetch(DIR+'unit.json').then(r=>r.json());const C=UJ.config,TX=UJ.text;
 // multi-unit tab (config.MULTI = file name): one scene, unit/floor/scenario are switched in place. HY stays the cut & 2D-slice height; UH = window height of the selected unit
-const MU=C.MULTI?await fetch(DIR+C.MULTI).then(r=>r.json()):null;const TID=C.TID,ME=C.ME,HY=C.HY;let WN=C.WN,WW=C.WW,UH=HY,SC=1,FUT=false;const NEAR=C.NEAR,LATLON=C.LATLON,UNIT=C.UNIT,CONV=C.CONV||{},BASIS=C.BASIS,PREF3D=!!C.PREF3D,TXT=C.TXT;
+const MU=C.MULTI?await fetch(DIR+C.MULTI).then(r=>r.json()):null;const TID=C.TID,ME=C.ME,HY=C.HY;let WN=C.WN,WW=C.WW,UH=HY,SC=1,FUT=false;const NEAR=C.NEAR,LATLON=C.LATLON,UNIT=C.UNIT,EST=C.EST||[];
 const GND=C.GROUND||['流浮山','1991–2020'],WL=C.WL||['北窗','西窗'],WNV=C.WNV||[[0,1],[-1,0]],KEYS=C.KEYS||['N','W'],WBOX=C.WBOX||[[3.4,.9],[.9,4.5]],GRID=C.GRID||'';
 const isMe=t=>Array.isArray(ME)?ME.includes(t):t===ME;const remap=p=>p?{N:p[KEYS[0]],W:p[KEYS[1]]}:p;
 // static text
-document.title=TX.title;$('#mk').textContent=TX.mark;$('#h2').innerHTML=TX.h2;$('#lede').innerHTML=TX.lede;$('#figs').innerHTML=TX.figs;$('#src').innerHTML=TX.src;$('#srcin').innerHTML=TX.srcbox;
+document.title=TX.title;$('#mk').textContent=TX.mark;$('#h2').innerHTML=TX.h2;$('#lede').innerHTML=TX.lede;$('#figs').innerHTML=TX.figs;$('#src').innerHTML=TX.src;$('#srcin').innerHTML=`<h3>怎樣看風的分級</h3><ul><li><b>較通風</b>：每種計算方法都得出窗前風速為來風的兩成或以上。</li><li><b>偏靜</b>：每種方法都少於兩成。</li><li><b>不確定</b>：不同方法的結果不一致，不能下結論。</li>${MU?'<li><b>夏季通風（同層比較）</b>：與同層 12 個單位比較，分「較好」和「較靜」兩組，組內不分高下。窗戶正面迎夏季風但計算值很低的單位，列為「不確定」。</li><li><b>正面迎八號</b>：只看窗的方向，與哪個八號風向相差 60° 以內。不代表風力大小。</li>':''}<li>所有方法都未通過風洞驗證，誤差可以同時偏向一邊。風速低不等於風壓低，亦未計陣風，不可用來判斷窗戶安全。</li></ul><details><summary>技術資料：原始風速比</summary><div id="rawT"></div></details>`+TX.srcbox;
 $('#notes').innerHTML=TX.notes+(UJ.links||[]).map(l=>`<div class="nt" style="--c:var(--ink)"><b>${l.label}</b><a href="${DIR+l.href}" target="_blank" rel="noopener">${l.text}</a></div>`).join('');
 // multi-unit controls: selector row on top of the case bar, 4th side tab with the comparison table (closed by default)
 if(MU){$('#caseBar').insertAdjacentHTML('afterbegin',`<div id="unitBar"><select id="uT" aria-label="座數"></select><select id="uR" aria-label="室號"></select><select id="uF" aria-label="樓層"></select><div id="scBar" role="group" aria-label="情景"><button type="button" data-s="1">現況</button><button type="button" data-s="2">日後</button></div></div>`);
@@ -408,7 +410,13 @@ function placePins(){const w=renderer.domElement.clientWidth||1920,h=renderer.do
  for(const p of MU?PINSM():PINS){q.copy(p.v).project(cam);const x=(q.x+1)/2*w,y=(1-q.y)/2*h;const off=(p.fu&&!FUT)||p.hide||q.z>1||x<-50||x>w+50||y<-50||y>h+50||(!mob&&(x<590||x>1490||y<96))||(mob&&(p===pA||p===pS));const ov=MU&&!off&&lapM(p,x,y,BX);p.e.style.opacity=off||ov?0:1;p.e.style.transform=`translate(${x}px,${y}px)`;}}
 
 // ---------- case UI ----------
-const lv=r=>r<0.3?'平靜':r<0.7?'微風':r<1.0?'接近來風':'加速';
+// rough wind level: every estimate at hand (2D, 3D, finer grids, other solver) has to fall on the same side of LT, else "uncertain"
+const LT=.2,LV={b:'較通風',q:'偏靜',u:'不確定'},WHY={b:'各方法一致',q:'各方法一致',u:'各方法不一致'};
+const lev=(a,t=LT)=>{const v=a.filter(x=>x!=null);return !v.length?'u':v.every(x=>x>=t)?'b':v.every(x=>x<t)?'q':'u';};
+const est=(c,i)=>[c.p[i?'W':'N'],...EST.map(([,m])=>(m[c.deg]||{})[KEYS[i]])],lvl=(c,i)=>lev(est(c,i));   // i: 0 = first window, 1 = second
+const UNSURE='「不確定」表示不同計算方法的結果不一致。',SAFE='風速低不等於風壓低，不可用來判斷窗戶安全。';
+const rawRows=(h,r)=>{$('#rawT').innerHTML=`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(q=>`<tr>${q.map((x,i)=>i<2?`<th>${x}</th>`:`<td>${x==null?'–':typeof x==='number'?x.toFixed(2):x}</td>`).join('')}</tr>`).join('')}</tbody></table>風速比 = 窗外 3 米平均風速 ÷ 來風在窗高的風速。未通過驗證，不應用來比較細微高低。`;};
+if(!MU)rawRows(['風向','窗','2D',...EST.map(e=>e[0]),'分級'],CASES.flatMap(c=>[0,1].map(i=>[c.full,WL[i],...est(c,i),LV[lvl(c,i)]])));
 function segs(){for(const [id,g] of [['#sgM','M'],['#sgT','T']])$(id).innerHTML=CASES.map((c,i)=>c.g!==g?'':`<button type="button" data-i="${i}" style="--wc:${c.c[0]}" aria-pressed="${i===ci}">${c.n}</button>`).join('');
  $('#chap').innerHTML=CASES.map((c,i)=>`<button type="button" data-i="${i}" style="--wc:${c.c[0]}" ${i===ci?'aria-current="step"':''}><i></i><span>${String(i+1).padStart(2,'0')}</span>${c.full}</button>`).join('');}
 const NS='http://www.w3.org/2000/svg',E=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
@@ -455,7 +463,7 @@ function detail(){if(MU)return detailM();const cv=$('#det'),x=cv.getContext('2d'
   x.globalAlpha=.75;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke();const an=Math.atan2(d-b,c2-a);x.beginPath();x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an-.5),d-9*Math.sin(an-.5));x.moveTo(c2,d);x.lineTo(c2-9*Math.cos(an+.5),d-9*Math.sin(an+.5));x.stroke();x.globalAlpha=1;}
  x.fillStyle=cssv('--risk');for(const [E2,N2] of [[WN[0],WN[1]],[WW[0],WW[1]]]){const [a,b]=toP(E2,N2);x.beginPath();x.arc(a,b,9,0,7);x.fill();}
  x.font='500 26px "Noto Sans TC",sans-serif';x.fillStyle=cssv('--ink');if(C.DETTOWER)for(const [t,E2,N2] of C.DETTOWER)x.fillText(t,toP(E2,N2)[0],toP(E2,N2)[1]);else for(const b of SITE){const t=TID[b.id];if(!t)continue;let cx=0,cz=0;for(const q of b.r){cx+=q[0];cz+=q[1];}cx/=b.r.length;cz/=b.r.length;const [px,py]=toP(cx,-cz);if(px>20&&px<Wd-20&&py>20&&py<Hd-20)x.fillText(t,px,py);}
- x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];const t2=(CONV[c.deg]||{}).g?' 2D ':' ';x.fillText(WL[0]+t2+c.p.N.toFixed(2),toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+t2+c.p.W.toFixed(2),toP(...DL[1])[0],toP(...DL[1])[1]);}
+ x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono",monospace';const DL=C.DETLAB||[[-3,19],[-38,6]];x.fillText(WL[0]+' '+LV[lvl(c,0)],toP(...DL[0])[0],toP(...DL[0])[1]);x.fillText(WL[1]+' '+LV[lvl(c,1)],toP(...DL[1])[0],toP(...DL[1])[1]);}
 function maxPoint(){const c=CASES[ci];let best=[0,0,0],low=[9,0,0];for(let E2=-60;E2<=40;E2+=2)for(let N2=-60;N2<=80;N2+=2){if(solid(E2,N2))continue;const v=vel(E2,N2);if(!v)continue;const m=Math.hypot(v[0],v[1]);
   const near=NEAR.some(([a,b])=>Math.hypot(E2-a,N2-b)<34);if(near&&m>best[0])best=[m,E2,N2];if(near&&m<low[0])low=[m,E2,N2];}return [best,low];}
 // ---------- N-S section through 2/3座 ----------
@@ -486,8 +494,8 @@ function section(){if(MU)return sectionM();const s=$('#wsec');s.innerHTML='';con
   if(Math.abs(face-ex)>3){P(`M${X(ex)},${Y(fh*.62)} C${X(face+sg*6)},${Y(fh*.62)} ${X(face+sg*2)},${Y(fh*.5)} ${X(face+sg*2)},${Y(fh*.3)} C${X(face+sg*2)},${Y(6)} ${X(face+sg*4)},${Y(2)} ${X(ex)},${Y(2)}`,c.c[2],2.6);}
   else P(`M${X(ex)},${Y(fh*.62)} L${X(ex-sg*6)},${Y(fh*.62)}`,c.c[2],2.6);
   lab(north?346:6,gy+15,north?'北面迎風・下沖氣流':'南面迎風・下沖氣流',north?'end':'start',c.c[2],700,11);}
- const strong=c.p.N>=.45;lab(6,gy+33,(g=>Math.abs(dE)>.3&&strong?(out?g[0]:g[1]):Math.abs(dE)>.3?(out?g[2]:g[3]):g[4])(C.GAPTXT||['⊙ 向西穿出窄縫','⊗ 向東穿入窄縫','⊙ 窄縫氣流向西（弱）','⊗ 窄縫氣流向東（弱）','窄縫內氣流較弱']),'start',c.c[2],700,11);
- lab(346,gy+33,`${WL[0]}風速比 ${(CONV[c.deg]||{}).g?'2D ':''}${c.p.N.toFixed(2)}`,'end','var(--risk)',700,12);}
+ const l0=lvl(c,0),strong=l0==='b';if(l0!=='u'&&!(strong&&Math.abs(dE)<=.3))lab(6,gy+33,(g=>Math.abs(dE)>.3&&strong?(out?g[0]:g[1]):Math.abs(dE)>.3?(out?g[2]:g[3]):g[4])(C.GAPTXT||['⊙ 向西穿出窄縫','⊗ 向東穿入窄縫','⊙ 窄縫氣流向西（弱）','⊗ 窄縫氣流向東（弱）','窄縫內氣流較弱']),'start',c.c[2],700,11);
+ lab(346,gy+33,`${WL[0]} ${LV[l0]}`,'end','var(--risk)',700,12);}
 function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx,svx){const m=c.w3,NN=m.secNN,NZ=m.secNZ,q=m.s,K=m.k;
  const sv=svx||((N,H)=>{const fx=(N-m.secN0)/m.secStep,fz=(H-1.5)/3;if(fx<0||fz<0||fx>NN-1||fz>NZ-1)return null;const x0=Math.floor(fx),z0=Math.floor(fz),x1=Math.min(NN-1,x0+1),z1=Math.min(NZ-1,z0+1),ax=fx-x0,az=fz-z0;
   if(q[(Math.round(fz)*NN+Math.round(fx))*2]===-128)return null;let u=0,w=0,ws=0;for(const [x,a] of [[x0,1-ax],[x1,ax]])for(const [z,b] of [[z0,1-az],[z1,az]]){const k=a*b,i=(z*NN+x)*2;if(!k||q[i]===-128)continue;u+=q[i]*k;w+=q[i+1]*k;ws+=k;}return ws<.2?null:[u*K/ws,w*K/ws];});
@@ -501,20 +509,14 @@ function stream3(c,s,X,Y,n0,n1,kx,lab,gy,gx,svx){const m=c.w3,NN=m.secNN,NZ=m.se
  lab(346,gy+15,'3D LBM 剖面內流向（時間平均）','end',c.c[2],700,11);}
 const TABS={P:['#det',C.TABS.P],S:['#wsec',C.TABS.S],C:['#wcmp',C.TABS.C],...(MU?{M:['#cmp','']}:{}),...(FA?{F:['#fp','']}:{})};
 const pickTab=b=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);for(const k in TABS)$(TABS[k][0]).style.display=k===b.dataset.t?'block':'none';$('#dcap').textContent=TABS[b.dataset.t][1];document.body.classList.toggle('cmpOn',b.dataset.t==='M');document.body.classList.toggle('fpOn',b.dataset.t==='F');if(FA)planM();if(MU){if(b.dataset.t!=='C')capM();if(b.dataset.t==='M'){const m=$('#cmp'),dh=()=>document.documentElement.scrollHeight;m.style.height='';if(mob){const h1=dh();m.style.display='none';$('#det').style.display='block';document.body.classList.remove('cmpOn');const d=h1-dh();$('#det').style.display='none';m.style.display='block';document.body.classList.add('cmpOn');if(d>0)m.style.height=Math.max(220,m.offsetHeight-d)+'px';}}}};document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>pickTab(b));
-function setNote(){if(MU)return noteM();const c=CASES[ci];const cv=CONV[c.deg];let t=cv&&c.w3?`<b>${c.full}</b>約佔八號風球總時數 ${c.share}%。`+(TXT.conv||'').replace('{N2D}',c.p.N.toFixed(2)):(c._base||'');
- if(c.w3){const p3=c.w3.p,f=(a,b)=>Math.abs(a-b)/Math.max(b,1e-6)>.3&&Math.abs(a-b)>=(C.DMIN||0);const rN=f(p3.N,c.p.N),rW=f(p3.W,c.p.W);
-  t+=`<br><b>3D對照</b>${WL[0]} ${p3.N.toFixed(2)}${cv?`，${cv.g||'2米'}格距 <b>${cv.N.toFixed(2)}</b>（${cv.nN||'加密後維持，以3D為準'}）`:rN?`（差${Math.round(Math.abs(p3.N-c.p.N)/c.p.N*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''},${WL[1]} ${p3.W.toFixed(2)}${cv?`，${cv.g||'2米'} ${cv.W.toFixed(2)}，${cv.W<0.3?'仍屬平靜':lv(cv.W)}${cv.nW?'（'+cv.nW+'）':''}`:rW?`（差${Math.round(Math.abs(p3.W-c.p.W)/c.p.W*100)}%・<span style="color:var(--risk);font-weight:700">未解決風險</span>）`:''}${cv?'。':'；'+BASIS+'。'}`;
-  if(PREF3D&&!cv){pN.set(WL[0]+' '+p3.N.toFixed(2),`3D・${lv(p3.N)}・2D ${c.p.N.toFixed(2)}`);pW.set(WL[1]+' '+p3.W.toFixed(2),`3D・${lv(p3.W)}・2D ${c.p.W.toFixed(2)}`);}else{pN.set(WL[0]+' '+(cv?cv.N:c.p.N).toFixed(2),cv?`3D ${cv.g||'2米'}・${lv(cv.N)}・2D ${c.p.N.toFixed(2)}`:`風速比・${lv(c.p.N)}・3D ${p3.N.toFixed(2)}`);pW.set(WL[1]+' '+(cv&&cv.g?cv.W:c.p.W).toFixed(2),cv&&cv.g?`3D ${cv.g}・${lv(cv.W)}・2D ${c.p.W.toFixed(2)}`:`風速比・${lv(c.p.W)}・3D ${p3.W.toFixed(2)}`);};}
- $('#wnote').innerHTML=t;}
+function setNote(){if(MU)return noteM();const c=CASES[ci],l=[lvl(c,0),lvl(c,1)];
+ $('#wnote').innerHTML=`<b>${c.full}</b>${c.g==='T'?`約佔八號風球總時數 ${c.share}%`:c.sub}。<br>${WL[0]}：<b>${LV[l[0]]}</b>；${WL[1]}：<b>${LV[l[1]]}</b>。${l.includes('u')?UNSURE:''}${c.g==='T'?SAFE:''}`;
+ pN.set(WL[0]+' '+LV[l[0]],WHY[l[0]]);pW.set(WL[1]+' '+LV[l[1]],WHY[l[1]]);}
 function setCase(i){ci=(i+CASES.length)%CASES.length;const c=CASES[ci];root.style.setProperty('--wind',c.c[0]);root.style.setProperty('--windLo',c.c[1]);root.style.setProperty('--windHi',c.c[2]);
  segs();ring();detail();section();compare();dashReset();arrow.material.color.set(c.c[0]);
  const t=(c.deg+180)*Math.PI/180,dE=Math.sin(t),dN=Math.cos(t),R0=SZ/2-30;arrow.position.set(CX-dE*R0,HY+.3,-(CY-dN*R0));arrow.rotation.z=Math.atan2(dN,dE);
  if(MU){resetParts();P3=[];lgeo.instanceCount=0;applyScen();applyMode();setNote();ensure3();return;}
- pN.set(WL[0]+' '+c.p.N.toFixed(2),'風速比・'+lv(c.p.N));pW.set(WL[1]+' '+c.p.W.toFixed(2),'風速比・'+lv(c.p.W));
- const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?(C.ACCLAB||'窄縫／角隅加速'):'最強風位置',b[0].toFixed(2));pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區',l[0].toFixed(2));
- const dir=c.g==='T'?`${c.full}約佔八號風球總時數 ${c.share}%。`:`${c.full}：${c.sub}。`;
- const nTxt=c.p.N>=0.7?TXT.nHi:c.p.N>=0.45?TXT.nMid:TXT.nLo;
- c._base=`<b>${c.full}</b>${dir}${nTxt}（${c.p.N.toFixed(2)}）；${TXT.w} ${c.p.W.toFixed(2)}，${lv(c.p.W)}。`;
+ const [b,l]=maxPoint();pA.v.set(b[1],HY,-b[2]);pA.set(b[0]>1.05?(C.ACCLAB||'窄縫／角隅加速'):'最強風位置','2D 示意');pS.v.set(l[1],HY,-l[2]);pS.set('背風靜區','2D 示意');
  resetParts();P3=[];lgeo.instanceCount=0;applyMode();setNote();ensure3();}
 document.addEventListener('click',e=>{const b=e.target.closest('#sgM button,#sgT button,#chap button');if(b){setCase(+b.dataset.i);prog=0;}});
 $('#prev').onclick=()=>{setCase(ci-1);prog=0;};$('#next').onclick=()=>{setCase(ci+1);prog=0;};
@@ -633,23 +635,28 @@ document.querySelectorAll('.vm .tb').forEach(b=>b.addEventListener('click',()=>{
 const RN={L:'客廳',B1:'睡房1',B2:'睡房2'},WK=['L','B1','B2'],TDEG=[45,135,225,315],SDEG=[215,180];
 let UN=null,FL=null,SORT=['u',1];const WMB=[];
 const w3v=(deg,u=UN,f=FL,sc=1)=>{const t=MU.w3[deg+(sc===2?'s2':'')];return t&&t[u]?t[u][f]:null;};
-const vals=o=>WK.map(k=>o&&o[k]).filter(v=>v!=null),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,f2=v=>v==null?'–':v.toFixed(2);
-const uLab=(u=UN,f=FL)=>`${MU.units[u].t}座${MU.units[u].r}室${f?` ${f}樓`:''}`,cName=d=>(CASES.find(c=>c.deg===d)||{}).n;
-// one row of the comparison: summer = mean of living + bedrooms over both summer cases; ty = highest window ratio over the four signal-8 cases
-function stat(u,f){let ty=null;for(const d of TDEG){const o=w3v(d,u,f);for(const k of WK)if(o&&o[k]!=null&&(!ty||o[k]>ty.v))ty={v:o[k],d,k};}
- const S=MU.sun[u][f].L[1],g=MU.gap[u][f].L[1];return {u,az:MU.units[u].az,face:MU.units[u].face,sum:avg(SDEG.map(d=>avg(vals(w3v(d,u,f)))).filter(v=>v!=null)),ty,tv:ty?ty.v:null,ss:S[1][0],sw:S[3][0],west:S[1][4],gap:g,...(FA?{pr:fpv(u,f).p,psf:fpv(u,f).q}:{})};}
+const vals=o=>WK.map(k=>o&&o[k]).filter(v=>v!=null),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const uLab=(u=UN,f=FL)=>`${MU.units[u].t}座${MU.units[u].r}室${f?` ${f}樓`:''}`;
+// one row of the comparison: sum = summer group on the same floor (mean of the three windows over both summer cases, 3D at this floor and 2D at 20/F must agree; GT sits in the empty gap between the two groups); fw = signal-8 direction within 60 deg of the window normal
+const GT=.1,GL={b:'較好',q:'較靜',u:'不確定'},GO={b:2,u:1,q:0},ad=(a,b)=>Math.abs(((a-b)%360+540)%360-180);
+const estM=(d,k,u=UN,f=FL)=>[(w3v(d,u,f)||{})[k],((MU.w2[d]||{})[u]||{})[k],...Object.keys(MU.conv||{}).filter(x=>+x.split('|')[0]===d).map(x=>((MU.conv[x][u]||{})[f]||{})[k])];
+// windows that face a summer wind head-on yet get very low values everywhere are not called quiet: low speed at a windward wall can still mean high pressure
+const head=(d,u=UN)=>SDEG.includes(d)&&ad(d,MU.units[u].az)<=60,HEAD='窗戶正面迎夏季風，計算值卻很低，所以列為不確定。';
+const lvlR=(d,k,sc)=>lev([...estM(d,k),...(sc===2?[(w3v(d,UN,FL,2)||{})[k]]:[])]),lvlM=(d,k,sc=1)=>{const v=lvlR(d,k,sc);return v==='q'&&head(d)?'u':v;};
+function stat(u,f){const m=g=>avg(SDEG.map(d=>avg(vals(g(d)))).filter(v=>v!=null)),s0=lev([m(d=>w3v(d,u,f)),m(d=>(MU.w2[d]||{})[u])],GT),sum=s0==='q'&&SDEG.some(d=>head(d,u))?'u':s0,fd=TDEG.find(d=>ad(d,MU.units[u].az)<=60),fw=CASES.find(c=>c.deg===fd)||null;
+ const S=MU.sun[u][f].L[1],g=MU.gap[u][f].L[1];return {u,az:MU.units[u].az,face:MU.units[u].face,sum,so:GO[sum],fw,fs:fw?fw.share:0,ss:S[1][0],sw:S[3][0],west:S[1][4],gap:g,...(FA?{pr:fpv(u,f).p,psf:fpv(u,f).q}:{})};}
 const rank=(rows,k,dir)=>{const me=rows.find(r=>r.u===UN)[k],R=v=>+v.toFixed(2),better=rows.filter(r=>dir*(R(r[k])-R(me))>0).length,same=rows.filter(r=>R(r[k])===R(me)).length;return `${same>1?'並列':''}第 ${better+1}`;};
 function panelM(){const o=stat(UN,FL),rows=Object.keys(MU.units).map(u=>stat(u,FL));
  $('#mk').textContent=TX.mark+'・'+uLab();$('#h2').innerHTML=`${MU.units[UN].t}座${MU.units[UN].r}室<br>望${o.face}`;
- $('#lede').innerHTML=`${FL}樓，客廳及兩個睡房都朝向方位角 ${o.az}°。同層 12 個單位之中，夏季通風${rank(rows,'sum',1)}，颱風時最高風速比由低至高${rank(rows,'tv',-1)}，夏至 14:00 後直射由少至多${rank(rows,'west',-1)}。`;
- $('#figs').innerHTML=`<div class="fig"><div class="n">${f2(o.sum)}</div><div class="l">夏季通風（兩個夏季風向、三個窗平均）</div></div><div class="fig"><div class="n">${f2(o.tv)}</div><div class="l">八號風球最高：${o.ty?`8號${cName(o.ty.d)}・${RN[o.ty.k]}`:'–'}</div></div><div class="fig"><div class="n">${o.ss.toFixed(1)}<small>／${o.sw.toFixed(1)} 時</small></div><div class="l">客廳夏至／冬至直射</div></div>`;}
-const COLS=[['u','單位'],['az','朝向'],['sum','夏季<br>通風'],['tv','八號<br>最高'],['ss','夏至<br>直射'],['sw','冬至<br>直射'],['gap','前方<br>樓距'],...(FA?[['pr','售價'],['psf','呎價']]:[])];
+ $('#lede').innerHTML=`${FL}樓，客廳及兩個睡房都朝向方位角 ${o.az}°。同層 12 個單位之中，夏季通風${o.sum==='u'?'未能確定':`屬${GL[o.sum]}的一組（${rows.filter(r=>r.sum===o.sum).length} 個）`}；夏至 14:00 後直射由少至多${rank(rows,'west',-1)}。`;
+ $('#figs').innerHTML=`<div class="fig"><div class="n t">${GL[o.sum]}</div><div class="l">夏季通風<br>（與同層單位比較）</div></div><div class="fig"><div class="n t">${o.fw?o.fw.n:'–'}</div><div class="l">八號風球正面迎風方向${o.fw?`（佔總時數 ${o.fw.share}%）`:''}</div></div><div class="fig"><div class="n">${o.ss.toFixed(1)}<small>／${o.sw.toFixed(1)} 時</small></div><div class="l">客廳夏至／冬至直射</div></div>`;}
+const COLS=[['u','單位'],['az','朝向'],['so','夏季<br>通風'],['fs','正面迎<br>八號'],['ss','夏至<br>直射'],['sw','冬至<br>直射'],['gap','前方<br>樓距'],...(FA?[['pr','售價'],['psf','呎價']]:[])];
 function tableM(){const rows=Object.keys(MU.units).map(u=>stat(u,FL)),[k,d]=SORT,val=r=>r[k]==null?(k==='gap'?1e4:-1):r[k];
  rows.sort((a,b)=>(k==='u'?(a.u<b.u?-1:1):val(a)-val(b))*d||(a.u<b.u?-1:1));
  $('#cmpF').innerHTML=MU.show.map(f=>`<button type="button" data-f="${f}" aria-pressed="${f===FL}">${f}樓</button>`).join('');
- $('#cmpT').innerHTML=`<thead><tr>${COLS.map(([c,t])=>`<th aria-sort="${c===k?(d>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c}">${t}<i>${c===k?(d>0?'▲':'▼'):''}</i></button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr data-u="${r.u}" ${r.u===UN?'class="on"':''}><th scope="row"><button type="button" data-u="${r.u}">${r.u}</button></th><td title="${r.face}">${r.az}°</td><td>${f2(r.sum)}</td><td title="${r.ty?`8號${cName(r.ty.d)} ${RN[r.ty.k]}`:''}">${f2(r.tv)}</td><td>${r.ss.toFixed(1)}</td><td>${r.sw.toFixed(1)}</td><td>${r.gap==null?'開揚':Math.round(r.gap)+'米'}</td>${FA?`<td>${usd(r.pr)}</td><td>${usd(r.psf)}</td>`:''}</tr>`).join('')}</tbody>`;}
+ $('#cmpT').innerHTML=`<thead><tr>${COLS.map(([c,t])=>`<th aria-sort="${c===k?(d>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c}">${t}<i>${c===k?(d>0?'▲':'▼'):''}</i></button></th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr data-u="${r.u}" ${r.u===UN?'class="on"':''}><th scope="row"><button type="button" data-u="${r.u}">${r.u}</button></th><td title="${r.face}">${r.az}°</td><td>${GL[r.sum]}</td><td title="${r.fw?`佔八號總時數 ${r.fw.share}%`:''}">${r.fw?r.fw.n:'–'}</td><td>${r.ss.toFixed(1)}</td><td>${r.sw.toFixed(1)}</td><td>${r.gap==null?'開揚':Math.round(r.gap)+'米'}</td>${FA?`<td>${usd(r.pr)}</td><td>${usd(r.psf)}</td>`:''}</tr>`).join('')}</tbody>`;}
 function capM(){const t=document.querySelector('.tabs button[aria-pressed=true]').dataset.t,c=CASES[ci],d3=mode3&&c.w3&&c.w3.f;
- $('#dcap').textContent=t==='P'?`窗前約 72 × 41 米・北向上・${d3?`${FL}樓 3D`:'20樓 2D'}`:t==='S'?`沿客廳窗正前方・紅點為${FL}樓`:t==='M'?FA?'現況・3D・點欄名排序・左右捲動看售價':'現況・3D・點欄名排序，點單位切換':C.TABS.C;if(t==='M'&&FA&&C.PRICENOTE)$('#dcap').insertAdjacentHTML('beforeend','<br>'+C.PRICENOTE);}
+ $('#dcap').textContent=t==='P'?`窗前約 72 × 41 米・北向上・${d3?`${FL}樓 3D`:'20樓 2D'}`:t==='S'?`沿客廳窗正前方・紅點為${FL}樓`:t==='M'?FA?'現況・同層比較・點欄名排序・左右捲動看售價':'現況・同層比較・點欄名排序，點單位切換':C.TABS.C;if(t==='M'&&FA&&C.PRICENOTE)$('#dcap').insertAdjacentHTML('beforeend','<br>'+C.PRICENOTE);}
 // horizontal 3 m slices of the 3D field at the selected floor (fallback: 2D slice)
 function velF(E,N){const m=CASES[ci].w3;if(!(mode3&&m&&m.f))return solid(E,N)?null:vel(E,N);const S=m.sl,G=S.G,z=S.floors.indexOf(FL),fx=(E-S.x0)/S.step,fy=(N-S.y0)/S.step;if(z<0||fx<0||fy<0||fx>G-1||fy>G-1)return null;
  const x0=Math.floor(fx),y0=Math.floor(fy),x1=Math.min(G-1,x0+1),y1=Math.min(G-1,y0+1),ax=fx-x0,ay=fy-y0;let u=0,v=0,ws=0;
@@ -660,9 +667,9 @@ function detailM(){const cv=$('#det'),x=cv.getContext('2d'),Wd=cv.width,Hd=cv.he
  x.strokeStyle=cssv('--ink');x.lineWidth=2;for(let a=e0+2;a<e1;a+=4)for(let b=n0+2;b<n1;b+=4){const v=velF(a,b);if(!v)continue;const m=Math.hypot(v[0],v[1]);if(m<.05)continue;const L=Math.min(3.6,m*3.2),[p,q]=toP(a,b),[r,s]=toP(a+v[0]/m*L,b+v[1]/m*L),an=Math.atan2(s-q,r-p);
   x.globalAlpha=.75;x.beginPath();x.moveTo(p,q);x.lineTo(r,s);for(const t of[-.5,.5]){x.moveTo(r,s);x.lineTo(r-9*Math.cos(an+t),s-9*Math.sin(an+t));}x.stroke();}x.globalAlpha=1;
  x.lineWidth=2;for(const b of SITE){if(b.t<h||Math.max(0,b.b)>h||(b.s===2&&!FUT)||b.v)continue;x.fillStyle=cssv(b.s===2?'--fut':'--city');x.beginPath();b.r.forEach(([a,z],i)=>x[i?'lineTo':'moveTo'](...toP(a,-z)));x.closePath();x.fill();x.stroke();}
- const o=(mode3?w3v(c.deg,UN,FL,FUT?2:1):null)||(MU.w2[c.deg]||{})[UN];x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono","Noto Sans TC",monospace';
+ const sc=FUT?2:1;x.fillStyle=cssv('--risk');x.font='700 22px "IBM Plex Mono","Noto Sans TC",monospace';
  const Q=WK.map(k=>[k,...toP(...MU.units[UN].win[k].p)]).sort((a,b)=>a[2]-b[2]),my2=Math.max(44,Math.min(Hd-44,Q[1][2])),rt=n[0]<0;
- Q.forEach(([k,a,b],i)=>{x.beginPath();x.arc(a,b,8,0,7);x.fill();if(!o)return;const t=RN[k]+' '+f2(o[k]),tw=x.measureText(t).width,tx=Math.max(4,Math.min(Wd-tw-4,rt?Q[1][1]+46:Q[1][1]-46-tw)),ty=my2+(i-1)*30;
+ Q.forEach(([k,a,b],i)=>{x.beginPath();x.arc(a,b,8,0,7);x.fill();const t=RN[k]+' '+LV[lvlM(c.deg,k,sc)],tw=x.measureText(t).width,tx=Math.max(4,Math.min(Wd-tw-4,rt?Q[1][1]+46:Q[1][1]-46-tw)),ty=my2+(i-1)*30;
   x.strokeStyle=cssv('--risk');x.lineWidth=1.5;x.beginPath();x.moveTo(a,b);x.lineTo(rt?tx-4:tx+tw+4,ty);x.stroke();x.strokeStyle=cssv('--city');x.lineWidth=6;x.lineJoin='round';x.strokeText(t,tx,ty+8);x.fillText(t,tx,ty+8);});}
 function sectionM(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],u=MU.units[UN],n=u.win.L.n,p=u.win.L.p,gy=196,n0=-56,n1=114,kx=340/(n1-n0),ky=1.28,X=a=>6+(a-n0)*kx,Y=h=>gy-h*ky;
  for(const b of SITE){if(b.v||(b.s===2&&!FUT))continue;const t=[];b.r.forEach(([x1,z1],i)=>{const [x2,z2]=b.r[(i+1)%b.r.length],d=(x,z)=>(x-p[0])*-n[1]+(-z-p[1])*n[0],a=d(x1,z1),e=d(x2,z2);if(a*e<0){const q=a/(a-e),x=x1+(x2-x1)*q,z=z1+(z2-z1)*q;t.push((x-p[0])*n[0]+(-z-p[1])*n[1]);}});
@@ -672,18 +679,16 @@ function sectionM(){const s=$('#wsec');s.innerHTML='';const c=CASES[ci],u=MU.uni
  if(mode3&&c.w3)stream3(c,s,X,Y,n0,n1,kx,lab,gy,0,(a,h)=>{const v=vel3(c.w3,p[0]+n[0]*a,p[1]+n[1]*a,h);return v&&[v[0]*n[0]+v[1]*n[1],v[2]];});
  lab(6,14,'屋內','start','var(--ink)',700,13);lab(346,14,'望'+u.face,'end','var(--ink)',700,13);
  const g=MU.gap[UN][FL].L[FUT?2:1];E('line',{x1:X(0),y1:Y(UH),x2:X(Math.min(n1,g||n1)),y2:Y(UH),stroke:'var(--risk)','stroke-width':1.2,'stroke-dasharray':'3 3'},s);E('circle',{cx:X(0),cy:Y(UH),r:4.4,fill:'var(--risk)'},s);
- const o=w3v(c.deg,UN,FL,FUT?2:1);lab(6,gy+33,g?`正前方 ${g} 米有建築`:'正前方 480 米內沒有同高建築','start','var(--ink2)',400,11);if(o)lab(346,gy+33,`客廳 ${f2(o.L)}`,'end','var(--risk)',700,12);}
-function noteM(){const c=CASES[ci],sc=FUT?2:1,o=w3v(c.deg,UN,FL,sc),b=w3v(c.deg),a20=w3v(c.deg,UN,'20'),d2=(MU.w2[c.deg]||{})[UN];
- let t=`<b>${c.full}</b>${c.g==='T'?`約佔八號風球總時數 ${c.share}%`:c.sub}。`;
- if(o)t+=FUT?`${FL}樓由現況到日後：${WK.map(k=>`${RN[k]} ${f2(b[k])}→<b>${f2(o[k])}</b>`).join('、')}。`:`${FL}樓窗前風速比：${WK.map(k=>`${RN[k]} <b>${f2(o[k])}</b>`).join('、')}（客廳${lv(o.L)}）。`;
- if(a20&&d2&&!FUT){const df=Math.abs(a20.L-d2.L)/Math.max(d2.L,1e-6);t+=`<br><b>2D對照</b>20樓客廳 3D ${f2(a20.L)}、2D ${f2(d2.L)}，差 ${Math.round(df*100)}%${df>.3?'・<span style="color:var(--risk);font-weight:700">未解決風險</span>':''}。`;}
- for(const k in MU.conv||{}){const [d,g]=k.split('|');if(+d===c.deg&&MU.conv[k][UN]&&!FUT){const q=MU.conv[k][UN][FL];t+=`<br><b>${g.replace('m','')} 米格距</b>${WK.map(w=>`${RN[w]} ${f2(q[w])}`).join('、')}。`;}}
- $('#wnote').innerHTML=t;const v=mode3&&o?o:d2,tag=mode3&&o?`3D・${FL}樓`:'2D・20樓';if(v){pN.set('客廳 '+f2(v.L),`${tag}・${lv(v.L)}`);pW.set(`睡房 ${f2(v.B1)}／${f2(v.B2)}`,'睡房1／睡房2');}capM();}
+ lab(6,gy+33,g?`正前方 ${g} 米有建築`:'正前方 480 米內沒有同高建築','start','var(--ink2)',400,11);lab(346,gy+33,`客廳 ${LV[lvlM(c.deg,'L',FUT?2:1)]}`,'end','var(--risk)',700,12);}
+function noteM(){const c=CASES[ci],sc=FUT?2:1,l=WK.map(k=>lvlM(c.deg,k,sc)),b=WK.map(k=>lvlM(c.deg,k)),hd=WK.some(k=>head(c.deg)&&lvlR(c.deg,k,sc)==='q'),mix=WK.some(k=>lvlR(c.deg,k,sc)==='u'),why=k=>head(c.deg)&&lvlR(c.deg,k,sc)==='q'?'迎風但計算值低':WHY[lvlM(c.deg,k,sc)];
+ $('#wnote').innerHTML=`<b>${c.full}</b>${c.g==='T'?`約佔八號風球總時數 ${c.share}%`:c.sub}。<br>${FL}樓${FUT?'由現況到日後':'窗前'}：${WK.map((k,i)=>`${RN[k]} ${FUT?LV[b[i]]+'→':''}<b>${LV[l[i]]}</b>`).join('、')}。${mix?UNSURE:''}${hd?HEAD:''}${c.g==='T'?SAFE:''}`;
+ pN.set('客廳 '+LV[l[0]],`${FL}樓・${why('L')}`);pW.set(`睡房 ${l[1]===l[2]?LV[l[1]]:LV[l[1]]+'／'+LV[l[2]]}`,'睡房1／睡房2');capM();}
+function rawM(){const cv=Object.keys(MU.conv||{});rawRows(['風向','窗',`3D ${FL}樓`,'2D 20樓',...cv.map(x=>`3D ${x.split('|')[1].replace('m','')} 米格距`),'分級'],CASES.flatMap(c=>WK.map(k=>[c.full,RN[k],(w3v(c.deg)||{})[k],((MU.w2[c.deg]||{})[UN]||{})[k],...cv.map(x=>+x.split('|')[0]===c.deg?((MU.conv[x][UN]||{})[FL]||{})[k]:null),LV[lvlM(c.deg,k)]])));}
 // multi-unit tab: unit pins first, then place names that do not overlap anything already placed
 const PINSM=()=>[pN,pW,...PINS.filter(p=>p!==pN&&p!==pW)];
 function lapM(p,x,y,B){const c=p.b.textContent+p.s.textContent;if(p.szk!==c){const e=p.e.querySelector('.cap');p.sz=[e.offsetWidth,e.offsetHeight];p.szk=c;}const [cw,ch]=p.sz,t=p.cls==='tiny',L=t?x-cw/2:(p.cls||'').includes('l')?x-cw:x,U=t?y-ch/2:y-(p.lift||56)-ch,b=[L,U,L+cw,U+ch];
  if(t&&B.some(o=>b[0]<o[2]+4&&b[2]>o[0]-4&&b[1]<o[3]+2&&b[3]>o[1]-2))return true;B.push(b);return false;}
-function viewM(){const c=CASES[ci],u=MU.units[UN],ad=(a,b)=>Math.abs(((a-b)%360+540)%360-180),o=[u.az+28,u.az-28].sort((a,b)=>Math.abs(ad(a,c.deg)-90)-Math.abs(ad(b,c.deg)-90))[0],top=!mode3&&!sunMode,az=(top?u.az:o)*Math.PI/180,el=(top?58:38)*Math.PI/180,t=new T.Vector3(WN[0]+u.win.L.n[0]*14,Math.max(24,UH*(mob?.88:.62)),-(WN[1]+u.win.L.n[1]*14));
+function viewM(){const c=CASES[ci],u=MU.units[UN],o=[u.az+28,u.az-28].sort((a,b)=>Math.abs(ad(a,c.deg)-90)-Math.abs(ad(b,c.deg)-90))[0],top=!mode3&&!sunMode,az=(top?u.az:o)*Math.PI/180,el=(top?58:38)*Math.PI/180,t=new T.Vector3(WN[0]+u.win.L.n[0]*14,Math.max(24,UH*(mob?.88:.62)),-(WN[1]+u.win.L.n[1]*14));
  dl.position.set(Math.sin(az-.7)*300,420,-Math.cos(az-.7)*300);   // keep the visible façade lit
  return {p:new T.Vector3(t.x+Math.sin(az)*Math.cos(el)*900,t.y+Math.sin(el)*900,t.z-Math.cos(az)*Math.cos(el)*900),t,z:mob?1.1:1};}
 function sstM(){SST=MU.seas.map((_,i)=>{const o={};for(const k of WK){const x=MU.sun[UN][FL][k][FUT?2:1][i];o[RN[k]]={h:x[0],f:x[1],l:x[2]};}return o;});}
@@ -751,12 +756,12 @@ function pickUnit(u,f,move=true){if(FL!==f)PF=+f;UN=u;FL=f;const w=MU.units[u].w
  WK.forEach((k,i)=>{const m=WMB[i],q=w[k];m.position.set(q.p[0]+q.n[0]*.3,UH,-(q.p[1]+q.n[1]*.3));m.rotation.y=Math.atan2(q.n[0],-q.n[1]);});
  pN.v.set(WN[0],UH,-WN[1]);pW.v.set(WW[0],UH,-WW[1]);
  SWIN=WK.map(k=>({n:RN[k],p:new T.Vector3(w[k].p[0]+w[k].n[0]*.6,UH,-(w[k].p[1]+w[k].n[1]*.6)),nv:new T.Vector3(w[k].n[0],0,-w[k].n[1])}));
- panelM();tableM();if(FA){planM();priceM();if(mob&&FA.units[u])planTxt(u).catch(()=>{});}if(!move)return;detail();section();noteM();if(sunG){sstM();sunPath();sunUpd();}goView();}
+ panelM();tableM();rawM();if(FA){planM();priceM();if(mob&&FA.units[u])planTxt(u).catch(()=>{});}if(!move)return;detail();section();noteM();if(sunG){sstM();sunPath();sunUpd();}goView();}
 function initM(){if(FA){initF();initPeek();}const g=new T.BoxGeometry(1,2,.5);for(const w of [2.9,1.9,1.9]){const m=new T.Mesh(g,M.win);m.scale.x=w;scene.add(m);WMB.push(m);}pA.hide=pS.hide=true;
  const first=t=>Object.keys(MU.units).find(u=>MU.units[u].t===t),id=(t,r)=>Object.keys(MU.units).find(u=>MU.units[u].t===t&&MU.units[u].r===r);
  $('#uT').onchange=e=>pickUnit(first(e.target.value),FL);$('#uR').onchange=e=>pickUnit(id($('#uT').value,e.target.value),FL);$('#uF').onchange=e=>{PF=+e.target.value;pickUnit(UN,e.target.value);};
  $('#scBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;SC=+b.dataset.s;applyScen();if(sunMode){sstM();sunPath();sunUpd();detail();section();noteM();}else{resetParts();P3=[];lgeo.instanceCount=0;detail();ensure3();}};
- $('#cmp').onclick=e=>{const b=e.target.closest('[data-k],[data-f],tr[data-u]');if(!b)return;if(b.dataset.k){SORT=[b.dataset.k,SORT[0]===b.dataset.k?-SORT[1]:['sum','sw','gap'].includes(b.dataset.k)?-1:1];tableM();}else if(b.dataset.f){PF=+b.dataset.f;pickUnit(UN,b.dataset.f);}else pickUnit(b.dataset.u,FL);};
+ $('#cmp').onclick=e=>{const b=e.target.closest('[data-k],[data-f],tr[data-u]');if(!b)return;if(b.dataset.k){SORT=[b.dataset.k,SORT[0]===b.dataset.k?-SORT[1]:['so','sw','gap'].includes(b.dataset.k)?-1:1];tableM();}else if(b.dataset.f){PF=+b.dataset.f;pickUnit(UN,b.dataset.f);}else pickUnit(b.dataset.u,FL);};
  pickUnit(...C.DEF,false);}
 
 // ---------- loop ----------
