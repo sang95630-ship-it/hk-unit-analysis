@@ -74,7 +74,7 @@ python3 05_lbm3d.py <deg> 1.5      # 1.5 米約 60 分鐘（4 核）：2 米仍�
 - 新增單位的步驟：
   1. 建立資料夾，放 `config.json`（第 3 步）。
   2. 跑 pipeline（第 4 步），把 site.json、wind.json、env.json、w3d.json（`{"tags":[deg...]}`）及各個 w3d_<deg>.json 放入資料夾。
-  3. 寫 `unit.json`：複製現有單位的檔案修改。`config` 是原本模板「SITE CONFIG」的內容（`TID` 的值寫完整標籤如 `"3座"`；`HY`、`WN`、`WW`、`NEAR`、`LATLON`、`UNIT`、`EST`、`GRID`、`TABS`）；`text` 是左欄標題、引言、數字、註釋和「來源」面板（HTML 片段）。窗不是北窗／西窗時用 `WL`、`WNV`、`KEYS`（例：合益大廈兩個窗都向西，`KEYS:["W","K"]`）。欄位說明見 README。
+  3. 寫 `unit.json`：複製現有單位的檔案修改。`config` 是原本模板「SITE CONFIG」的內容（`TID` 的值寫完整標籤如 `"3座"`；`HY`、`WN`、`WW`、`NEAR`、`LATLON`、`UNIT`、`EST`、`GRID`、`TABS`）；`text` 是左欄標題、引言、數字、註釋和「來源」面板（HTML 片段）。窗不是北窗／西窗時用 `WL`、`WNV`、`KEYS`（例：合益大廈兩個窗都向西，`KEYS:["W","K"]`）。窗高查證後只重算日照、不重算風時，加 `SY`（日照專用窗高），`HY` 保持等於風模擬的 `slice_h`，並更新 `10_check_sun.mjs` 的 `REF`。欄位說明見 README。
   4. 在根目錄 `units.json` 加一個頁籤：`{"id":"…","tab":"<屋苑英文名>","unit":"<座數樓層室號>","dir":"<資料夾>"}`。`tab` 只寫屋苑英文名（例如 `Yoho Town`），`unit` 寫單位（例如 `3座29H`）；同屋苑多於一個單位時頁籤會自動加上 `unit`。`id` 是 `?u=` 網址，定了不要改。手機版頁籤下方的單位小字取自 `unit.json` 的 `text.mark`。
   5. 單位資料夾內可放一個轉址 `index.html`（指向 `../?u=<id>`），方便舊連結。
 - 發佈：GitHub Pages（main 分支、根目錄，已有 `.nojekyll`）：https://sang95630-ship-it.github.io/hk-unit-analysis/ 。如用 Artifact 工具發佈，**不能放 .bin 檔**，數據一律用 base64 JSON。

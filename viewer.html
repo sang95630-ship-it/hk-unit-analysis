@@ -277,7 +277,7 @@ const UE=UL.units.find(x=>x.id===UQ)||UL.units[0];const DIR=UE.dir.replace(/\/?$
 const SITEQ=getJ(DIR+'site.json','大廈模型'),SUNQ=import('./sun.js').catch(e=>{throw bad('日照計算程式',e);});SUNQ.catch(()=>{});
 const DATA=Promise.all([SITEQ,...[['wind.json','風場數據'],['env.json','地圖及氣候數據']].map(([f,zh])=>getJ(DIR+f,zh))].concat(fetch(DIR+'w3d.json').then(r=>r.json()).catch(()=>null)));DATA.catch(()=>{});
 const UJ=await getJ(DIR+'unit.json','單位資料');const C=UJ.config,TX=UJ.text;
-const TID=C.TID,ME=C.ME,HY=C.HY;let WN=C.WN,WW=C.WW,UH=HY,SC=1,FUT=false;const NEAR=C.NEAR,LATLON=C.LATLON,UNIT=C.UNIT,EST=C.EST||[];
+const TID=C.TID,ME=C.ME,HY=C.HY,SY=C.SY??HY;/* HY = height of the wind cut, SY = window height for sunlight only */let WN=C.WN,WW=C.WW,UH=HY,SC=1,FUT=false;const NEAR=C.NEAR,LATLON=C.LATLON,UNIT=C.UNIT,EST=C.EST||[];
 const GND=C.GROUND||['流浮山','1991–2020'],WL=C.WL||['北窗','西窗'],WNV=C.WNV||[[0,1],[-1,0]],KEYS=C.KEYS||['N','W'],WBOX=C.WBOX||[[3.4,.9],[.9,4.5]],GRID=C.GRID||'';
 const isMe=t=>Array.isArray(ME)?ME.includes(t):t===ME;const remap=p=>p?{N:p[KEYS[0]],W:p[KEYS[1]]}:p;
 // static text
@@ -297,7 +297,7 @@ else if(!TX.h2)$('#h2').textContent=TX.mark;
 // sunlight hours of the two windows: ready before the 3D picture, and still shown when the 3D picture cannot be loaded. SB = buildings that block the sun: 1 = now, 2 = with future buildings
 let SL=null,SB=null,SST=null,SWIN=null;
 const SUNR=Promise.all([SITEQ,SUNQ]).then(([site,L])=>{SL=L;SB={1:L.blockers(site),2:L.blockers(site,true)};if(C.MULTI)return;
- SWIN=[[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,q,v])=>({name:n,...L.win(q[0],q[1],HY,v)}));SST=L.SEASONS.map(x=>Object.fromEntries(SWIN.map(w=>[w.name,L.day(SB[1],w,x.doy,LATLON)])));sunText();});SUNR.catch(()=>{});
+ SWIN=[[WL[0],WN,WNV[0]],[WL[1],WW,WNV[1]]].map(([n,q,v])=>({name:n,...L.win(q[0],q[1],SY,v)}));SST=L.SEASONS.map(x=>Object.fromEntries(SWIN.map(w=>[w.name,L.day(SB[1],w,x.doy,LATLON)])));sunText();});SUNR.catch(()=>{});
 // stage scale / phone layout: no 3D needed
 const stage=$('#stage'),view=$('#view');let mob=false,S=1,SW=1920,SH=1080;
 function fitStage(){mob=innerWidth<900||innerHeight>innerWidth*1.1;document.body.classList.toggle('mob',mob);document.body.classList.toggle('desk',!mob);
@@ -448,7 +448,7 @@ function dashStep(dt){const c=CASES[ci],t=(c.deg+180)*Math.PI/180,dE=Math.sin(t)
 const SZ=2*HALF,WCV=1024,wcv=document.createElement('canvas');wcv.width=wcv.height=WCV;const wctx=wcv.getContext('2d');const wtex=new T.CanvasTexture(wcv);wtex.colorSpace=T.SRGBColorSpace;wtex.generateMipmaps=false;wtex.minFilter=T.LinearFilter;
 const sl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),M.slice);sl.rotation.x=-Math.PI/2;sl.position.set(CX,HY-.05,-CY);scene.add(sl);
 const fl=new T.Mesh(new T.PlaneGeometry(SZ,SZ),new T.MeshBasicMaterial({map:wtex,transparent:true,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.set(CX,HY+.1,-CY);scene.add(fl);
-if(!MU)for(const [x,z,w,d] of [[WN[0],-WN[1],...WBOX[0]],[WW[0],-WW[1],...WBOX[1]]]){const m=new T.Mesh(new T.BoxGeometry(w,3,d),M.win);m.position.set(x,HY,z);scene.add(m);}
+const WINB=[];if(!MU)for(const [x,z,w,d] of [[WN[0],-WN[1],...WBOX[0]],[WW[0],-WW[1],...WBOX[1]]]){const m=new T.Mesh(new T.BoxGeometry(w,3,d),M.win);m.position.set(x,HY,z);scene.add(m);WINB.push(m);}
 // arrow
 const arrow=new T.Mesh(new T.ShapeGeometry(new T.Shape([[-26,-5],[10,-5],[10,-13],[30,0],[10,13],[10,5],[-26,5]].map(p=>new T.Vector2(p[0],p[1])))),new T.MeshBasicMaterial({transparent:true,opacity:.95,depthWrite:false}));arrow.rotation.x=-Math.PI/2;scene.add(arrow);
 
@@ -695,7 +695,7 @@ function sunPath(){const pts=[];for(let m=300;m<=1230;m+=10){const sp=sunPos(SEA
 function sunUpd(){const s=SEAS[si],sp=sunPos(s.doy,stt),up=sp.alt>0;$('#st').value=stt;$('#stm').textContent=shm(stt);
  sball.visible=up;sball.position.copy(SCEN).addScaledVector(sp.q,430);sunL.position.copy(SCEN).addScaledVector(sp.q,900);sunL.intensity=up?1.9*Math.min(1,Math.sin(sp.alt)*3):0;
  $('#sread').innerHTML=`${s.n} ${shm(stt)}・太陽 ${up?`方位 ${Math.round(sp.az/SR)}°・仰角 ${Math.round(sp.alt/SR)}°`:'已落山'}<br>`+SWIN.map(w=>SL.lit(SB[FUT?2:1],w,sp)?`<span class="on">● ${w.name}直射</span>`:`○ ${w.name}無直射`).join('　');}
-function setSun(on){sunMode=on;if(on){sunInit();if(auto)setAuto(false);}if(sunG)sunG.visible=on;bldG.visible=!on;applyScen();$('#sunbox').style.display=on?'block':'none';
+function setSun(on){sunMode=on;if(on){sunInit();if(auto)setAuto(false);}if(sunG)sunG.visible=on;bldG.visible=!on;if(!MU){const y=on?SY:HY;for(const m of WINB)m.position.y=y;pN.v.y=pW.v.y=y;}applyScen();$('#sunbox').style.display=on?'block':'none';
  if(on){sl.visible=fl.visible=lines3.visible=dash.visible=arrow.visible=false;$('#m3note').style.display='block';$('#m3note').textContent='日照：NOAA 太陽位置公式，假設全日晴天，與窗面夾角少於約12°不計';if(MU)sstM();sunPath();sunUpd();
   const t=tabNow();if('PSC'.includes(t)){tab0=t;pickTab(tabBtn('Y'));}}   // the wind drawings mean little here: show the month map instead, and put the old drawing back afterwards
  else{dash.visible=arrow.visible=true;applyMode();if(tab0&&tabNow()==='Y')pickTab(tabBtn(tab0));tab0=null;}}
